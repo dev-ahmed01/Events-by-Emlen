@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 function Item({ item, open, onToggle, id }: { item: FaqItem; open: boolean; onToggle: () => void; id: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-[20px] border bg-white transition-colors", open ? "border-red/30 shadow-card" : "border-line")}>
+    <div className={cn("overflow-hidden rounded-[18px] border bg-white transition-colors", open ? "border-red/25 shadow-card" : "border-line")}>
       <h3>
         <button
           type="button"
@@ -14,13 +14,13 @@ function Item({ item, open, onToggle, id }: { item: FaqItem; open: boolean; onTo
           aria-controls={`${id}-panel`}
           id={`${id}-btn`}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[16px] font-bold text-ink transition-colors hover:bg-paper"
+          className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[16px] font-bold text-ink transition-colors hover:text-red"
         >
           <span>{item.q}</span>
           <span
             className={cn(
-              "grid h-8 w-8 flex-none place-items-center rounded-full border text-[18px] leading-none transition-all duration-300",
-              open ? "rotate-45 border-red bg-red text-white" : "border-line text-red"
+              "flex-none text-[28px] font-light leading-none text-red transition-transform duration-300",
+              open && "rotate-45"
             )}
             aria-hidden="true"
           >
@@ -44,8 +44,8 @@ function Item({ item, open, onToggle, id }: { item: FaqItem; open: boolean; onTo
 
 export function FAQ({
   items,
-  eyebrow = "Before you decide",
-  title = "Questions, answered.",
+  eyebrow,
+  title = "Before you decide.",
   lead = "Answers to the practical questions that matter when choosing an events partner.",
 }: {
   items: FaqItem[];
@@ -55,6 +55,8 @@ export function FAQ({
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
+  const dotted = title.endsWith(".");
+  const titleText = dotted ? title.slice(0, -1) : title;
 
   return (
     <section className="bg-paper py-20 sm:py-28">
@@ -62,9 +64,9 @@ export function FAQ({
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
           {/* Left — heading */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="t-eyebrow mb-3">{eyebrow}</p>
+            {eyebrow && <p className="t-eyebrow mb-3">{eyebrow}</p>}
             <h2 className="font-[family-name:var(--font-heading)] text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">
-              {title}
+              {titleText}{dotted && <span className="text-red">.</span>}
             </h2>
             {lead && <p className="t-lead mt-5 max-w-sm">{lead}</p>}
           </div>

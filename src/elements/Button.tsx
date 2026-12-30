@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Chevron } from "./icons";
 
 type Variant = "primary" | "secondary" | "ghost";
 type Props = {
@@ -26,7 +27,11 @@ export function Button({ href, children, variant = "primary", className, withArr
   const inner = (
     <>
       {children}
-      {withArrow && <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>}
+      {withArrow && (
+        <span className="grid h-5 w-5 place-items-center transition-transform duration-300 group-hover:translate-x-1">
+          <Chevron className="h-[18px] w-[18px]" />
+        </span>
+      )}
     </>
   );
   if (external) {

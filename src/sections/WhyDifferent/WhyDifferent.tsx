@@ -1,108 +1,133 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/elements/Button";
+import { Check } from "@/elements/icons";
 import { cn } from "@/lib/utils";
 
-type Principle = { title: string; detail: string; icon: ReactNode };
+type Benefit = { title: string; text: string; points: string[]; photo: string };
 
-const ICON = "h-6 w-6";
-
-const PRINCIPLES: Principle[] = [
+const BENEFITS: Benefit[] = [
   {
-    title: "No Deception in Dealing",
-    detail:
-      "Straight answers and honest advice. We tell you what your event actually needs — never what is easiest to sell.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className={ICON}><path d="M12 3l7 3v5c0 4.2-2.8 7.6-7 9-4.2-1.4-7-4.8-7-9V6l7-3z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /><path d="M9 12l2 2 4-4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-    ),
+    title: "Events built for every business goal",
+    text: "From private boardrooms to global delegations, we design and deliver business events of every scale — the whole programme or a single specialist element, built around your objectives.",
+    points: ["CXO meet-ups & roundtables", "Networking & launch events", "Award shows & galas", "International tours & delegations"],
+    photo: "/images/services/cxo-meetups.jpg",
   },
   {
-    title: "No Unnecessary Constraints",
-    detail:
-      "Outsource the whole event or a single specialist element. Flexible engagement built around how your business works.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className={ICON}><path d="M8 11V8a4 4 0 118 0M6.5 11h11a1.5 1.5 0 011.5 1.5v6A1.5 1.5 0 0117.5 20h-11A1.5 1.5 0 015 18.5v-6A1.5 1.5 0 016.5 11z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-    ),
+    title: "One team, first idea to final handover",
+    text: "A single point of coordination across the whole event. We plan, promote and produce — so you have one accountable partner instead of a dozen suppliers to manage.",
+    points: ["Strategy & planning", "Promotion & registration", "Production & staging", "On-the-day delivery"],
+    photo: "/images/services/award-shows.jpg",
   },
   {
-    title: "No Compromise on Quality",
-    detail:
-      "Every detail handled to a professional standard — from the first plan to the final handover, and everything on the day.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className={ICON}><path d="M12 3l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16l-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
-    ),
+    title: "Flexible engagement, your way",
+    text: "Outsource the entire event or just the part you need. We scale up or down as your plans evolve, with none of the rigid commitments of a traditional agency retainer.",
+    points: ["Full event management", "A single specialist element", "Scales with your needs", "No rigid commitments"],
+    photo: "/images/services/business-networking.jpg",
   },
   {
-    title: "No Hidden Terms & Charges",
-    detail:
-      "Clear scope and transparent pricing, so you know exactly what to expect — and what it costs — before committing.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className={ICON}><path d="M4 7a3 3 0 013-3h7l6 6v4a3 3 0 01-3 3H7a3 3 0 01-3-3V7z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /><circle cx="9" cy="9" r="1.4" fill="currentColor" /></svg>
-    ),
+    title: "Clear scope, transparent pricing",
+    text: "Honest advice up front and defined deliverables, so you know exactly what you are getting — and what it costs — before anything is committed.",
+    points: ["Honest advice up front", "Defined deliverables", "No hidden charges", "Professional standard throughout"],
+    photo: "/images/services/venue-hotel-booking.jpg",
   },
 ];
 
+const INTERVAL = 6000;
+
 export function WhyDifferent() {
-  const [open, setOpen] = useState(0);
-  const baseId = useId();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView) return;
+    const t = setTimeout(() => setActive((a) => (a + 1) % BENEFITS.length), INTERVAL);
+    return () => clearTimeout(t);
+  }, [active, paused, inView]);
+
+  const b = BENEFITS[active];
 
   return (
     <section id="why-different" className="bg-white py-20 sm:py-28">
-      <div className="container-emlen">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          {/* Left — heading */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="t-eyebrow mb-3">Why Events by Emlen</p>
-            <h2 className="t-h2">Before you brief an events team, <span className="text-red">check these first.</span></h2>
-            <p className="t-lead mt-5 max-w-sm">
-              The principles behind every Emlen engagement — the reasons businesses trust us with the events that matter.
+      <div className="container-emlen" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        {/* Head */}
+        <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+          <div>
+            <p className="t-eyebrow mb-3">Benefits</p>
+            <h2 className="t-h2">Limitless opportunities with <span className="text-red">Events by Emlen</span></h2>
+            <p className="t-lead mt-4 max-w-xl">
+              Plan, promote and deliver business events with zero hassle, a professional standard throughout and transparent, flexible terms.
             </p>
-            <div className="mt-8 hidden rounded-[22px] border border-line bg-paper p-6 lg:block">
-              <p className="font-[family-name:var(--font-heading)] text-[17px] font-bold text-ink">One team, no surprises.</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-mute">
-                A single point of coordination from first idea to final handover — planned, promoted and delivered.
-              </p>
-            </div>
           </div>
+          <Button href="/contact/" withArrow className="rounded-full">Request a callback</Button>
+        </div>
 
-          {/* Right — principles */}
-          <div className="space-y-3">
-            {PRINCIPLES.map((p, i) => {
-              const isOpen = open === i;
-              const id = `${baseId}-${i}`;
-              return (
-                <div key={p.title} className={cn("overflow-hidden rounded-[22px] border transition-colors", isOpen ? "border-red/30 bg-white shadow-card" : "border-line bg-white")}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`${id}-panel`}
-                    id={`${id}-btn`}
-                    onClick={() => setOpen(i)}
-                    className="flex w-full items-center gap-4 px-6 py-5 text-left transition-colors hover:bg-paper"
-                  >
-                    <span className={cn("grid h-12 w-12 flex-none place-items-center rounded-2xl transition-colors", isOpen ? "bg-red text-white" : "bg-red-soft text-red")}>
-                      {p.icon}
+        {/* Numbered nav */}
+        <ol className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Choose a benefit">
+          {BENEFITS.map((item, i) => (
+            <li key={item.title}>
+              <button
+                type="button"
+                onClick={() => setActive(i)}
+                aria-current={active === i}
+                className={cn(
+                  "group flex w-full flex-col gap-2.5 rounded-2xl border px-4 py-3.5 text-left transition-colors",
+                  active === i ? "border-red/30 bg-red-soft/50" : "border-line bg-white hover:border-red/20"
+                )}
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className={cn("font-[family-name:var(--font-heading)] text-[15px] font-extrabold", active === i ? "text-red" : "text-mute-2")}>
+                    0{i + 1}
+                  </span>
+                  <span className={cn("text-[12.5px] font-semibold leading-tight", active === i ? "text-ink" : "text-mute")}>{item.title}</span>
+                </span>
+                <span className="h-[3px] w-full overflow-hidden rounded-full bg-line">
+                  <span
+                    key={`${i === active ? active : "x"}-${paused}-${inView}`}
+                    className={cn("block h-full rounded-full bg-red", active === i && !paused && inView && "bn-progress")}
+                    style={{ width: active === i ? (paused || !inView ? "100%" : undefined) : "0%" }}
+                  />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        {/* Stage */}
+        <div className="mt-6 overflow-hidden rounded-[26px] border border-line bg-white shadow-card">
+          <span className="block h-1.5 w-full bg-red" aria-hidden="true" />
+          <div className="grid gap-8 p-7 sm:p-9 lg:grid-cols-2 lg:items-center lg:gap-12">
+            <div>
+              <h3 className="font-[family-name:var(--font-heading)] text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-tight tracking-[-0.03em] text-ink">
+                {b.title}
+              </h3>
+              <p className="mt-4 text-[15px] leading-relaxed text-mute">{b.text}</p>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {b.points.map((p) => (
+                  <li key={p} className="flex items-center gap-2.5 text-[14px] font-medium text-ink/85">
+                    <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-red text-white">
+                      <Check className="h-3.5 w-3.5" />
                     </span>
-                    <span className="flex-1 font-[family-name:var(--font-heading)] text-[17px] font-bold leading-tight text-ink sm:text-[18px]">
-                      {p.title}
-                    </span>
-                    <span className={cn("grid h-8 w-8 flex-none place-items-center rounded-full border text-[18px] leading-none transition-all duration-300", isOpen ? "rotate-45 border-red bg-red text-white" : "border-line text-red")} aria-hidden="true">
-                      +
-                    </span>
-                  </button>
-                  <div
-                    id={`${id}-panel`}
-                    role="region"
-                    aria-labelledby={`${id}-btn`}
-                    className={cn("grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="px-6 pb-6 pl-[5.5rem] text-[14.5px] leading-relaxed text-mute">{p.detail}</p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative h-[240px] overflow-hidden rounded-[20px] lg:h-[320px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={b.photo} alt={b.title} className="h-full w-full object-cover" key={b.photo} />
+            </div>
           </div>
         </div>
       </div>

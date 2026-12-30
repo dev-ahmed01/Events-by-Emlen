@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/elements/Button";
+import { Check } from "@/elements/icons";
 import { cn } from "@/lib/utils";
 
 const BADGES = ["End-to-End Support", "Business-Focused Events", "Global Delivery"];
@@ -13,18 +14,6 @@ const CAPABILITIES = [
   { title: "Global Logistics", body: "Travel, venues and on-the-ground delivery, coordinated anywhere in the world." },
   { title: "On-the-Day Delivery", body: "A professional team running your event start to finish, so you can be present." },
 ];
-
-function BadgeCheck() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" aria-hidden="true">
-      <path
-        d="M12 2l2.4 1.8 3 .1 1 2.8 2.4 1.7-.9 2.9.9 2.9-2.4 1.7-1 2.8-3 .1L12 22l-2.4-1.8-3-.1-1-2.8L3.2 15.6l.9-2.9-.9-2.9 2.4-1.7 1-2.8 3-.1L12 2z"
-        fill="#F2B84B"
-      />
-      <path d="M8.5 12l2.3 2.3 4.7-4.8" stroke="#161616" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export function HomeHero() {
   const [active, setActive] = useState(2);
@@ -77,11 +66,11 @@ export function HomeHero() {
           </Button>
         </div>
 
-        {/* Trust badges */}
-        <div className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "380ms" }}>
+        {/* Highlight pills */}
+        <div className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-2.5" style={{ animationDelay: "380ms" }}>
           {BADGES.map((b) => (
-            <span key={b} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-4 py-2 text-[13px] font-medium text-white/90 backdrop-blur">
-              <BadgeCheck />
+            <span key={b} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[13px] font-medium text-white/90 backdrop-blur-md">
+              <Check className="h-3.5 w-3.5 text-red" />
               {b}
             </span>
           ))}

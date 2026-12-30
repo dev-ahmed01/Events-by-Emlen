@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { EVENT_TYPES, enquirySchema } from "@/modules/enquiries/schema";
 import { Label, FieldError, TextInput, Textarea, Select } from "@/elements/forms";
 import { Button } from "@/elements/Button";
+import { Chevron } from "@/elements/icons";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -178,9 +179,10 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[13px] bg-red px-6 text-[14px] font-semibold text-white shadow-cta transition-all duration-300 hover:bg-red-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+          className="group inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-red px-7 text-[15px] font-semibold text-white shadow-cta transition-all duration-300 hover:bg-red-dark disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {status === "submitting" ? "Sending…" : "Send Event Enquiry"}
+          {status === "submitting" ? "Sending…" : "Request a callback"}
+          {status !== "submitting" && <Chevron className="h-[18px] w-[18px] transition-transform group-hover:translate-x-0.5" />}
         </button>
       </div>
     </form>

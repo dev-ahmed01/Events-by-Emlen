@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/elements/Logo";
 import { Button } from "@/elements/Button";
+import { Chevron } from "@/elements/icons";
 import { SERVICES } from "@/content/services";
 import { cn } from "@/lib/utils";
 
@@ -70,8 +71,8 @@ export function Navbar() {
         <nav
           aria-label="Primary"
           className={cn(
-            "flex items-center justify-between rounded-full border border-white/60 bg-white/90 py-2 pl-5 pr-2.5 backdrop-blur-md transition-shadow duration-300",
-            scrolled ? "shadow-float" : "shadow-card"
+            "nav-glass flex items-center justify-between rounded-full py-2 pl-5 pr-2.5 transition-all duration-300",
+            scrolled ? "nav-glass-solid shadow-float" : "shadow-card"
           )}
         >
           <Logo />
@@ -117,8 +118,8 @@ export function Navbar() {
                     <p className="text-[13px] leading-relaxed text-mute">
                       Corporate event solutions built around your business objectives.
                     </p>
-                    <Link href="/services/" className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-red hover:text-red-dark">
-                      Explore All Services →
+                    <Link href="/services/" className="group mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-red hover:text-red-dark">
+                      Explore All Services <Chevron className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   </div>
                   <div>
@@ -135,8 +136,8 @@ export function Navbar() {
                     <div className="mt-auto rounded-2xl bg-red-soft p-4">
                       <p className="text-[13px] font-semibold text-ink">Have an event in mind?</p>
                       <p className="mt-1 text-[12px] text-mute">Tell us what you&apos;re planning.</p>
-                      <Link href="/contact/" className="mt-2 inline-flex text-[13px] font-semibold text-red hover:text-red-dark">
-                        Discuss Your Event →
+                      <Link href="/contact/" className="group mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-red hover:text-red-dark">
+                        Discuss Your Event <Chevron className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                       </Link>
                     </div>
                   </div>

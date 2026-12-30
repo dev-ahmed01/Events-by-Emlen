@@ -21,7 +21,6 @@ export function HomeTemplate() {
       <Enquiry sourcePage="/" />
       <FAQ
         items={homeFaqs}
-        eyebrow="Good to know"
         title="Before you decide."
         lead="Answers to the practical questions that matter when choosing an outsourced corporate events partner."
       />
