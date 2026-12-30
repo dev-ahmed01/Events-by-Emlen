@@ -42,8 +42,15 @@ services:
       migrate:
         condition: service_completed_successfully
     networks:
-      - events_net
-    # Exposed only to the host loopback; the shared ingress proxies to it.
+      events_net: {}
+      # Joins the host's EXISTING reverse-proxy network so the shared ingress
+      # can reach this app by the alias `events-app`. Set INGRESS_NETWORK to the
+      # external Docker network your ingress runs on (default: this VPS's).
+      ingress:
+        aliases:
+          - events-app
+    # Exposed only to the host loopback (handy for local checks on the box);
+    # public traffic arrives via the shared ingress over the `ingress` network.
     ports:
       - "127.0.0.1:3080:3000"
     healthcheck:
@@ -73,6 +80,10 @@ services:
 networks:
   events_net:
     name: events-by-emlen_net
+  # The host's pre-existing reverse-proxy network (not created or owned here).
+  ingress:
+    name: ${INGRESS_NETWORK:-we-hostinger_private}
+    external: true
 
 volumes:
   events_db:
