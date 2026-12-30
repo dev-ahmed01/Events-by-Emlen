@@ -2,9 +2,9 @@ import { AboutTemplate } from "@/templates/AboutTemplate";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About Events by Emlen",
-  description: "Events by Emlen is an outsourced corporate events partner helping UK businesses plan, promote and deliver professional events.",
+  title: "About Us — Corporate Events Partner",
+  description: "Meet Events by Emlen, a UK-based outsourced corporate events partner focused on business goals, thoughtful planning, guest experience and coordinated delivery.",
   path: "/about/",
 });
 
-export default function AboutPage() { return <AboutTemplate />; }
+export default function AboutPage(){return <AboutTemplate/>;}

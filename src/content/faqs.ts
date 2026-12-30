@@ -38,4 +38,29 @@ export const FAQS: FaqItem[] = [
     a: "Tell us what you are planning using the event enquiry form. We will review your brief and come back to you to explore the next steps.",
     category: "home",
   },
+  {
+    q: "What does an outsourced events partner do?",
+    a: "We join your planning process as an external events team, bringing together the people, programme, suppliers and operational details for the scope you agree with us.",
+    category: "about",
+  },
+  {
+    q: "Can you work alongside our internal marketing or leadership team?",
+    a: "Yes. We can coordinate with your team and take responsibility for clearly defined parts of an event, including planning, attendee communications, production or on-the-day support.",
+    category: "about",
+  },
+  {
+    q: "Do you support both small gatherings and larger corporate events?",
+    a: "We can discuss executive meet-ups, networking events, business launches, award shows and international delegations. The right format and delivery scope depend on the brief.",
+    category: "about",
+  },
+  {
+    q: "Where does Events by Emlen have a presence?",
+    a: "Our stated presence covers the United Kingdom, France, Belgium, the Netherlands, India, Saudi Arabia and Canada. Delivery arrangements are confirmed for each event and location.",
+    category: "about",
+  },
+  {
+    q: "How do we begin working together?",
+    a: "Send us an outline of the event and what you would like to achieve. We will review your brief, discuss the practical requirements and agree the proposed scope before work begins.",
+    category: "about",
+  },
 ];

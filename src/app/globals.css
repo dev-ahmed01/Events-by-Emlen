@@ -523,3 +523,30 @@
 /* WE benefits: headings only in the compressed bands, no added round counters. */
 .we-benefits.is-enhanced .we-benefit-top{padding-inline:32px;}
 .we-benefits .we-benefit-top button:hover{color:#ed2024;}
+
+/* About Us — uses existing Emlen tokens, surfaces, radii and section rhythm. */
+.ee-about-hero-glow{
+ background:radial-gradient(ellipse 800px 620px at 91% 5%,rgba(237,32,36,.067),transparent 70%),
+ radial-gradient(ellipse 750px 440px at 5% 85%,rgba(255,185,0,.048),transparent 75%);
+}
+.ee-about-hero-rule span{display:inline-flex;align-items:center;gap:9px;}
+.ee-about-hero-rule span::before{content:"";width:7px;height:7px;border-radius:50%;background:#ed2024;}
+.ee-about-hero-image{height:clamp(420px,45vw,610px);box-shadow:0 23px 54px rgba(38,22,17,.18);}
+.ee-about-photo-caption{box-shadow:0 14px 28px rgba(30,22,20,.14);}
+.ee-about-story-image{box-shadow:0 21px 45px rgba(34,23,18,.11);}
+.ee-about-value-card{box-shadow:0 14px 28px rgba(35,23,18,.045);transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s,background-color .35s;}
+.ee-about-value-card:hover,.ee-about-value-card:focus-within{transform:translateY(-7px);border-color:#f6b7b7;box-shadow:0 23px 36px rgba(111,37,29,.09);background:#fff9f7;}
+.ee-about-value-card::before{content:"";width:40px;height:4px;background:#ed2024;border-radius:2px;order:-1;margin-bottom:14px;transition:width .35s;}
+.ee-about-value-card:hover::before{width:64px;}
+.ee-about-founder-panel::after{content:"";position:absolute;right:-100px;top:-120px;height:340px;width:340px;border:1px solid rgba(237,32,36,.07);border-radius:50%;z-index:-1;pointer-events:none;}
+.ee-about-founder-quote{position:relative;}
+.ee-about-founder-photo{box-shadow:0 18px 34px rgba(33,20,18,.13);}
+@media(max-width:1023px){.ee-about-hero-image{height:clamp(350px,64vw,510px)}.ee-about-hero{padding-bottom:0;}}
+@media(max-width:639px){
+ .ee-about-hero-image{height:350px;border-radius:24px;}
+ .ee-about-story-image{min-height:365px;}
+ .ee-about-founder-photo{height:250px;max-width:250px;}
+ .ee-about-founder-panel{border-radius:24px;}
+ .ee-about-value-card{min-height:218px;}
+}
+@media(prefers-reduced-motion:reduce){.ee-about-value-card,.ee-about-value-card::before{transition:none;transform:none!important;}}
