@@ -6,6 +6,26 @@
 name: events-by-emlen
 
 services:
+  # One-shot: apply database migrations, then exit. Built from the full `build`
+  # stage so the Prisma CLI has every dependency. The app waits for it to finish.
+  migrate:
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile
+      target: build
+    image: events-by-emlen-migrate:latest
+    restart: "no"
+    env_file:
+      - ../.env.production
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER:-emlen_events}:${DB_PASSWORD}@db:5432/${DB_NAME:-emlen_events}?schema=public
+    command: ["npx", "prisma", "migrate", "deploy"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - events_net
+
   app:
     build:
       context: ..
@@ -19,6 +39,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     networks:
       - events_net
     # Exposed only to the host loopback; the shared ingress proxies to it.
