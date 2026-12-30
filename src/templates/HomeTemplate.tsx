@@ -2,6 +2,7 @@ import { Hero } from "@/sections/Hero/Hero";
 import { HeroHighlights } from "@/sections/Hero/HeroHighlights";
 import { ClientMarquee } from "@/sections/ClientMarquee/ClientMarquee";
 import { Solutions } from "@/sections/Solutions/Solutions";
+import { OurPresence } from "@/sections/OurPresence/OurPresence";
 import { Approach } from "@/sections/Approach/Approach";
 import { LeadMagnet } from "@/sections/LeadMagnet/LeadMagnet";
 import { Benefits } from "@/sections/Benefits/Benefits";
@@ -20,6 +21,7 @@ export function HomeTemplate() {
       <HeroHighlights />
       <ClientMarquee />
       <Solutions />
+      <OurPresence />
       <Approach />
       <LeadMagnet />
       <Benefits />
