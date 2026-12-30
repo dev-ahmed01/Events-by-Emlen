@@ -10,51 +10,91 @@ type Props = {
   minimal?: boolean;
 };
 
+/**
+ * Licensed Unsplash fallback until the approved Events by Emlen hero artwork
+ * is placed in public/images. Photographer: Alexandre Pellaes.
+ * https://unsplash.com/photos/speaker-on-stage-addressing-large-audience-6vAjp0pscX0
+ */
+const DEFAULT_STAGE_PHOTO =
+  "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=2400&q=85";
+
 export function Hero({
   eyebrow,
   heading,
   subheading,
   ctaHref = "#enquiry",
   ctaLabel = "Discuss Your Event",
-  image = "/images/hero.jpg",
+  image = DEFAULT_STAGE_PHOTO,
   minimal = false,
 }: Props) {
+  const homepage = !minimal && heading === "Your events team, without the overhead.";
+
   return (
     <section
-      className="relative isolate flex items-end overflow-hidden"
-      style={{ minHeight: minimal ? "62vh" : "min(92vh, 860px)" }}
+      className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#151315] sm:min-h-[760px] lg:min-h-[min(96svh,920px)]"
+      aria-label={eyebrow || "Events by Emlen"}
     >
-      {/* Photographic layer: real image drops in at /images/hero.jpg; premium fallback otherwise */}
       <div
-        className="absolute inset-0 -z-10 bg-ink"
+        className="absolute inset-0 -z-10 bg-cover bg-center"
         style={{
-          backgroundImage: `linear-gradient(180deg, rgba(14,13,13,0.35) 0%, rgba(14,13,13,0.55) 55%, rgba(14,13,13,0.9) 100%), url('${image}')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center 40%",
+          backgroundImage: `linear-gradient(180deg, rgba(7,8,13,0.45) 0%, rgba(7,8,13,0.39) 43%, rgba(7,8,13,0.82) 100%), linear-gradient(90deg, rgba(7,8,13,0.32), rgba(7,8,13,0.05) 45%, rgba(7,8,13,0.22)), url("${image}")`,
+          backgroundPosition: "center 46%",
         }}
       />
-      {/* Fallback texture (shows through if the image is absent) */}
-      <div
-        className="absolute inset-0 -z-20"
-        style={{
-          background:
-            "radial-gradient(1200px 500px at 70% 10%, rgba(237,32,36,0.22), transparent 60%), radial-gradient(900px 600px at 10% 90%, rgba(237,32,36,0.1), transparent 55%), #121010",
-        }}
-      />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0a0d]/35 via-transparent to-transparent" />
 
-      <div className="container-emlen w-full pb-16 pt-40 sm:pb-24">
-        <div className="max-w-3xl">
-          {eyebrow && <p className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white/70">{eyebrow}</p>}
-          <h1 className="t-hero text-white">{heading}</h1>
-          <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/85 sm:text-[1.2rem]">{subheading}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button href={ctaHref}>{ctaLabel}</Button>
-            <Button href="/services/" variant="secondary" className="bg-white/10 text-white backdrop-blur border-white/25 hover:bg-white/20">
-              Explore Services
-            </Button>
+      {homepage ? (
+        <div className="container-emlen w-full pb-40 pt-44 text-center sm:pb-44 sm:pt-48">
+          <div className="mx-auto max-w-[1140px]">
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90 sm:text-[13px]">
+              UK CORPORATE EVENTS &amp; BUSINESS ENGAGEMENT
+            </p>
+            <h1 className="font-[family-name:var(--font-heading)] text-[clamp(2.8rem,6.15vw,6.25rem)] font-extrabold leading-[1.02] tracking-[-0.055em] [text-wrap:balance]">
+              <span className="block text-[#ed2024]">Your events team,</span>
+              <span className="block text-white">without the overhead.</span>
+            </h1>
+            <p className="mx-auto mt-7 max-w-[790px] text-[clamp(0.97rem,1.6vw,1.22rem)] leading-[1.7] text-white/90">
+              {subheading}
+            </p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <Button href={ctaHref} className="h-[54px] px-7 shadow-[0_14px_32px_rgba(237,32,36,0.22)]">
+                {ctaLabel}
+              </Button>
+              <Button
+                href="/services/"
+                variant="secondary"
+                className="h-[54px] border-white/35 bg-white/15 px-7 text-white shadow-none backdrop-blur-xl hover:border-white/70 hover:bg-white/25"
+              >
+                Explore Services
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="container-emlen w-full pb-24 pt-44 sm:pb-32 sm:pt-48">
+          <div className="max-w-[850px]">
+            {eyebrow && (
+              <p className="mb-5 text-[12px] font-semibold uppercase tracking-[0.18em] text-white/85">
+                {eyebrow}
+              </p>
+            )}
+            <h1 className="t-hero text-white">{heading}</h1>
+            <p className="mt-7 max-w-[710px] text-[clamp(1rem,1.6vw,1.22rem)] leading-[1.7] text-white/90">
+              {subheading}
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href={ctaHref}>{ctaLabel}</Button>
+              <Button
+                href="/services/"
+                variant="secondary"
+                className="border-white/30 bg-white/15 text-white shadow-none backdrop-blur-xl hover:bg-white/25"
+              >
+                Explore Services
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

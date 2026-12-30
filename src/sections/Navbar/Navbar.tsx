@@ -70,8 +70,8 @@ export function Navbar() {
         <nav
           aria-label="Primary"
           className={cn(
-            "flex items-center justify-between rounded-[18px] border border-white/60 bg-white/90 px-4 py-2.5 backdrop-blur-md transition-shadow duration-300 sm:px-5",
-            scrolled ? "shadow-float" : "shadow-card"
+            "flex items-center justify-between rounded-[26px] border border-white/60 bg-white/70 px-4 py-2.5 backdrop-blur-2xl shadow-[0_12px_44px_rgba(0,0,0,0.16)] transition-[background-color,box-shadow,border-color] duration-300 supports-[backdrop-filter]:bg-white/65 sm:rounded-full sm:px-6",
+            scrolled ? "bg-white/90 shadow-float" : "bg-white/70"
           )}
         >
           <Logo />
@@ -111,7 +111,7 @@ export function Navbar() {
                   megaOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"
                 )}
               >
-                <div className="grid grid-cols-4 gap-5 rounded-[24px] border border-line bg-white p-6 shadow-float">
+                <div className="grid grid-cols-4 gap-5 rounded-[24px] border border-white/70 bg-white/95 p-6 shadow-float backdrop-blur-2xl">
                   <div className="pr-2">
                     <p className="t-eyebrow mb-2">What We Do</p>
                     <p className="text-[13px] leading-relaxed text-mute">

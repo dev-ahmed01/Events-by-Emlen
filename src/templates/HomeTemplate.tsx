@@ -1,4 +1,5 @@
 import { Hero } from "@/sections/Hero/Hero";
+import { HeroHighlights } from "@/sections/Hero/HeroHighlights";
 import { ClientMarquee } from "@/sections/ClientMarquee/ClientMarquee";
 import { Solutions } from "@/sections/Solutions/Solutions";
 import { Approach } from "@/sections/Approach/Approach";
@@ -16,6 +17,7 @@ export function HomeTemplate() {
         heading="Your events team, without the overhead."
         subheading="From conferences and workshops to speaker-led sessions and professional networking events, we help businesses plan, promote and deliver events that bring people together."
       />
+      <HeroHighlights />
       <ClientMarquee />
       <Solutions />
       <Approach />
