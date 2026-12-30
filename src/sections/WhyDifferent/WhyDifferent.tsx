@@ -75,29 +75,30 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
   const [progress,setProgress]=useState(0);
 
   useEffect(()=>{
-    if (!window.matchMedia("(min-width:1024px) and (prefers-reduced-motion: no-preference)").matches) return;
+    const media=window.matchMedia("(min-width:1024px) and (prefers-reduced-motion: no-preference)");
     let raf=0;
     const read=()=>{
       raf=0;
       const story=storyRef.current,stage=stageRef.current;
-      if(!story||!stage)return;
+      if(!story||!stage||!media.matches)return;
       const rect=story.getBoundingClientRect();
       const distance=Math.max(1,story.offsetHeight-stage.offsetHeight);
       const next=clamp((STICKY_TOP-rect.top)/distance,0,1);
       setProgress(prev=>Math.abs(prev-next)>.001?next:prev);
     };
     const schedule=()=>{if(!raf)raf=requestAnimationFrame(read);};
-    const onResize=()=>{
-      setEnhanced(window.matchMedia("(min-width:1024px) and (prefers-reduced-motion: no-preference)").matches);
+    const syncMode=()=>{
+      setEnhanced(media.matches);
       schedule();
     };
-    setEnhanced(true);
-    schedule();
+    syncMode();
     window.addEventListener("scroll",schedule,{passive:true});
-    window.addEventListener("resize",onResize);
+    window.addEventListener("resize",schedule);
+    media.addEventListener("change",syncMode);
     return ()=>{
       window.removeEventListener("scroll",schedule);
-      window.removeEventListener("resize",onResize);
+      window.removeEventListener("resize",schedule);
+      media.removeEventListener("change",syncMode);
       cancelAnimationFrame(raf);
     };
   },[]);

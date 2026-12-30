@@ -155,13 +155,13 @@
 .we-step-item { position:relative; z-index:1; }
 .we-steps.ready:not(.play) .we-step-item { opacity:0; transform:translateY(38px); }
 .we-steps.play .we-step-item { animation:we-step-rise .8s cubic-bezier(.2,1,.28,1) both; }
-.we-steps.play .we-step-item:nth-of-type(2) { animation-delay:.17s; }
-.we-steps.play .we-step-item:nth-of-type(3) { animation-delay:.34s; }
+.we-steps.play .we-step-item:nth-child(3) { animation-delay:.17s; }
+.we-steps.play .we-step-item:nth-child(4) { animation-delay:.34s; }
 @keyframes we-track-draw { to { transform:scaleX(1); } }
 @keyframes we-step-rise { from { opacity:0; transform:translateY(38px); } to { opacity:1; transform:translateY(0); } }
 @media (min-width:768px) {
-  .we-step-item:nth-of-type(1) { margin-top:80px; }
-  .we-step-item:nth-of-type(2) { margin-top:40px; }
+  .we-step-item:nth-child(2) { margin-top:80px; }
+  .we-step-item:nth-child(3) { margin-top:40px; }
 }
 @media(max-width:767px) {
   .we-step-line { left:22px; right:auto; top:15px; bottom:15px; height:auto; width:3px; }
