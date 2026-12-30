@@ -31,7 +31,7 @@ export function ServicesTemplate() {
       />
 
       {/* 02 — Six confirmed service cards: canonical service content, photo-grid design. */}
-      <Solutions eyebrow="Our Services" showAllCta={false} />
+      <Solutions eyebrow="Our Services" />
 
       {/* 03 — Reuse the seven-country highlighted map and red country pins. */}
       <OurPresence />

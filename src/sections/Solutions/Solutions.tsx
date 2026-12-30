@@ -28,7 +28,7 @@ function ServiceTile({service,featured=false}:{service:ServiceContent;featured?:
 }
 
 /** This grid is shared by Home and All Services. One featured double-width tile. */
-export function Solutions({eyebrow="Our Solutions"}:{eyebrow?:string;showAllCta?:boolean}={}) {
+export function Solutions({eyebrow="Our Solutions"}:{eyebrow?:string}={}) {
  const first=SERVICES.slice(0,4),second=SERVICES.slice(4,6);
  return (
   <section id="solutions" className="bg-[#fffaf8] py-[72px] sm:py-[90px]" aria-labelledby="solutions-heading">
