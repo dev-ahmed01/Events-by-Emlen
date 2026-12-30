@@ -10,7 +10,7 @@ export function ServiceCard({ service, index }: { service: ServiceContent; index
       <div
         className="relative aspect-[16/10] bg-charcoal"
         style={{
-          backgroundImage: `linear-gradient(180deg, rgba(18,16,16,0.25), rgba(18,16,16,0.72)), url('/images/services/${service.slug}.jpg')`,
+          backgroundImage: `linear-gradient(180deg, rgba(18,16,16,0.25), rgba(18,16,16,0.72)), url('/images/services/${service.slug}.webp')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

@@ -1,12 +1,12 @@
 import { z } from "zod";
 
 export const EVENT_TYPES = [
-  "Conference / Summit",
-  "Workshop / Masterclass",
-  "Speaker / Panel Event",
-  "Networking / Roundtable",
-  "Event Marketing Support",
-  "Full Event Management",
+  "CXO Meet-up",
+  "Business Networking Event",
+  "Business Launch Event",
+  "International Tour / Delegation",
+  "Award Show",
+  "Venue & Hotel Booking",
   "Other",
 ] as const;
 

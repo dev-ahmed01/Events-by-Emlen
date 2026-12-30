@@ -110,6 +110,10 @@
 .reveal.in-view { animation: emlen-rise 0.7s var(--ease-emlen) forwards; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; animation: none !important; } }
 
+/* Hero entrance — staggered via inline animation-delay */
+.hero-reveal { opacity: 0; animation: emlen-rise 0.8s var(--ease-emlen) both; }
+@media (prefers-reduced-motion: reduce) { .hero-reveal { opacity: 1 !important; animation: none !important; } }
+
 /* Focus visibility */
 :focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; border-radius: 4px; }
 

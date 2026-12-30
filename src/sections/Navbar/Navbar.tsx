@@ -7,9 +7,9 @@ import { Button } from "@/elements/Button";
 import { SERVICES } from "@/content/services";
 import { cn } from "@/lib/utils";
 
-const planning = SERVICES.filter((s) => s.menuGroup === "planning");
-const engagement = SERVICES.filter((s) => s.menuGroup === "engagement");
-const marketing = SERVICES.filter((s) => s.menuGroup === "marketing");
+const signature = SERVICES.filter((s) => s.menuGroup === "signature");
+const global = SERVICES.filter((s) => s.menuGroup === "global");
+const support = SERVICES.filter((s) => s.menuGroup === "support");
 
 function MenuLink({ slug, label }: { slug: string; label: string }) {
   return (
@@ -122,16 +122,16 @@ export function Navbar() {
                     </Link>
                   </div>
                   <div>
-                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Planning &amp; Delivery</p>
-                    {planning.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
+                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Signature Events</p>
+                    {signature.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
                   </div>
                   <div>
-                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Engagement &amp; Experiences</p>
-                    {engagement.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
+                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Global &amp; Flagship</p>
+                    {global.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
                   </div>
                   <div className="flex flex-col">
-                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Marketing</p>
-                    {marketing.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
+                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Logistics</p>
+                    {support.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
                     <div className="mt-auto rounded-2xl bg-red-soft p-4">
                       <p className="text-[13px] font-semibold text-ink">Have an event in mind?</p>
                       <p className="mt-1 text-[12px] text-mute">Tell us what you&apos;re planning.</p>

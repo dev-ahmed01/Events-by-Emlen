@@ -1,11 +1,12 @@
 import { z } from "zod";
 
 export const BRIEF_EVENT_TYPES = [
-  "Conference / Summit",
-  "Workshop / Masterclass",
-  "Speaker / Panel Event",
-  "Networking / Roundtable",
-  "Full Event Management",
+  "CXO Meet-up",
+  "Business Networking Event",
+  "Business Launch Event",
+  "International Tour / Delegation",
+  "Award Show",
+  "Venue & Hotel Booking",
   "Not decided yet",
 ] as const;
 
@@ -33,10 +34,10 @@ export const briefSchema = z.object({
 export type BriefInput = z.infer<typeof briefSchema>;
 
 export const SUPPORT_OPTIONS = [
-  "Planning & logistics",
-  "Venue sourcing",
-  "Speakers / facilitators",
-  "Event marketing & promotion",
-  "Registration & attendee management",
+  "Guest-list curation",
+  "Venue & hotel sourcing",
+  "Production & staging",
+  "Travel & logistics",
+  "Marketing & invitations",
   "On-the-day delivery",
 ] as const;

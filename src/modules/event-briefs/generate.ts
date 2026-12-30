@@ -18,7 +18,7 @@ export function generateBrief(input: BriefInput, reference: string): GeneratedBr
   const timeframe = notDecided(input.timeframe) ? "to be confirmed" : input.timeframe!;
   const format = notDecided(input.format) ? "to be confirmed" : input.format;
   const type = notDecided(input.eventType) ? "corporate event" : input.eventType;
-  const support = input.support.length ? input.support : ["Planning & logistics"];
+  const support = input.support.length ? input.support : ["Guest-list curation"];
 
   const promo =
     format === "Virtual"

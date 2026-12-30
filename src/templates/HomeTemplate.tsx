@@ -1,4 +1,4 @@
-import { Hero } from "@/sections/Hero/Hero";
+import { HomeHero } from "@/sections/Hero/HomeHero";
 import { ClientMarquee } from "@/sections/ClientMarquee/ClientMarquee";
 import { Solutions } from "@/sections/Solutions/Solutions";
 import { Approach } from "@/sections/Approach/Approach";
@@ -12,10 +12,7 @@ export function HomeTemplate() {
   const homeFaqs = FAQS.filter((f) => f.category === "home");
   return (
     <>
-      <Hero
-        heading="Your events team, without the overhead."
-        subheading="From conferences and workshops to speaker-led sessions and professional networking events, we help businesses plan, promote and deliver events that bring people together."
-      />
+      <HomeHero />
       <ClientMarquee />
       <Solutions />
       <Approach />
