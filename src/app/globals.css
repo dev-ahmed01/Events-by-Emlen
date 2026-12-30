@@ -695,3 +695,15 @@
 @media(prefers-reduced-motion:reduce){
  .we-benefits .we-benefit-card{transform:none!important;}
 }
+
+/* Match WE's actual highlight frame: width min(1376px, viewport minus 86px),
+ * rather than restricting the cards to Events' narrower 1324px body container. */
+@media(min-width:1101px){
+ .ee-home-hero .ee-highlight-region{
+   position:relative;left:50%;width:min(1376px,calc(100vw - 86px));
+   max-width:none;transform:translateX(-50%);margin:0;
+ }
+}
+@media(min-width:1101px) and (max-width:1250px){
+ .ee-home-hero .ee-highlight-region{width:min(1200px,calc(100vw - 54px));}
+}
