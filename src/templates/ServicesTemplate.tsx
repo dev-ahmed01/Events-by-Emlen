@@ -8,7 +8,7 @@ import { FAQS } from "@/content/faqs";
 
 const SUPPORT_MODES = [
   { title: "Full event management", body: "Hand the whole event to us — from first concept through planning, suppliers and on-the-day delivery." },
-  { title: "Specialist support", body: "Already have a plan? Bring us in for a single element — speakers, promotion, registration or delivery." },
+  { title: "Specialist support", body: "Already have an internal events team? Bring us in for a single element — guest coordination, venue booking, logistics or production." },
 ];
 
 export function ServicesTemplate() {

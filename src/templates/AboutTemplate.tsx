@@ -24,7 +24,7 @@ export function AboutTemplate() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeading eyebrow="Who We Are" title="Your events team, on demand." />
           <div className="space-y-4 text-[15px] leading-relaxed text-slate">
-            <p>Events by Emlen helps businesses outsource their professional events rather than coordinating everything internally. From conferences and summits to workshops, speaker sessions and networking, we act as a dedicated external events partner.</p>
+            <p>Events by Emlen helps businesses outsource their professional events rather than coordinating everything internally. From CXO meet-ups and networking events to award shows, business launches and international delegations, we act as a dedicated external events partner.</p>
             <p>We are a new company, part of the Emlen family of business services. That means we bring a modern, considered approach — and we are honest about where we are. We don&apos;t claim a long back-catalogue of events; we focus on doing the work in front of us properly.</p>
           </div>
         </div>

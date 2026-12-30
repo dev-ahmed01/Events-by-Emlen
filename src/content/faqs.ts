@@ -5,7 +5,7 @@ export type FaqItem = { q: string; a: string; category: string };
 export const FAQS: FaqItem[] = [
   {
     q: "What types of corporate events do you manage?",
-    a: "We support conferences and summits, workshops and masterclasses, speaker-led and panel sessions, networking events and executive roundtables, and the marketing and delivery around them. If your event is professional and business-focused, it is likely something we can help with.",
+    a: "We support CXO meet-ups, business networking events, business launch events, international tours and delegations, corporate award shows, and venue and hotel booking. Each engagement is scoped around your business objectives.",
     category: "home",
   },
   {
@@ -19,13 +19,13 @@ export const FAQS: FaqItem[] = [
     category: "home",
   },
   {
-    q: "Do you arrange speakers and workshop facilitators?",
-    a: "We coordinate speakers and facilitators as part of an engagement — shaping the session, briefing them and managing them on the day. We do not claim access to specific named personalities unless that has been confirmed for your event.",
+    q: "Can you coordinate venues, hotels and international delegations?",
+    a: "Yes. We can help with venue sourcing, hotel arrangements, travel coordination and delegation logistics as part of the agreed event scope. Availability and supplier commitments are confirmed for each brief.",
     category: "home",
   },
   {
     q: "Can we outsource only one part of our event?",
-    a: "Yes. Many clients work with us on a single element — for example speaker coordination, registration and promotion, or on-site delivery — rather than the whole event. We scope the engagement around what you actually need.",
+    a: "Yes. You can work with us on a single element — for example venue and hotel booking, guest coordination or on-site event delivery — rather than the whole event. We scope the engagement around what you actually need.",
     category: "home",
   },
   {
