@@ -94,7 +94,7 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-[24px] border border-line bg-white p-6 shadow-card sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="ee-enquiry-form rounded-[32px] border border-[#ece6e1] bg-white p-6 shadow-[0_20px_43px_rgba(25,25,25,.075)] sm:p-9">
       {/* honeypot */}
       <div className="hidden" aria-hidden="true">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
@@ -102,27 +102,27 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="name">Full Name</Label>
-          <TextInput id="name" name="name" autoComplete="name" invalid={!!errors.name} aria-describedby={errors.name ? "err-name" : undefined} required />
+          <span className="sr-only"><Label htmlFor="name">Full Name</Label></span>
+          <TextInput id="name" name="name" placeholder="Full name *" autoComplete="name" invalid={!!errors.name} aria-describedby={errors.name ? "err-name" : undefined} required />
           <FieldError id="err-name" message={errors.name} />
         </div>
         <div>
-          <Label htmlFor="company">Company Name</Label>
-          <TextInput id="company" name="company" autoComplete="organization" invalid={!!errors.company} aria-describedby={errors.company ? "err-company" : undefined} required />
+          <span className="sr-only"><Label htmlFor="company">Company Name</Label></span>
+          <TextInput id="company" name="company" placeholder="Company name *" autoComplete="organization" invalid={!!errors.company} aria-describedby={errors.company ? "err-company" : undefined} required />
           <FieldError id="err-company" message={errors.company} />
         </div>
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="workEmail">Work Email</Label>
-          <TextInput id="workEmail" name="workEmail" type="email" autoComplete="email" invalid={!!errors.workEmail} aria-describedby={errors.workEmail ? "err-workEmail" : undefined} required />
+          <span className="sr-only"><Label htmlFor="workEmail">Work Email</Label></span>
+          <TextInput id="workEmail" name="workEmail" placeholder="Work email *" type="email" autoComplete="email" invalid={!!errors.workEmail} aria-describedby={errors.workEmail ? "err-workEmail" : undefined} required />
           <FieldError id="err-workEmail" message={errors.workEmail} />
         </div>
         <div>
-          <Label htmlFor="eventType">Event Type</Label>
+          <span className="sr-only"><Label htmlFor="eventType">Event Type</Label></span>
           <Select id="eventType" name="eventType" defaultValue="" invalid={!!errors.eventType} aria-describedby={errors.eventType ? "err-eventType" : undefined} required>
-            <option value="" disabled>Choose…</option>
+            <option value="" disabled>Event type *</option>
             {EVENT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
           </Select>
           <FieldError id="err-eventType" message={errors.eventType} />
@@ -130,8 +130,8 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
       </div>
 
       <div className="mt-4">
-        <Label htmlFor="description">Tell Us About Your Event</Label>
-        <Textarea id="description" name="description" placeholder="What are you planning, and what do you need help with?" invalid={!!errors.description} aria-describedby={errors.description ? "err-description" : undefined} required />
+        <span className="sr-only"><Label htmlFor="description">Tell Us About Your Event</Label></span>
+        <Textarea id="description" name="description" placeholder="Tell us about your event: format, location, audience and what you need help with *" invalid={!!errors.description} aria-describedby={errors.description ? "err-description" : undefined} required />
         <FieldError id="err-description" message={errors.description} />
       </div>
 
@@ -140,7 +140,7 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
         <span className={cn("transition-transform", showMore && "rotate-45")}>+</span> Additional event details
       </button>
 
-      <div className={cn("grid transition-all duration-300", showMore ? "mt-4 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+      <div className={cn("grid transition-all duration-300", showMore ? "mt-4 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")} inert={!showMore}>
         <div className="overflow-hidden">
           <div className="grid gap-4 sm:grid-cols-2">
             <div><Label htmlFor="phone" optional>Phone Number</Label><TextInput id="phone" name="phone" type="tel" autoComplete="tel" /></div>
@@ -170,7 +170,7 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
 
       <p className="mt-4 text-[12px] leading-relaxed text-mute-2">
         We use your details only to respond to this enquiry. See our{" "}
-        <Link href="/privacy-policy/" className="text-red underline underline-offset-2">Privacy Policy</Link>.
+        <Link href="/legal/privacy-policy/" className="text-red underline underline-offset-2">Privacy Policy</Link>.
       </p>
 
       {formError && <p role="alert" className="mt-4 rounded-xl bg-red-soft px-4 py-3 text-[13px] text-red-dark">{formError}</p>}

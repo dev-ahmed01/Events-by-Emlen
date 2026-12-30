@@ -3,6 +3,7 @@ import { Solutions } from "@/sections/Solutions/Solutions";
 import { OurPresence } from "@/sections/OurPresence/OurPresence";
 import { Approach } from "@/sections/Approach/Approach";
 import { WhyDifferent } from "@/sections/WhyDifferent/WhyDifferent";
+import { Enquiry } from "@/sections/Enquiry/Enquiry";
 import { FAQ } from "@/sections/FAQ/FAQ";
 import { FAQS } from "@/content/faqs";
 
@@ -41,7 +42,10 @@ export function ServicesTemplate() {
       {/* 05 — Reuse the WE-style pinned scroll-stacking benefits as Why Us. */}
       <WhyDifferent eyebrow="Why Us" />
 
-      {/* 06 — Reuse the WE-style two-column accordion and existing answers. */}
+      {/* Trust and enquiry form are shared with Home. */}
+      <Enquiry sourcePage="/services/" />
+
+      {/* FAQ — reuse the WE-style two-column accordion. */}
       <FAQ
         items={faqs}
         title="Before you decide."

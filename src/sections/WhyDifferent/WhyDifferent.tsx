@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * WE One-Person Office benefits pattern:
- * one pinned stage, one expanded card, neighbouring collapsed cards.
- * As the visitor scrolls, cards trade places instead of flipping 180deg.
+ * one pinned stage with overlaid cards that flip their expanded state
+ * as the visitor scrolls. The next card covers the previous one, not a 3D spin.
  */
 const BENEFITS = [
   {
@@ -39,7 +39,7 @@ const BENEFITS = [
 ] as const;
 
 const PEEK = 72;
-const FULL = 335;
+const FULL = 350;
 const STICKY_TOP = 115;
 const clamp = (value:number,min:number,max:number) => Math.min(max,Math.max(min,value));
 const mix = (a:number,b:number,t:number) => a+(b-a)*t;
@@ -120,8 +120,8 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="t-eyebrow mb-3">{eyebrow}</p>
-            <h2 className="t-h2">Why work with <span className="text-red">Events by Emlen?</span></h2>
-            <p className="t-lead mt-4 max-w-[750px]">Thoughtfully planned business events, with flexible support and one coordinated approach.</p>
+            <h2 className="t-h2">Limitless opportunities with <span className="text-red">Events by Emlen</span></h2>
+            <p className="t-lead mt-4 max-w-[750px]">From the first conversation to the final guest departure, we bring the details together so your business can focus on the outcome.</p>
           </div>
           <Button href="/contact/" withArrow className="rounded-full">Request a callback</Button>
         </div>
@@ -130,7 +130,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
             {BENEFITS.map((benefit,index)=>(
               <article
                 key={benefit.title}
-                className="we-benefit-card relative overflow-hidden rounded-[28px] border border-white bg-white shadow-[0_16px_36px_rgba(76,47,36,.13)]"
+                className="we-benefit-card relative overflow-hidden rounded-[27px] border border-[#eee9e5] bg-white shadow-[0_15px_32px_rgba(76,47,36,.11)]"
                 style={cardStyle(index,progress)}
               >
                 <div className="absolute inset-y-0 left-0 w-[5px]" style={{background:index%2===0?"#ed2024":"#ffb900"}} aria-hidden="true" />
@@ -148,7 +148,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
                   </button>
                   <h3 className="font-[family-name:var(--font-heading)] text-[clamp(18px,2.2vw,24px)] font-extrabold leading-tight tracking-[-.03em] text-ink lg:hidden">{benefit.title}</h3>
                 </div>
-                <div className="we-benefit-details px-6 pb-6 sm:px-8 sm:pb-8">
+                <div className="we-benefit-details px-6 pb-6 sm:px-8 sm:pb-8" style={enhanced ? {visibility: (1 - Math.abs(index - progress * (BENEFITS.length-1))) > .55 ? "visible" : "hidden"} : undefined}>
                   <div className="grid items-center gap-5 sm:grid-cols-[1.2fr_.8fr] sm:gap-7">
                     <div>
                       <p className="max-w-[590px] text-[14px] leading-[1.75] text-mute sm:text-[15px]">{benefit.description}</p>
@@ -163,7 +163,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
                         ))}
                       </ul>
                     </div>
-                    <div className="relative h-[190px] overflow-hidden rounded-[20px] bg-[#ece3dc] sm:h-[230px]">
+                    <div className="relative h-[190px] overflow-hidden rounded-[21px] bg-[#ece3dc] sm:h-[230px]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={benefit.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                     </div>
