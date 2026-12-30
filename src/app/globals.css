@@ -825,3 +825,85 @@
  .ee-event-format-label{padding:15px 17px;min-height:62px;}
 }
 @media(prefers-reduced-motion:reduce){.ee-event-format-photo{transition:none;}}
+
+
+/* 2026-12-30 WE final shared card parity. WE's matched-card-corners.css
+ * wins after the earlier quadrant 40px rule: BOTH nested radii are 24px. */
+.ee-home-hero .ee-highlight-card,
+.ee-home-hero .ee-highlight-heading{
+ border-radius:24px;
+}
+.ee-home-hero .ee-highlight-heading{min-height:62px;}
+.ee-home-hero .ee-highlight-heading strong{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.035em;}
+.ee-home-hero .ee-highlight-description{font-size:14px;line-height:1.65;color:#161616;}
+.ee-home-hero .ee-highlight-card::before{width:var(--we-fill-size,300%);}
+.ee-home-hero .ee-highlight-card:focus-visible{outline:2px solid #161616;outline-offset:4px;}
+@media(max-width:640px){
+ .ee-home-hero .ee-highlight-card,
+ .ee-home-hero .ee-highlight-heading{border-radius:22px;}
+}
+/* About: image crop and restrained, business-focused value cards. */
+.ee-about-hero-image img{object-position:50% 45%;}
+.ee-about-value-card{
+ border-radius:24px;box-shadow:0 12px 30px rgba(39,28,21,.06);
+ background:linear-gradient(145deg,#fff,#fff9f5);
+}
+.ee-about-value-card:hover,.ee-about-value-card:focus-within{
+ transform:none;box-shadow:0 16px 36px rgba(46,31,23,.1);border-color:#f1d1c7;
+}
+.ee-about-value-card::before{width:36px;height:3px;}
+.ee-about-value-card:hover::before{width:36px;}
+
+/* Flip in place: 3D front/back, rather than scroll displacement. Used by
+ * Home, All Services and each service-detail page through WhyDifferent. */
+.ee-why-flip-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:22px;align-items:stretch;
+}
+.ee-why-flip-card{height:340px;min-width:0;perspective:1300px;}
+.ee-why-flip-control{
+ appearance:none;display:block;position:relative;width:100%;height:100%;
+ padding:0;border:0;border-radius:24px;background:transparent;text-align:left;cursor:pointer;
+}
+.ee-why-flip-control:focus-visible{outline:3px solid #ed2024;outline-offset:4px;}
+.ee-why-flip-inner{display:block;position:relative;width:100%;height:100%;
+ transform-style:preserve-3d;transition:transform .76s cubic-bezier(.22,.8,.2,1);}
+.ee-why-flip-card[data-flipped="true"] .ee-why-flip-inner{transform:rotateY(180deg);}
+.ee-why-flip-face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;
+ border-radius:24px;border:1px solid #e9e3df;box-shadow:0 14px 34px rgba(37,29,24,.12);
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:flat;}
+.ee-why-flip-front{justify-content:space-between;background:#191719;color:#fff;isolation:isolate;}
+.ee-why-flip-image{z-index:-2;}
+.ee-why-flip-overlay{position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,rgba(18,14,12,.40),rgba(18,14,12,.04) 32%,rgba(18,14,12,.88) 100%);}
+.ee-why-flip-index{display:inline-flex;align-self:flex-start;margin:23px 26px;
+ font:700 12px/1.5 var(--font-body);letter-spacing:.15em;color:inherit;}
+.ee-why-flip-front-content{display:flex;flex-direction:column;gap:19px;padding:0 27px 27px;}
+.ee-why-flip-front-content strong{max-width:470px;font:800 clamp(25px,2.45vw,36px)/1.12 var(--font-heading);
+ letter-spacing:-.044em;color:#fff;text-wrap:balance;}
+.ee-why-flip-hint{display:inline-flex;align-items:center;gap:11px;font:600 13px/1.4 var(--font-body);color:#fff;}
+.ee-why-flip-hint span{font-size:20px;}
+.ee-why-flip-back{transform:rotateY(180deg);background:linear-gradient(142deg,#fff,#fff6f0);padding:0 26px 22px;color:#161616;}
+.ee-why-flip-back .ee-why-flip-index{margin:21px 0 10px;color:#ed2024;}
+.ee-why-flip-back-title{font:800 clamp(22px,1.9vw,28px)/1.17 var(--font-heading);letter-spacing:-.035em;color:#161616;}
+.ee-why-flip-description{display:block;margin-top:11px;font:400 13px/1.6 var(--font-body);color:#514e4c;}
+.ee-why-flip-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px;margin-top:19px;}
+.ee-why-flip-point{display:flex;align-items:flex-start;gap:7px;font:600 12px/1.4 var(--font-body);color:#262323;}
+.ee-why-flip-check{display:grid;place-items:center;flex:0 0 18px;width:18px;height:18px;
+ border-radius:50%;background:#ed2024;color:#fff;}
+.ee-why-flip-back-hint{margin-top:auto;padding-top:14px;color:#c51c20;}
+@media(max-width:1100px){.ee-why-flip-card{height:365px;}}
+@media(max-width:800px){
+ .ee-why-flip-grid{grid-template-columns:1fr;gap:16px;}
+ .ee-why-flip-card{height:340px;}
+}
+@media(max-width:500px){
+ .ee-why-flip-card{height:365px;}
+ .ee-why-flip-back{padding:0 18px 18px;}
+ .ee-why-flip-points{gap:8px;}
+ .ee-why-flip-point{font-size:11.5px;}
+ .ee-why-flip-front-content{padding:0 22px 23px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .ee-why-flip-inner{transition:none!important;}
+}

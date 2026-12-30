@@ -8,7 +8,7 @@ const METRICS=[
 ] as const;
 
 /** Same WE trust + enquiry composition, used by Home and All Services. */
-export function Enquiry({sourcePage,serviceSlug}:{sourcePage?:string;serviceSlug?:string}) {
+export function Enquiry({sourcePage,serviceSlug,hideFounderNote=false}:{sourcePage?:string;serviceSlug?:string;hideFounderNote?:boolean}) {
  return (
   <section id="enquiry" className="ee-enquiry bg-[#fff] py-[72px] sm:py-[94px]">
    <div className="container-emlen grid items-start gap-10 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:gap-12">
@@ -21,7 +21,7 @@ export function Enquiry({sourcePage,serviceSlug}:{sourcePage?:string;serviceSlug
           <span>{metric.label}</span>
         </div>)}
       </div>
-      <aside aria-label="A note from the founder" className="ee-founder-note mt-7">
+      {!hideFounderNote&&<aside aria-label="A note from the founder" className="ee-founder-note mt-7">
         <div className="flex items-center gap-4">
           <Image src="/images/founder.webp" alt="Amaan Mirza" width={65} height={65} className="h-[65px] w-[65px] shrink-0 rounded-full object-cover"/>
           <div><strong className="block font-[family-name:var(--font-heading)] text-[19px] font-bold leading-[1.2] text-ink">Amaan Mirza</strong>
@@ -30,7 +30,7 @@ export function Enquiry({sourcePage,serviceSlug}:{sourcePage?:string;serviceSlug
         <p className="mt-5 max-w-[620px] text-[14px] leading-[1.85] text-slate">
           Events by Emlen is built around a simple promise: understand what your business needs, bring the right people together and take responsibility for the details. We believe an event should feel effortless for its hosts — and genuinely valuable for everyone attending.
         </p>
-      </aside>
+      </aside>}
     </div>
     <div className="min-w-0">
       <p className="t-eyebrow mb-3">Let&apos;s Talk</p>

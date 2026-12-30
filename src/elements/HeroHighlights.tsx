@@ -21,8 +21,12 @@ export function HeroHighlights({capabilities=HOME_HIGHLIGHTS,light=false}:{
  const row=useRef<HTMLDivElement>(null);
  const moveFill=(event:MouseEvent<HTMLButtonElement>)=>{
    const rect=event.currentTarget.getBoundingClientRect();
-   event.currentTarget.style.setProperty("--we-fill-x",`${event.clientX-rect.left}px`);
-   event.currentTarget.style.setProperty("--we-fill-y",`${event.clientY-rect.top}px`);
+   const x=Math.max(0,Math.min(rect.width,event.clientX-rect.left));
+   const y=Math.max(0,Math.min(rect.height,event.clientY-rect.top));
+   const diameter=2*Math.hypot(Math.max(x,rect.width-x),Math.max(y,rect.height-y))+8;
+   event.currentTarget.style.setProperty("--we-fill-x",`${x}px`);
+   event.currentTarget.style.setProperty("--we-fill-y",`${y}px`);
+   event.currentTarget.style.setProperty("--we-fill-size",`${diameter}px`);
  };
  const slide=(direction:-1|1)=>{
    const el=row.current;
@@ -38,7 +42,8 @@ export function HeroHighlights({capabilities=HOME_HIGHLIGHTS,light=false}:{
      const active=selected===index;
      return <button key={cap.title} type="button"
       className={cn("ee-highlight-card",active&&"is-active")}
-      onMouseMove={moveFill}
+      onPointerEnter={moveFill}
+      onPointerDown={moveFill}
       onMouseEnter={()=>setSelected(index)}
       onMouseLeave={()=>setSelected(current=>current===index?null:current)}
       onFocus={()=>setSelected(index)}

@@ -10,7 +10,7 @@ const STEPS=[
  {n:"03",stage:"DELIVER",accent:"#ed2024",title:"We deliver the day",body:"We handle production, logistics and on-the-day delivery, so you can focus on your guests."},
 ] as const;
 
-export function Approach({steps,serviceDetail=false}:{steps?:{title:string;detail:string}[];serviceDetail?:boolean}={}){
+export function Approach({steps,serviceDetail=false,about=false}:{steps?:{title:string;detail:string}[];serviceDetail?:boolean;about?:boolean}={}){
  const root=useRef<HTMLDivElement>(null);
  const [play,setPlay]=useState(false);
  useEffect(()=>{
@@ -24,9 +24,9 @@ export function Approach({steps,serviceDetail=false}:{steps?:{title:string;detai
  return <section id="how-it-works" className="ee-process bg-[#fffaf8] py-[64px] sm:py-[78px]">
   <div className="container-emlen ee-process-container">
     <div className="flex flex-wrap items-end justify-between gap-5">
-      <div><p className="t-eyebrow mb-2">{serviceDetail?"Our Approach":"How To Get Started"}</p>
-        <h2 className="ee-process-heading">{serviceDetail?<>From brief to <span className="text-red">delivery.</span></>:<>Your event, <span className="text-red">made simple.</span></>}</h2></div>
-      <Button href="/contact/" withArrow className="h-[49px] rounded-[13px]">Talk with us</Button>
+      <div><p className="t-eyebrow mb-2">{about?"HOW WE HELP BUSINESSES":serviceDetail?"Our Approach":"How To Get Started"}</p>
+        <h2 className="ee-process-heading">{about?<>Your business goals, <span className="text-red">our coordinated support.</span></>:serviceDetail?<>From brief to <span className="text-red">delivery.</span></>:<>Your event, <span className="text-red">made simple.</span></>}</h2></div>
+      {!about&&<Button href="/contact/" withArrow className="h-[49px] rounded-[13px]">Talk with us</Button>}
     </div>
     <div ref={root} className={cn("ee-process-grid relative mt-10 grid gap-6 md:grid-cols-3",play&&"is-animated")}>
       {/* WE's connector only runs in gaps, in steps—not through the middle of the cards. */}
@@ -39,8 +39,8 @@ export function Approach({steps,serviceDetail=false}:{steps?:{title:string;detai
         <span className="ee-process-topbar" aria-hidden="true"/>
         <span className="ee-process-number">{step.n}</span>
         <p className="mb-2 text-[11px] font-bold uppercase tracking-[.13em] text-red">{step.stage}</p>
-        <h3 className="font-[family-name:var(--font-heading)] text-[clamp(20px,1.8vw,26px)] font-extrabold leading-[1.14] tracking-[-.04em]">{serviceDetail?["Understand your brief","We shape the plan","We deliver the day"][index]:step.title}</h3>
-        <p className="mt-3 max-w-[330px] text-[13.25px] leading-[1.67] text-slate">{steps?.[index]?.detail??step.body}</p>
+        <h3 className="font-[family-name:var(--font-heading)] text-[clamp(20px,1.8vw,26px)] font-extrabold leading-[1.14] tracking-[-.04em]">{about?["Understand your objectives","Plan for your audience","Deliver with your team"][index]:serviceDetail?["Understand your brief","We shape the plan","We deliver the day"][index]:step.title}</h3>
+        <p className="mt-3 max-w-[330px] text-[13.25px] leading-[1.67] text-slate">{about?["We start with the business reason behind your event, the audience you want to reach and the outcome that matters.","We recommend the right format, experience and suppliers, with responsibilities and timelines clear from the start.","We coordinate the details and on-the-day delivery, so your people can focus on the connections and results."][index]:steps?.[index]?.detail??step.body}</p>
       </article>)}
     </div>
   </div>

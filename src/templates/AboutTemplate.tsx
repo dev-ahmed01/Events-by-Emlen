@@ -1,7 +1,6 @@
 import { AboutHero } from "@/sections/About/AboutHero";
 import { AboutStory } from "@/sections/About/AboutStory";
 import { AboutPrinciples } from "@/sections/About/AboutPrinciples";
-import { AboutFounder } from "@/sections/About/AboutFounder";
 import { ClientMarquee } from "@/sections/ClientMarquee/ClientMarquee";
 import { OurPresence } from "@/sections/OurPresence/OurPresence";
 import { Approach } from "@/sections/Approach/Approach";
@@ -17,10 +16,9 @@ export function AboutTemplate(){
       <ClientMarquee />
       <AboutStory />
       <AboutPrinciples />
-      <AboutFounder />
       <OurPresence />
-      <Approach />
-      <Enquiry sourcePage="/about/" />
+      <Approach about />
+      <Enquiry sourcePage="/about/" hideFounderNote />
       <FAQ items={FAQS.filter(item=>item.category==="about")}
         title="Before you decide."
         lead="A few useful answers about working with Events by Emlen as your outsourced event partner." />
