@@ -56,7 +56,7 @@ const serviceBodies:Record<string,string[]> = {
 export const SERVICE_VISUALS:Record<string,ServiceVisual> = Object.fromEntries(
  Object.entries(names).map(([slug,entry])=>[slug,{
   lead:entry.lead,accent:entry.accent,background:entry.background,
-  highlights:entry.highlightTitles.map((title,i)=>({title,body:serviceBodies[slug][i]})),
+  highlights:entry.highlightTitles.slice(0,4).map((title,i)=>({title,body:serviceBodies[slug][i]})),
   eventTypes:entry.eventTypes
  }])
 );

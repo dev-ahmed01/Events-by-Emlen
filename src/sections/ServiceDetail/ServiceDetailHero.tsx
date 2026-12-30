@@ -26,7 +26,7 @@ export function ServiceDetailHero({service}:{service:ServiceContent}) {
      <Button href="#lead-magnet" variant="secondary" withArrow className="rounded-[14px] px-6">Build Your Event Brief</Button>
     </div>
    </div>
-   <HeroHighlights light capabilities={visual.highlights}/>
+   <HeroHighlights capabilities={visual.highlights}/>
   </div>
  </section>
  );

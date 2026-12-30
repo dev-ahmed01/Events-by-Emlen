@@ -386,7 +386,7 @@
 
 /* WE hero highlights: inner dotted header, plus/minus, filled red on hover. */
 .ee-home-hero h1 { color:inherit; }
-.ee-hero-highlights { display:grid; grid-template-columns:repeat(5,minmax(0,1fr));gap:12px; }
+.ee-hero-highlights { display:grid; grid-template-columns:repeat(4,minmax(0,1fr));gap:12px; }
 .ee-highlight-card { --hi-text:#161616;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:15px;min-width:0;min-height:228px;padding:13px 13px 21px;text-align:left;border-radius:28px;border:1px solid #f1edeb;background:#fff;color:var(--hi-text);box-shadow:0 18px 35px rgba(0,0,0,.14);overflow:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .3s; }
 .ee-highlight-card::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:300%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ed2024 55%,#d21b20 100%);transform:translate(-50%,-50%) scale(0);transition:transform .7s cubic-bezier(.65,0,.25,1);pointer-events:none;}
 .ee-highlight-card:is(:hover,:focus-visible,.is-active){color:#fff;transform:translateY(-6px);box-shadow:0 23px 42px rgba(237,32,36,.19);}
@@ -399,8 +399,8 @@
 .ee-highlight-card:is(:hover,:focus-visible,.is-active) .ee-highlight-heading{background-color:rgba(180,15,20,.35);background-image:radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.4px);}
 .ee-highlight-card:is(:hover,:focus-visible,.is-active) :is(.ee-highlight-heading strong,.ee-highlight-description){color:#fff;}
 .ee-highlight-card:is(:hover,:focus-visible,.is-active) .ee-highlight-sign{color:#ffb900;}
-@media(max-width:1100px){.ee-hero-highlights {grid-template-columns:repeat(5,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x proximity;padding-block:6px;}.ee-highlight-card{scroll-snap-align:center;}}
-@media(max-width:700px){.ee-hero-highlights{grid-template-columns:repeat(5,220px);gap:10px}.ee-highlight-card{min-height:194px;padding:10px}.ee-highlight-heading{padding:13px;min-height:65px}.ee-highlight-description{padding-inline:10px}.ee-home-hero{min-height:750px;}}
+@media(max-width:1100px){.ee-hero-highlights {grid-template-columns:repeat(2,minmax(0,1fr));padding-block:6px;}}
+@media(max-width:560px){.ee-hero-highlights{grid-template-columns:1fr;gap:10px}.ee-highlight-card{min-height:auto;padding:10px}.ee-highlight-heading{padding:13px;min-height:65px}.ee-highlight-description{padding-inline:10px}.ee-home-hero{min-height:750px;}}
 
 /* Existing six-service content, reference photo-and-frosted-panel mosaic. */
 .ee-service-tile { display:flex;align-items:end;min-height:355px;border:1px solid #f3e8e0;box-shadow:0 14px 28px rgba(32,18,16,.10);transition:transform .28s ease,box-shadow .28s ease; }
