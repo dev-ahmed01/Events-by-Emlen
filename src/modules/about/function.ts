@@ -5,13 +5,11 @@
  */
 export const ABOUT_PAGE = {
   hero: {
-    eyebrow: "ABOUT EVENTS BY EMLEN",
     lead: "Business events,",
     accent: "without the complexity.",
     description: "We help businesses bring the right people together by taking care of the planning, promotion and delivery behind professional events.",
-    image: "/images/services/business-networking.jpg",
-    imageAlt: "Professionals meeting and connecting at a business event",
-    caption: "Your vision. A coordinated team to bring it to life.",
+    image: "/images/services/business-networking.webp",
+    imageAlt: "Corporate guests networking and speaking together at a professional business event",
   },
   introduction: {
     eyebrow: "WHO WE ARE",
@@ -20,14 +18,29 @@ export const ABOUT_PAGE = {
     paragraphs: [
       "Events by Emlen is an outsourced corporate events partner. We work with businesses that have an event to deliver but do not want to build a full in-house events team to make it happen.",
       "Whether it is an executive meet-up, a product launch, a business networking event, an award ceremony or an international delegation, we join the process at the stage where you need us. We help turn the brief into a coordinated plan, align suppliers and people, and support the delivery.",
-      "As a growing member of the Emlen family, we are focused on the quality of each engagement rather than making claims about an extensive event history.",
     ],
-    image: "/images/services/cxo-meetups.jpg",
-    imageAlt: "Business professionals interacting at a meeting",
     points: [
-      { title: "Understand the brief", body: "The objectives, audience and decisions that really matter." },
-      { title: "Build the right plan", body: "A practical programme, clear responsibilities and the right partners." },
-      { title: "Take care of the details", body: "Coordination that keeps your team focused on its guests." },
+      {
+        title: "Understand the brief",
+        body: "We start with your business objectives, audience and the decisions that matter.",
+        image: "/images/services/cxo-meetups.webp",
+        imageAlt: "Business leaders discussing an event brief around a meeting table",
+        imagePosition: "54% center",
+      },
+      {
+        title: "Build the right plan",
+        body: "A practical programme with the right people, suppliers and responsibilities in place.",
+        image: "/images/services/business-launch.jpg",
+        imageAlt: "Professionals attending a corporate presentation",
+        imagePosition: "center 48%",
+      },
+      {
+        title: "Take care of the details",
+        body: "From guest coordination to the event day, we keep the experience running smoothly.",
+        image: "/images/hero.webp",
+        imageAlt: "Corporate speaker presenting to a seated audience",
+        imagePosition: "center 48%",
+      },
     ],
   },
   principles: {

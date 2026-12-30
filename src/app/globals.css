@@ -707,3 +707,68 @@
 @media(min-width:1101px) and (max-width:1250px){
  .ee-home-hero .ee-highlight-region{width:min(1200px,calc(100vw - 54px));}
 }
+
+
+/* About / Who We Are: image-overlay solution cards adapted from WE's
+   approved office-choice tile geometry and glass specification. */
+.ee-about-hero-image{height:clamp(420px,45vw,610px);box-shadow:0 23px 54px rgba(38,22,17,.15);}
+.ee-about-hero-image img{filter:saturate(.99) contrast(1.035);}
+.ee-about-solution-grid{align-items:stretch;}
+.ee-about-solution-card{
+  min-width:0;height:clamp(380px,34vw,470px);
+  border:1px solid rgba(255,255,255,.8);border-radius:29px;
+  background:#302924;box-shadow:0 12px 26px rgba(50,34,27,.095);
+  transition:box-shadow .25s ease;
+}
+.ee-about-solution-card:focus-within,.ee-about-solution-card:hover{box-shadow:0 18px 32px rgba(50,34,27,.14);}
+.ee-about-solution-card::after{
+  content:"";position:absolute;inset:32% 0 0;z-index:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(32,22,18,.30),rgba(46,35,29,.06) 48%,transparent 80%);
+}
+.ee-about-solution-photo{z-index:-1;transform:scale(1);transition:transform .55s ease;}
+.ee-about-solution-card:hover .ee-about-solution-photo,
+.ee-about-solution-card:focus-within .ee-about-solution-photo{transform:scale(1.035);}
+.ee-about-solution-glass{
+  position:absolute;z-index:2;left:16px;right:16px;bottom:15px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:0;
+  min-height:215px;padding:22px 23px 20px;
+  background:linear-gradient(115deg,rgba(255,250,244,.84),rgba(244,231,218,.73));
+  border:1px solid rgba(255,255,255,.83);border-radius:25px;
+  -webkit-backdrop-filter:blur(20px) saturate(165%);
+  backdrop-filter:blur(20px) saturate(165%);
+  box-shadow:0 8px 22px rgba(32,26,22,.14),inset 0 1px 0 rgba(255,255,255,.72);
+}
+.ee-about-solution-title{
+  margin:0;color:#171717;
+  font-family:var(--font-heading);font-size:22px;font-weight:750;
+  line-height:1.13;letter-spacing:-.039em;
+}
+.ee-about-solution-copy{
+  margin:10px 0 17px;max-width:36ch;color:#34302f;
+  font-family:var(--font-body);font-size:12.5px;line-height:1.55;
+}
+.ee-about-solution-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:23px;
+  margin-top:auto;min-height:44px;padding:10px 18px;
+  border:1px solid #161616;border-radius:13px;
+  color:#fff;background:#161616;text-decoration:none;
+  font-family:var(--font-body);font-size:12.5px;font-weight:650;line-height:1.2;
+  transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.ee-about-solution-cta:hover,.ee-about-solution-cta:focus-visible{
+  color:#fff;background:#ed2024;border-color:#ed2024;box-shadow:0 8px 17px rgba(237,32,36,.20);
+}
+.ee-about-solution-cta:focus-visible{outline:2px solid #161616;outline-offset:3px;}
+@media(max-width:1023px){
+ .ee-about-solution-card{height:400px;}
+ .ee-about-solution-glass{left:12px;right:12px;bottom:12px;min-height:222px;padding:18px;border-radius:22px;}
+ .ee-about-solution-title{font-size:21px;}
+}
+@media(max-width:767px){
+ .ee-about-solution-grid{grid-template-columns:1fr;}
+ .ee-about-solution-card{height:405px;}
+ .ee-about-solution-glass{min-height:0;padding:20px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .ee-about-solution-card,.ee-about-solution-photo,.ee-about-solution-cta{transition:none!important;}
+}
