@@ -86,3 +86,54 @@ Do not report notifications as working until a real test email is received.
 ## Reviewing enquiries (launch)
 Until a CMS UI is added, authorised staff read submissions directly via the private DB
 (example query above). There is **no public endpoint** that exposes submitted personal data.
+
+---
+
+## Deployment record — 2026-12-30 (LIVE)
+
+Events by Emlen is deployed and serving at **https://eventsbyemlen.com** (and `www`), with a
+valid Let's Encrypt certificate (expires 2027-03-30).
+
+**Host.** Hostinger VPS `2319655`, `168.231.113.232`, Ubuntu 26.04 + 1Panel. The box also runs
+the **Workspace by Emlen** production stack (compose project `we-hostinger` under `/opt/apps/WE/`),
+whose **Caddy gateway container `we-hostinger-gateway-1` owns ports 80/443**. Events was attached
+to that existing ingress — no second proxy.
+
+**Events stack (fully isolated).** Compose project `events-by-emlen` at
+`/opt/apps/events-by-emlen/repo`:
+- `app` (Next.js standalone) on `127.0.0.1:3080`, also joined to the gateway network
+  `we-hostinger_private` under alias **`events-app`** (via `INGRESS_NETWORK` in the compose).
+- `db` (postgres:16-alpine), volume `events-by-emlen_db`, **no published port**.
+- `migrate` one-shot (built from the Dockerfile `build` stage, where the Prisma CLI has all its
+  deps) runs `prisma migrate deploy`; `app` waits on `service_completed_successfully`.
+- DB migrated (`0001_init`) and seeded (7 services, 7 FAQs, 4 clients, 1 settings row).
+- Secrets in `/opt/apps/events-by-emlen/repo/.env.production` (chmod 600, not in git).
+
+**Deploy / redeploy command (on the VPS):**
+```
+cd /opt/apps/events-by-emlen/repo && git pull --ff-only
+docker compose --env-file .env.production -f infrastructure/compose.production.yml up -d --build
+```
+
+**Ingress wiring.** A site block for `eventsbyemlen.com, www.eventsbyemlen.com`
+→ `reverse_proxy events-app:3000` was added to the gateway Caddyfile
+(`/opt/apps/WE/current/deploy/Caddyfile.hostinger`, backed up as `*.bak-events-*`). WE's own two
+routes were not modified.
+
+### IMPORTANT durability caveats (follow-ups for the operator)
+1. **The running gateway config was stale vs its file.** `we-hostinger-gateway-1` had been running
+   ~5h with an inode-pinned Caddyfile, so `caddy reload` could not see on-disk edits. The Events
+   route was therefore activated **live via the Caddy admin API** (additive `POST` to
+   `srv0/routes`; running config backed up to `/opt/apps/events-by-emlen/caddy-running-config.*.json`).
+   This is a pre-existing WE condition, not introduced here.
+2. **Cross-release durability.** The Events block lives only in the *current* WE release's
+   Caddyfile. A future WE deploy that creates a **new release dir** will ship a fresh Caddyfile
+   **without** the Events block, dropping the route on the next gateway recreate. For permanent
+   routing, add the Events site block to the **Workspace by Emlen repo's** Caddyfile source (both
+   repos are owned by the same team), or give the gateway an `import` of an external `conf.d`
+   directory that holds the Events block outside WE's release tree. Until then, re-add the block
+   (and re-run the admin-API POST, or recreate the gateway) after any WE redeploy.
+
+### Still pending (external materials — do not invent)
+Real contact email/phone/address, logo and brand assets, founder/team photos & testimonials,
+licensed hero/service photography, SMTP credentials, and legal review of the Privacy/Terms drafts.
