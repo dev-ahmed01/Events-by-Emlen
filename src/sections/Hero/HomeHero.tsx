@@ -14,7 +14,7 @@ const CAPABILITIES = [
 ];
 
 export function HomeHero() {
-  const [active,setActive]=useState<number|null>(1);
+  const [active,setActive]=useState<number|null>(2);
   return (
     <section className="ee-home-hero relative isolate overflow-hidden bg-ink text-white">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover"
@@ -24,12 +24,7 @@ export function HomeHero() {
         }}/>
       <div className="container-emlen flex min-h-[780px] flex-col justify-between gap-8 pb-9 pt-[185px] text-center sm:min-h-[870px] sm:gap-10 sm:pb-12 lg:min-h-[min(100svh,980px)]">
         <div className="mx-auto flex max-w-[1090px] flex-1 flex-col items-center justify-center pb-4">
-          <div className="hero-reveal flex items-center justify-center gap-4 text-white/85">
-            <span className="h-px w-10 bg-white/60 sm:w-16"/>
-            <span className="text-[11px] font-semibold uppercase tracking-[.26em] sm:text-[12px]">Corporate Events</span>
-            <span className="h-px w-10 bg-white/60 sm:w-16"/>
-          </div>
-          <h1 className="hero-reveal mt-5 font-[family-name:var(--font-heading)] text-[clamp(2.7rem,6.35vw,5.8rem)] font-extrabold leading-[1.015] tracking-[-.055em] [text-wrap:balance]">
+          <h1 className="hero-reveal mt-0 font-[family-name:var(--font-heading)] text-[clamp(2.7rem,6.35vw,5.8rem)] font-extrabold leading-[1.015] tracking-[-.055em] [text-wrap:balance]">
             <span className="block text-white">Your events team,</span>
             <span className="block text-red">without the overhead.</span>
           </h1>
@@ -53,7 +48,7 @@ export function HomeHero() {
                 aria-pressed={selected}>
                 <span className="ee-highlight-heading">
                   <strong>{cap.title}</strong>
-                  <span className="ee-highlight-sign" aria-hidden="true">{selected?"−":"+"}</span>
+                  <span className="ee-highlight-sign" aria-hidden="true"/>
                 </span>
                 <span className="ee-highlight-description">{cap.body}</span>
               </button>

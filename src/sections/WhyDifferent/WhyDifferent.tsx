@@ -134,8 +134,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
                 style={cardStyle(index,progress)}
               >
                 <div className="absolute inset-y-0 left-0 w-[5px]" style={{background:index%2===0?"#ed2024":"#ffb900"}} aria-hidden="true" />
-                <div className="we-benefit-top relative flex min-h-[72px] items-center gap-4 px-6 py-3 sm:px-8">
-                  <span className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#fff0ed] text-[12px] font-extrabold text-red">0{index+1}</span>
+                <div className="we-benefit-top relative flex min-h-[72px] items-center gap-2 px-6 py-3 sm:px-8">
                   <button
                     type="button"
                     className="hidden min-h-11 flex-1 items-center justify-between gap-4 text-left font-[family-name:var(--font-heading)] text-[clamp(17px,2vw,23px)] font-extrabold leading-tight tracking-[-.03em] text-ink transition-colors hover:text-red focus-visible:text-red lg:flex"
@@ -144,7 +143,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
                     onClick={()=>goTo(index)}
                   >
                     <span>{benefit.title}</span>
-                    <span className="text-[18px] font-normal text-red" aria-hidden="true">{activeIndex===index?"−":"+"}</span>
+                    <span className="sr-only">{activeIndex===index?"Active section":"Show section"}</span>
                   </button>
                   <h3 className="font-[family-name:var(--font-heading)] text-[clamp(18px,2.2vw,24px)] font-extrabold leading-tight tracking-[-.03em] text-ink lg:hidden">{benefit.title}</h3>
                 </div>

@@ -19,12 +19,12 @@ export function OurPresence(){
  return (
   <section id="our-presence" aria-labelledby="presence-title" className="ee-presence-section bg-[#f7f6f4]">
     <div className="container-emlen flex w-full flex-col items-center">
-      <div className="max-w-[1070px] text-center">
+      <div className="max-w-[1120px] text-center">
         <p className="t-eyebrow mb-2">Our Presence</p>
-        <h2 id="presence-title" className="t-h2">Across borders. <span className="text-red">Connected by purpose.</span></h2>
+        <h2 id="presence-title" className="t-h2 ee-presence-title">Across borders. <span className="text-red">Connected by purpose.</span></h2>
         <p className="t-lead mt-3">Present across seven countries in Europe, Asia and North America.</p>
       </div>
-      <div className="ee-presence-map relative mt-4 w-full max-w-[1120px]">
+      <div className="ee-presence-map relative mt-2 w-full max-w-[1320px]">
         <svg aria-hidden="true" className="block h-full w-full" viewBox="0 0 1080 520" preserveAspectRatio="xMidYMid meet">
           {[180,360,540,720,900].map(x=><line key={`lon-${x}`} x1={x} y1="0" x2={x} y2={H} stroke="#e7e2dd" strokeWidth=".8" strokeDasharray="4 7"/>)}
           {[104,208,312,416].map(y=><line key={`lat-${y}`} x1="0" y1={y} x2={W} y2={y} stroke="#e7e2dd" strokeWidth=".8" strokeDasharray="4 7"/>)}

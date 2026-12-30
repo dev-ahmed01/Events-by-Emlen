@@ -5,79 +5,69 @@ import { SERVICES } from "@/content/services";
 import { SITE } from "@/content/site";
 import { LEGAL_DOCUMENTS } from "@/content/legal";
 
-const NAV = [
+const NAV=[
   {label:"Home",href:"/"},
   {label:"About Us",href:"/about/"},
   {label:"Our Services",href:"/services/"},
   {label:"Upcoming Events",href:"/upcoming-events/"},
   {label:"Contact",href:"/contact/"},
 ] as const;
-
-const groups = [
-  SERVICES.filter(service=>service.menuGroup==="signature"),
-  SERVICES.filter(service=>service.menuGroup!=="signature"),
-];
+const SERVICE_GROUPS=[
+  {title:"Signature events",services:SERVICES.filter(s=>s.menuGroup==="signature")},
+  {title:"Global & logistics",services:SERVICES.filter(s=>s.menuGroup!=="signature")},
+] as const;
 
 export function Footer() {
-  return (
-    <footer className="border-t border-[#f0ece8] bg-white text-ink" aria-label="Site footer">
-      <div className="container-emlen pb-6 pt-[70px] sm:pt-[78px]">
-        {/* WE layout: brand / two-column solutions / navigation / utilities. */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.15fr_2.05fr_.8fr_1.12fr] lg:gap-x-[clamp(26px,3vw,46px)]">
-          <div className="min-w-0">
-            <Logo className="text-[26px]" />
-            <p className="mt-5 max-w-[245px] text-[14px] leading-[1.75] text-mute">{SITE.footerTagline}</p>
-            <Button href="/contact/" withArrow className="mt-6 min-h-11 rounded-[13px] px-5">Discuss Your Event</Button>
-          </div>
-
-          <nav className="min-w-0" aria-label="Event services">
-            <h2 className="mb-5 font-[family-name:var(--font-body)] text-[16px] font-semibold text-ink">Our Services</h2>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
-              {groups.map((group,index)=>(
-                <div key={index}>
-                  <h3 className="mb-3 text-[12px] font-bold text-red">{index===0?"Business Events":"Global & Logistics"}</h3>
-                  <ul className="space-y-[11px]">
-                    {group.map(service=>(
-                      <li key={service.slug}><Link href={`/services/${service.slug}/`} className="text-[13px] leading-[1.65] text-slate transition-colors hover:text-red hover:underline hover:underline-offset-4">{service.menuLabel}</Link></li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </nav>
-
-          <nav className="min-w-0" aria-label="Footer navigation">
-            <h2 className="mb-5 font-[family-name:var(--font-body)] text-[16px] font-semibold text-ink">Navigate</h2>
-            <ul className="space-y-[11px]">
-              {NAV.map(link=><li key={link.href}><Link href={link.href} className="text-[13px] leading-[1.65] text-slate transition-colors hover:text-red hover:underline hover:underline-offset-4">{link.label}</Link></li>)}
+ return <footer className="ee-footer border-t border-[#efeae5] bg-white text-ink" aria-label="Site footer">
+   <div className="container-emlen pb-8 pt-14 sm:pt-16">
+    <div className="ee-footer-grid grid gap-9 md:grid-cols-2 lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.93fr)_minmax(0,.7fr)_minmax(0,.98fr)] lg:gap-10">
+      <div className="min-w-0">
+        <Logo className="text-[25px]"/>
+        <p className="mt-4 max-w-[215px] text-[13.5px] leading-[1.8] text-mute">{SITE.footerTagline}</p>
+        <Button href="/contact/" withArrow className="mt-5 min-h-11 rounded-[13px] px-5">Discuss Your Event</Button>
+      </div>
+      <nav aria-label="Our services" className="min-w-0">
+        <h2 className="ee-footer-heading">Our Services</h2>
+        <div className="grid grid-cols-2 gap-5 sm:gap-7">
+          {SERVICE_GROUPS.map(group=><div key={group.title} className="min-w-0">
+            <h3 className="ee-footer-group-heading">{group.title}</h3>
+            <ul className="grid gap-2.5">
+              {group.services.map(service=><li key={service.slug}>
+                <Link href={`/services/${service.slug}/`} className="ee-footer-link">{service.menuLabel}</Link>
+              </li>)}
             </ul>
-          </nav>
-
-          <div className="min-w-0 space-y-7">
-            <nav aria-label="Legal policies">
-              <h2 className="mb-5 font-[family-name:var(--font-body)] text-[16px] font-semibold text-ink">Legal</h2>
-              <ul className="space-y-[11px]">
-                <li><Link className="text-[13px] font-semibold text-red hover:underline" href="/legal/">Terms & Policies</Link></li>
-                {LEGAL_DOCUMENTS.map(doc=>(
-                  <li key={doc.slug}><Link href={`/legal/${doc.slug}/`} className="text-[13px] leading-[1.65] text-slate transition-colors hover:text-red hover:underline hover:underline-offset-4">{doc.title}</Link></li>
-                ))}
-              </ul>
-            </nav>
-            <div>
-              <h2 className="mb-3 font-[family-name:var(--font-body)] text-[16px] font-semibold text-ink">Connect</h2>
-              <ul className="space-y-[9px] text-[13px] leading-[1.65] text-slate">
-                <li>{SITE.contactEmail ? <a className="break-all hover:text-red" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> : <Link className="text-red hover:underline" href="/contact/">Send an enquiry</Link>}</li>
-                {SITE.address && <li className="whitespace-pre-line">{SITE.address}</li>}
-                {SITE.contactPhone && <li><a className="hover:text-red" href={`tel:${SITE.contactPhone}`}>{SITE.contactPhone}</a></li>}
-                {SITE.socialLinks.map(item=><li key={item.url}><a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:text-red">{item.label}</a></li>)}
-              </ul>
-            </div>
-          </div>
+          </div>)}
         </div>
-        <div className="mt-14 border-t border-[#ede8e4] pt-6">
-          <p className="text-[12.5px] leading-[1.7] text-mute">{SITE.copyrightText}</p>
+      </nav>
+      <nav aria-label="Explore Events by Emlen" className="min-w-0">
+        <h2 className="ee-footer-heading">Explore</h2>
+        <ul className="grid gap-2.5">
+          {NAV.map(link=><li key={link.href}><Link href={link.href} className="ee-footer-link">{link.label}</Link></li>)}
+        </ul>
+      </nav>
+      <div className="min-w-0">
+        <nav aria-label="Legal policies">
+          <h2 className="ee-footer-heading">Legal</h2>
+          <ul className="grid gap-2.5">
+            <li><Link href="/legal/" className="ee-footer-link font-semibold text-red">All policies</Link></li>
+            {LEGAL_DOCUMENTS.map(doc=><li key={doc.slug}><Link href={`/legal/${doc.slug}/`} className="ee-footer-link">{doc.title}</Link></li>)}
+          </ul>
+        </nav>
+        <div className="mt-7">
+          <h2 className="ee-footer-heading mb-3">Contact</h2>
+          {SITE.contactEmail?<a href={`mailto:${SITE.contactEmail}`} className="ee-footer-link break-all">{SITE.contactEmail}</a>:
+             <Link href="/contact/" className="ee-footer-link text-red">Send an enquiry</Link>}
+          {SITE.contactPhone&&<a href={`tel:${SITE.contactPhone}`} className="ee-footer-link mt-2 block">{SITE.contactPhone}</a>}
+          {SITE.socialLinks.length>0&&<ul className="mt-3 flex flex-wrap gap-3">
+            {SITE.socialLinks.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="ee-footer-link">{s.label}</a></li>)}
+          </ul>}
         </div>
       </div>
-    </footer>
-  );
+    </div>
+    <div className="mt-11 flex flex-wrap items-center justify-between gap-4 border-t border-[#ede8e4] pt-5">
+      <p className="text-[12px] leading-[1.7] text-mute">{SITE.copyrightText}</p>
+      <Link href="/legal/" className="text-[12px] text-mute hover:text-red">Terms &amp; Policies</Link>
+    </div>
+   </div>
+ </footer>;
 }

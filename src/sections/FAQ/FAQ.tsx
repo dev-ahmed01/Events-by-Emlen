@@ -19,9 +19,9 @@ export function FAQ({items,eyebrow,title="Before you decide.",lead="Answers to t
  const [open,setOpen]=useState<number|null>(0),prefix=useId();
  const hasDot=title.endsWith(".");
  return <section id="faqs" className="ee-faq bg-white py-[86px] sm:py-[104px]">
-   <div className="container-emlen grid gap-10 lg:grid-cols-[minmax(0,.76fr)_minmax(0,1.24fr)] lg:items-center lg:gap-[65px]">
-    <div><>{eyebrow&&<p className="t-eyebrow mb-3">{eyebrow}</p>}</>
-      <h2 className="font-[family-name:var(--font-heading)] text-[clamp(42px,4vw,60px)] font-extrabold leading-[1.04] tracking-[-.05em] text-ink">{hasDot?title.slice(0,-1):title}{hasDot&&<span className="text-red">.</span>}</h2>
+   <div className="container-emlen grid gap-10 lg:grid-cols-[minmax(0,.76fr)_minmax(0,1.24fr)] lg:items-start lg:gap-[65px]">
+    <div className="ee-faq-intro self-start"><>{eyebrow&&<p className="t-eyebrow mb-3">{eyebrow}</p>}</>
+      <h2 className="max-w-[425px] font-[family-name:var(--font-heading)] text-[clamp(38px,3.8vw,58px)] font-extrabold leading-[1.04] tracking-[-.05em] text-ink">{hasDot?title.slice(0,-1):title}{hasDot&&<span className="text-red">.</span>}</h2>
       {lead&&<p className="mt-6 max-w-[420px] text-[clamp(14px,1.23vw,16px)] leading-[1.85] text-mute">{lead}</p>}
     </div>
     <div className="grid gap-[13px]">

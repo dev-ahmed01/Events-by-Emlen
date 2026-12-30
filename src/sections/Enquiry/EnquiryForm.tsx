@@ -6,7 +6,6 @@ import { EVENT_TYPES, enquirySchema } from "@/modules/enquiries/schema";
 import { Label, FieldError, TextInput, Textarea, Select } from "@/elements/forms";
 import { Button } from "@/elements/Button";
 import { Chevron } from "@/elements/icons";
-import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -15,7 +14,6 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [reference, setReference] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
-  const [showMore, setShowMore] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -94,7 +92,7 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="ee-enquiry-form rounded-[32px] border border-[#ece6e1] bg-white p-6 shadow-[0_20px_43px_rgba(25,25,25,.075)] sm:p-9">
+    <form onSubmit={onSubmit} noValidate className="ee-enquiry-form rounded-[30px] border border-[#ece6e1] bg-white p-6 shadow-[0_20px_43px_rgba(25,25,25,.075)] sm:p-9">
       {/* honeypot */}
       <div className="hidden" aria-hidden="true">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
@@ -135,42 +133,10 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
         <FieldError id="err-description" message={errors.description} />
       </div>
 
-      {/* Progressive disclosure */}
-      <button type="button" onClick={() => setShowMore((v) => !v)} aria-expanded={showMore} className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-red">
-        <span className={cn("transition-transform", showMore && "rotate-45")}>+</span> Additional event details
-      </button>
-
-      <div className={cn("grid transition-all duration-300", showMore ? "mt-4 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")} inert={!showMore}>
-        <div className="overflow-hidden">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div><Label htmlFor="phone" optional>Phone Number</Label><TextInput id="phone" name="phone" type="tel" autoComplete="tel" /></div>
-            <div><Label htmlFor="eventDate" optional>Preferred Date / Timeframe</Label><TextInput id="eventDate" name="eventDate" placeholder="e.g. Q2 2026, or not decided yet" /></div>
-            <div><Label htmlFor="attendees" optional>Expected Attendees</Label><TextInput id="attendees" name="attendees" placeholder="e.g. 50–100" /></div>
-            <div><Label htmlFor="location" optional>Event Location</Label><TextInput id="location" name="location" placeholder="e.g. London, or virtual" /></div>
-            <div><Label htmlFor="services" optional>Services Required</Label><TextInput id="services" name="services" placeholder="e.g. speakers, marketing" /></div>
-            <div>
-              <Label htmlFor="budgetRange" optional>Estimated Budget (GBP)</Label>
-              <Select id="budgetRange" name="budgetRange" defaultValue="">
-                <option value="">Prefer not to say</option>
-                <option>Not decided yet</option>
-                <option>Under £5,000</option>
-                <option>£5,000 – £15,000</option>
-                <option>£15,000 – £50,000</option>
-                <option>£50,000+</option>
-              </Select>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <label className="mt-5 flex items-start gap-3 text-[13px] text-mute">
-        <input type="checkbox" name="marketingOptIn" className="mt-0.5 h-4 w-4 accent-[var(--color-red)]" />
-        <span>Keep me updated with occasional event insights from Events by Emlen. (Optional — unrelated to handling this enquiry.)</span>
-      </label>
-
-      <p className="mt-4 text-[12px] leading-relaxed text-mute-2">
-        We use your details only to respond to this enquiry. See our{" "}
-        <Link href="/legal/privacy-policy/" className="text-red underline underline-offset-2">Privacy Policy</Link>.
+      {/* Short privacy explanation without marketing opt-in or extra-details UI. */}
+      <p className="mt-4 text-[11.5px] leading-[1.7] text-mute-2">
+        We use your information to respond to this enquiry. Read our{" "}
+        <Link href="/legal/privacy-policy/" className="font-medium text-red underline underline-offset-2">Privacy Policy</Link>.
       </p>
 
       {formError && <p role="alert" className="mt-4 rounded-xl bg-red-soft px-4 py-3 text-[13px] text-red-dark">{formError}</p>}
