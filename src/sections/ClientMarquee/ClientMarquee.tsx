@@ -1,20 +1,30 @@
 import { CLIENTS, type Client } from "@/content/clients";
 
 function LogoChip({ client }: { client: Client }) {
+  const isMark = client.logoType === "mark";
   return (
     <a
       href={client.website}
       target="_blank"
       rel="noopener noreferrer"
-      className="mx-4 flex h-[70px] min-w-[190px] items-center justify-center rounded-2xl border border-line bg-white px-7 shadow-card transition-transform duration-300 hover:-translate-y-0.5"
+      aria-label={client.name}
+      className="mx-4 flex h-[74px] min-w-[210px] items-center justify-center gap-3 rounded-2xl border border-line bg-white px-7 shadow-card transition-transform duration-300 hover:-translate-y-0.5"
     >
-      {client.logoAsset ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={client.logoAsset} alt={client.altText} className="max-h-8 w-auto object-contain" />
-      ) : (
+      {!client.logoAsset ? (
         <span className="font-[family-name:var(--font-heading)] text-[16px] font-bold tracking-[-0.02em] text-ink">
           {client.name}
         </span>
+      ) : isMark ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={client.logoAsset} alt="" className="h-9 w-9 shrink-0 rounded-[7px] object-contain" />
+          <span className="font-[family-name:var(--font-heading)] text-[16px] font-bold tracking-[-0.02em] text-ink whitespace-nowrap">
+            {client.name}
+          </span>
+        </>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={client.logoAsset} alt={client.altText} className="max-h-9 w-auto object-contain" />
       )}
     </a>
   );

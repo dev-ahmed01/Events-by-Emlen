@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { Button } from "@/elements/Button";
 
@@ -7,6 +9,9 @@ import { Button } from "@/elements/Button";
  * title strip pins under the one before it, so the strips accumulate at the top
  * as you scroll, while each card's body flips open on the way in and is then
  * covered by the next card. No tap needed — it is driven entirely by scroll.
+ *
+ * The fold-open is driven by an IntersectionObserver (not the newer CSS
+ * scroll-timeline), so the animation plays reliably in every browser.
  * One component, used on the home page and every service page.
  */
 const BENEFITS = [
@@ -37,6 +42,33 @@ const BENEFITS = [
 ] as const;
 
 export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}) {
+  const stackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const stack = stackRef.current;
+    if (!stack) return;
+    stack.classList.add("ee-bn-js");
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>(".ee-bn-card"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      cards.forEach((c) => c.classList.add("is-open"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-open");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -42% 0px", threshold: 0.01 },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section id="why-different" className="ee-bn-section bg-[#fffaf7] py-20 sm:py-24">
       <div className="container-emlen">
@@ -49,7 +81,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
           <Button href="/contact/" withArrow className="rounded-full">Discuss Your Event</Button>
         </div>
 
-        <div className="ee-bn-stack mt-10">
+        <div ref={stackRef} className="ee-bn-stack mt-10">
           {BENEFITS.map((benefit, i) => (
             <article
               key={benefit.title}

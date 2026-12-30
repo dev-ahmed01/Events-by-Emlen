@@ -14,10 +14,10 @@ export function ServiceDetailHero({service}:{service:ServiceContent}) {
   <div className="ee-service-ambient" aria-hidden="true"/>
   <ServiceIllustration slug={service.slug} side="left"/>
   <ServiceIllustration slug={service.slug} side="right"/>
-  <div className="container-emlen relative z-10 flex min-h-[810px] flex-col justify-between gap-8 pb-9 pt-[190px] text-center sm:min-h-[860px] sm:pb-12">
+  <div className="container-emlen relative z-10 flex min-h-[720px] flex-col justify-between gap-8 pb-9 pt-[150px] text-center sm:min-h-[760px] sm:pb-12">
    <div className="mx-auto flex max-w-[1050px] flex-1 flex-col items-center justify-center pb-5">
-    <p className="t-eyebrow mb-4">{service.name}</p>
-    <h1 className="ee-service-detail-heading font-[family-name:var(--font-heading)] font-extrabold tracking-[-.052em] leading-[1.075] text-ink">
+    <span className="ee-service-eyebrow">{service.name}</span>
+    <h1 className="ee-service-detail-heading mt-6 font-[family-name:var(--font-heading)] font-extrabold tracking-[-.052em] leading-[1.075] text-ink">
      {visual.lead} <span className="text-red">{visual.accent}</span>
     </h1>
     <p className="mx-auto mt-6 max-w-[740px] text-[clamp(15px,1.28vw,18px)] leading-[1.75] text-slate">{service.heroSubheading}</p>

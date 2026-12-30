@@ -24,7 +24,7 @@ export function EventTypeMosaic({service}:{service:ServiceContent}) {
    <div className="ee-event-format-grid mt-10">
     {visual.eventTypes.map((title,i)=>{
       const name=photos[i];const src=name==="hero.webp"?"/images/hero.webp":`/images/services/${name}`;
-      return <article className={"ee-event-format-tile "+(i===2?"ee-event-format-featured":"")} key={title}>
+      return <article className="ee-event-format-tile" key={title}>
         <Image src={src} alt="" fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 50vw"
          className="ee-event-format-photo object-cover"/>
         <div className="ee-event-format-label">
