@@ -16,9 +16,10 @@ function MenuLink({ slug, label }: { slug: string; label: string }) {
   return (
     <Link
       href={`/services/${slug}/`}
-      className="block rounded-xl px-3 py-2 text-[14px] text-slate transition-colors hover:bg-paper hover:text-ink"
+      className="group flex min-h-11 items-center justify-between gap-2 border-b border-[#eee8e1] py-3 text-[14px] font-medium leading-snug text-[#262323] transition-[color,padding] duration-200 hover:pl-1 hover:text-red last:border-0"
     >
-      {label}
+      <span>{label}</span>
+      <Chevron className="h-3.5 w-3.5 shrink-0 text-[#8b8580] transition-transform group-hover:translate-x-1 group-hover:text-red" />
     </Link>
   );
 }
@@ -67,11 +68,11 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto w-[calc(100%-24px)] max-w-[1460px] pt-3 sm:w-[calc(100%-36px)] sm:pt-3">
+      <div className="mx-auto w-[calc(100%-24px)] max-w-[1410px] pt-3 sm:w-[calc(100%-36px)] sm:pt-4">
         <nav
           aria-label="Primary"
           className={cn(
-            "nav-glass relative flex min-h-[70px] items-center justify-between gap-4 rounded-full py-2 pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:pl-7 sm:pr-3",
+            "nav-glass relative flex min-h-[72px] items-center justify-between gap-4 rounded-full py-2 pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:min-h-[76px] sm:pl-7 sm:pr-3",
             scrolled ? "nav-glass-solid shadow-float" : "shadow-card"
           )}
         >
@@ -108,36 +109,37 @@ export function Navbar() {
               {/* Mega panel — kept inside the hoverable <li>, no gap */}
               <div
                 className={cn(
-                  "absolute left-1/2 top-full z-50 w-[min(92vw,1150px)] -translate-x-1/2 pt-2 transition-[opacity,transform,visibility] duration-250",
+                  "absolute left-1/2 top-full z-50 w-[min(92vw,1140px)] -translate-x-1/2 pt-2 transition-[opacity,transform,visibility] duration-250",
                   megaOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"
                 )}
               >
-                <div className="grid grid-cols-4 gap-5 rounded-[30px] border border-white/80 bg-white/95 p-7 shadow-[0_25px_70px_rgba(30,20,18,0.17)] backdrop-blur-2xl">
-                  <div className="pr-2">
-                    <p className="t-eyebrow mb-2">What We Do</p>
-                    <p className="text-[13px] leading-relaxed text-mute">
+                <div className="grid grid-cols-[1.04fr_.87fr_.87fr_1.2fr] gap-0 rounded-[28px] border border-white bg-[linear-gradient(145deg,rgba(255,255,255,.985),rgba(255,253,249,.97))] p-[clamp(20px,2.4vw,34px)] shadow-[0_22px_65px_rgba(46,30,24,.16)] backdrop-blur-[28px]">
+                  <div className="min-w-0 pr-6 pt-2">
+                    <h2 className="font-[family-name:var(--font-heading)] text-[21px] font-semibold leading-[1.2] tracking-[-.035em] text-ink">Our Services</h2>
+                    <p className="mt-4 max-w-[240px] text-[13px] leading-[1.7] text-mute">
                       Corporate event solutions built around your business objectives.
                     </p>
-                    <Link href="/services/" className="group mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-red hover:text-red-dark">
-                      Explore All Services <Chevron className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <Link href="/services/" onClick={()=>setMegaOpen(false)} className="group mt-6 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-red hover:text-red-dark">
+                      Explore All Services <Chevron className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
-                  <div>
-                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Signature Events</p>
+                  <div className="min-w-0 border-l border-[#eae5df] px-5 pt-2">
+                    <h3 className="mb-3 font-[family-name:var(--font-heading)] text-[19px] font-semibold leading-tight tracking-[-.035em] text-ink">Signature Events</h3>
                     {signature.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
                   </div>
-                  <div>
-                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Global &amp; Flagship</p>
+                  <div className="min-w-0 border-l border-[#eae5df] px-5 pt-2">
+                    <h3 className="mb-3 font-[family-name:var(--font-heading)] text-[19px] font-semibold leading-tight tracking-[-.035em] text-ink">Global &amp; Flagship</h3>
                     {global.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
                   </div>
-                  <div className="flex flex-col">
-                    <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-mute-2">Logistics</p>
+                  <div className="flex min-w-0 flex-col border-l border-[#eae5df] pl-5 pt-2">
+                    <h3 className="mb-3 font-[family-name:var(--font-heading)] text-[19px] font-semibold leading-tight tracking-[-.035em] text-ink">Logistics</h3>
                     {support.map((s) => <MenuLink key={s.slug} slug={s.slug} label={s.menuLabel} />)}
-                    <div className="mt-auto rounded-2xl bg-red-soft p-4">
-                      <p className="text-[13px] font-semibold text-ink">Have an event in mind?</p>
-                      <p className="mt-1 text-[12px] text-mute">Tell us what you&apos;re planning.</p>
-                      <Link href="/contact/" className="group mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-red hover:text-red-dark">
-                        Discuss Your Event <Chevron className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <div className="group relative mt-5 overflow-hidden rounded-[22px] border border-white/85 bg-[linear-gradient(145deg,#fff2e7,#ffdab5)] p-5 shadow-[0_12px_28px_rgba(105,58,29,.10)]">
+                      <span className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/40 blur-xl" aria-hidden="true"/>
+                      <p className="relative font-[family-name:var(--font-heading)] text-[19px] font-bold tracking-[-.03em] text-ink">Have an event in mind?</p>
+                      <p className="relative mt-2 text-[12px] leading-relaxed text-[#64544c]">Tell us what you're planning and we'll help shape the brief.</p>
+                      <Link href="/contact/" onClick={()=>setMegaOpen(false)} className="relative mt-5 flex min-h-11 items-center justify-between gap-3 rounded-[12px] bg-ink px-4 text-[13px] font-semibold text-white transition-colors hover:bg-red">
+                        Discuss Your Event <Chevron className="h-4 w-4" />
                       </Link>
                     </div>
                   </div>

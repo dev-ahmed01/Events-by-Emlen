@@ -5,83 +5,47 @@ import { Button } from "@/elements/Button";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
-  {
-    n: "01",
-    accent: "#ED2024",
-    stage: "DISCOVER",
-    title: "Tell us your brief",
-    body: "Share your objectives, audience, dates and budget — the whole event or a single element.",
-  },
-  {
-    n: "02",
-    accent: "#ffb900",
-    stage: "PLAN",
-    title: "We shape the plan",
-    body: "We design the event and recommend the right format, suppliers and promotion for your goals.",
-  },
-  {
-    n: "03",
-    accent: "#ED2024",
-    stage: "DELIVER",
-    title: "We deliver the day",
-    body: "We handle production, logistics and on-the-day delivery end to end, so you can focus on your guests.",
-  },
-];
+  { n: "01", stage: "DISCOVER", accent: "#ED2024", title: "Tell us your brief", body: "Share your objectives, audience, dates and budget — the whole event or a single element." },
+  { n: "02", stage: "PLAN", accent: "#FFB900", title: "We shape the plan", body: "We design the event and recommend the right format, suppliers and promotion for your goals." },
+  { n: "03", stage: "DELIVER", accent: "#ED2024", title: "We deliver the day", body: "We handle production, logistics and on-the-day delivery, so you can focus on your guests." },
+] as const;
 
+/** Shared with Home and All Services. Based on WE's three rising glass step cards. */
 export function Approach() {
   const ref = useRef<HTMLDivElement>(null);
-  const [play, setPlay] = useState(false);
   const [ready, setReady] = useState(false);
+  const [play, setPlay] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    setReady(true);
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect(); } },
-      { threshold: 0.3 }
-    );
+    const el=ref.current;
+    if (!el || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io=new IntersectionObserver(([entry])=> {
+      if(entry.isIntersecting) {setPlay(true);io.disconnect();}
+    },{threshold:.2});
     io.observe(el);
-    return () => io.disconnect();
+    setReady(true);
+    return ()=>io.disconnect();
   }, []);
 
   return (
-    <section className="bg-paper py-20 sm:py-28" id="how-it-works">
+    <section id="how-it-works" className="bg-[#fffaf7] py-[84px] sm:py-[104px]">
       <div className="container-emlen">
-        {/* Heading row */}
-        <div className="grid items-end gap-6 md:grid-cols-3 md:gap-8">
-          <div className="md:col-span-2">
-            <p className="t-eyebrow mb-3">How it works</p>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="t-eyebrow mb-4">Our Approach</p>
             <h2 className="t-h2">Your event, <span className="text-red">made simple.</span></h2>
           </div>
-          <div className="md:justify-self-end">
-            <Button href="/contact/" withArrow className="rounded-full">Talk with us</Button>
-          </div>
+          <Button href="/contact/" withArrow className="rounded-full">Talk with us</Button>
         </div>
-
-        {/* Staircase steps */}
-        <div ref={ref} className={cn("hs-grid mt-14 grid gap-7 md:grid-cols-3 md:gap-8", ready && "ready", play && "play")}>
-          {STEPS.map((s) => (
-            <div key={s.n} className="hs-step">
-              <article
-                className="relative min-h-[172px] rounded-[22px] border border-[#f0e6e0] bg-white px-7 pb-6 pt-8 shadow-card"
-                style={{ ["--ac" as string]: s.accent }}
-              >
-                {/* top-right accent tab */}
-                <span className="absolute right-7 top-0 h-1.5 w-12 rounded-b-md" style={{ background: s.accent }} aria-hidden="true" />
-                {/* number badge */}
-                <span
-                  className="absolute -top-[17px] left-6 grid h-11 w-11 place-items-center rounded-full font-[family-name:var(--font-heading)] text-[15px] font-extrabold text-white"
-                  style={{ background: s.accent, boxShadow: "0 10px 22px -6px rgba(0,0,0,.35), 0 0 0 4px #fffaf7" }}
-                >
-                  {s.n}
-                </span>
-                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-red">{s.stage}</p>
-                <h3 className="mb-2 font-[family-name:var(--font-heading)] text-[22px] font-extrabold leading-tight tracking-[-0.04em] text-ink">
-                  {s.title}
-                </h3>
-                <p className="text-[14.5px] leading-relaxed text-mute">{s.body}</p>
+        <div ref={ref} className={cn("we-steps relative mt-16 grid items-start gap-7 md:grid-cols-3 md:gap-6",ready&&"ready",play&&"play")}>
+          <div className="we-step-line" aria-hidden="true" />
+          {STEPS.map(s=>(
+            <div key={s.n} className="we-step-item">
+              <article className="we-step-card relative px-7 pb-8 pt-10 sm:px-8" style={{"--step-accent":s.accent} as React.CSSProperties}>
+                <div aria-hidden="true" className="absolute -top-[19px] left-6 z-10 grid h-12 w-12 place-items-center rounded-full text-[15px] font-extrabold text-white shadow-[0_12px_22px_rgba(22,22,22,.18)] ring-4 ring-white" style={{background:s.accent}}>{s.n}</div>
+                <p className="mb-3 text-[11px] font-bold uppercase tracking-[.17em] text-red">{s.stage}</p>
+                <h3 className="font-[family-name:var(--font-heading)] text-[clamp(22px,2vw,26px)] font-extrabold leading-[1.15] tracking-[-.04em] text-ink">{s.title}</h3>
+                <p className="mt-3 text-[14px] leading-[1.75] text-mute">{s.body}</p>
               </article>
             </div>
           ))}

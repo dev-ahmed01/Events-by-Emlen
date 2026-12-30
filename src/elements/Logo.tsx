@@ -8,13 +8,13 @@ export function Logo({ className, tone = "ink" }: { className?: string; tone?: "
       href="/"
       aria-label="Events by Emlen home"
       className={cn(
-        "group inline-flex shrink-0 items-center whitespace-nowrap font-[family-name:var(--font-heading)] text-[clamp(18px,1.65vw,25px)] leading-none tracking-[-0.05em]",
+        "group inline-flex shrink-0 items-center whitespace-nowrap font-[family-name:var(--font-heading)] text-[clamp(19px,1.9vw,26px)] leading-none tracking-[-0.06em]",
         className
       )}
     >
       <span className="font-extrabold text-red">events</span>
-      <span className="ml-[3px] text-red">.</span>
-      <span className={cn("ml-[5px] font-semibold tracking-[-0.055em]", tone === "white" ? "text-white" : "text-ink")}>
+      <span className="text-red">.</span>
+      <span className={cn("ml-[6px] font-semibold tracking-[-0.06em]", tone === "white" ? "text-white" : "text-ink")}>
         by emlen
       </span>
       <span
