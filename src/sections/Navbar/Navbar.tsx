@@ -70,7 +70,7 @@ export function Navbar() {
         <nav
           aria-label="Primary"
           className={cn(
-            "flex items-center justify-between rounded-[18px] border border-white/60 bg-white/90 px-4 py-2.5 backdrop-blur-md transition-shadow duration-300 sm:px-5",
+            "flex items-center justify-between rounded-full border border-white/60 bg-white/90 py-2 pl-5 pr-2.5 backdrop-blur-md transition-shadow duration-300",
             scrolled ? "shadow-float" : "shadow-card"
           )}
         >
@@ -79,7 +79,7 @@ export function Navbar() {
           {/* Desktop nav */}
           <ul className="hidden items-center gap-1 lg:flex">
             <li>
-              <Link href="/about/" className="rounded-xl px-3 py-2 text-[14px] font-medium text-ink/80 transition-colors hover:text-ink">
+              <Link href="/about/" className="rounded-full px-3.5 py-2 text-[14px] font-medium text-ink/80 transition-colors hover:bg-paper hover:text-ink">
                 About Us
               </Link>
             </li>
@@ -98,7 +98,7 @@ export function Navbar() {
                 aria-expanded={megaOpen}
                 aria-haspopup="true"
                 onClick={() => setMegaOpen((v) => !v)}
-                className="flex items-center gap-1 rounded-xl px-3 py-2 text-[14px] font-medium text-ink/80 transition-colors hover:text-ink"
+                className="flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-ink/80 transition-colors hover:bg-paper hover:text-ink"
               >
                 Our Services
                 <span className={cn("transition-transform duration-300", megaOpen && "rotate-180")}>▾</span>
@@ -146,10 +146,10 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <Link href="/upcoming-events/" className="hidden rounded-xl px-3 py-2 text-[14px] font-medium text-ink/80 transition-colors hover:text-ink lg:inline-block">
+            <Link href="/upcoming-events/" className="hidden items-center rounded-full border border-line px-4 py-2 text-[13.5px] font-semibold text-ink/80 transition-colors hover:border-ink/30 hover:text-ink lg:inline-flex">
               Upcoming Events
             </Link>
-            <Button href="/contact/" className="hidden h-[44px] px-5 sm:inline-flex">
+            <Button href="/contact/" withArrow className="hidden h-[44px] rounded-full px-5 sm:inline-flex">
               Discuss Your Event
             </Button>
             <button

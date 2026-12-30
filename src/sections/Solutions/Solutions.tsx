@@ -1,129 +1,106 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { SERVICES, type ServiceContent } from "@/content/services";
+import type { ServiceContent } from "@/content/services";
+import { SERVICES } from "@/content/services";
 import { SectionHeading } from "@/elements/SectionHeading";
 import { Button } from "@/elements/Button";
-import { Globe } from "@/sections/Globe/Globe";
 
-const FEATURED = "international-tours-delegations";
-const PHOTO = new Set(["cxo-meetups", "business-networking"]);
-
-const GRAD: Record<string, string> = {
-  "business-launch": "linear-gradient(150deg,#240a0b 0%, #7c1418 58%, #ED2024 150%)",
-  "award-shows": "linear-gradient(150deg,#1b1410 0%, #4a2e13 58%, #c0892a 155%)",
-  "venue-hotel-booking": "linear-gradient(150deg,#141414 0%, #2b2522 58%, #6a564e 155%)",
+/**
+ * Editorial corporate-event photography, stored locally under
+ * public/images/services/<slug>.jpg. Swap for approved Events by Emlen
+ * photography when available — the card and copy stay sourced from the
+ * canonical services file.
+ */
+const PHOTO_POS: Record<string, string> = {
+  "cxo-meetups": "center 35%",
+  "business-networking": "center",
+  "business-launch": "center 40%",
+  "international-tours-delegations": "center",
+  "award-shows": "center",
+  "venue-hotel-booking": "center 55%",
 };
 
-function ExploreLink({ slug, light }: { slug: string; light?: boolean }) {
+function PhotoServiceCard({
+  service,
+  index,
+  total,
+  featured = false,
+}: {
+  service: ServiceContent;
+  index: number;
+  total: number;
+  featured?: boolean;
+}) {
   return (
-    <Link
-      href={`/services/${slug}/`}
-      className={
-        "mt-5 inline-flex w-fit items-center gap-2 rounded-[12px] px-4 py-2.5 text-[13px] font-semibold transition-transform hover:-translate-y-0.5 " +
-        (light ? "bg-white text-ink" : "bg-ink text-white")
-      }
-    >
-      Explore service
-      <span aria-hidden>→</span>
-    </Link>
-  );
-}
-
-function PhotoCard({ s, className }: { s: ServiceContent; className?: string }) {
-  return (
-    <article
-      className={"group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[24px] border border-line " + (className ?? "")}
-      style={{
-        backgroundImage: `linear-gradient(180deg, rgba(16,14,14,0.05) 0%, rgba(16,14,14,0.45) 48%, rgba(16,14,14,0.92) 100%), url('/images/services/${s.slug}.webp')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div className="relative p-6 text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
-        <h3 className="font-[family-name:var(--font-heading)] text-[21px] font-bold leading-tight">{s.name}</h3>
-        <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-white/90">{s.shortDesc}</p>
-        <ExploreLink slug={s.slug} light />
-      </div>
-    </article>
-  );
-}
-
-function GradientCard({ s, className }: { s: ServiceContent; className?: string }) {
-  return (
-    <article
-      className={"group relative flex min-h-[240px] flex-col justify-end overflow-hidden rounded-[24px] border border-white/10 text-white " + (className ?? "")}
-      style={{ background: GRAD[s.slug] ?? "linear-gradient(150deg,#161616,#2a2422)" }}
-    >
-      <span className="pointer-events-none absolute -right-3 -top-5 font-[family-name:var(--font-heading)] text-[120px] font-extrabold leading-none text-white/10">
-        0{s.order}
+    <article className="group relative isolate flex h-[420px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] bg-[#282320] shadow-[0_12px_34px_rgba(22,22,22,0.08)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(22,22,22,0.16)] focus-within:-translate-y-1.5 sm:h-[460px] xl:h-[500px]">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055] group-focus-within:scale-[1.055]"
+        style={{
+          backgroundImage: `linear-gradient(180deg,rgba(20,16,16,0.02) 0%,rgba(20,16,16,0.05) 35%,rgba(20,16,16,0.36) 100%),url("/images/services/${service.slug}.jpg")`,
+          backgroundPosition: PHOTO_POS[service.slug] ?? "center",
+        }}
+      />
+      <span className="absolute left-5 top-5 rounded-full border border-white/60 bg-black/30 px-3 py-1.5 text-[11px] font-semibold tracking-[0.11em] text-white backdrop-blur-md">
+        {featured ? "SIGNATURE" : `0${index + 1} / 0${total}`}
       </span>
-      <div className="relative p-6">
-        <h3 className="font-[family-name:var(--font-heading)] text-[21px] font-bold leading-tight">{s.name}</h3>
-        <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-white/85">{s.shortDesc}</p>
-        <ExploreLink slug={s.slug} light />
+      <div className="relative m-3 flex min-h-[230px] flex-col rounded-[24px] border border-white/65 bg-[#f7efe8]/[0.90] px-4 py-5 text-[#191715] shadow-[0_10px_30px_rgba(0,0,0,0.13)] backdrop-blur-xl transition-[background-color,border-color] duration-300 group-hover:border-white/85 group-hover:bg-[#fff8f1]/[0.96] sm:m-4 sm:px-5 sm:py-5">
+        <h3
+          className={
+            featured
+              ? "font-[family-name:var(--font-heading)] text-[clamp(1.4rem,2.25vw,2.1rem)] font-bold leading-[1.08] tracking-[-0.035em] text-[#191715]"
+              : "font-[family-name:var(--font-heading)] text-[clamp(1.1rem,1.55vw,1.35rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[#191715]"
+          }
+        >
+          {service.name}
+        </h3>
+        <p className="mt-3 mb-5 flex-1 text-[12.5px] leading-[1.65] text-[#393532] sm:text-[13px]">{service.shortDesc}</p>
+        <Link
+          href={`/services/${service.slug}/`}
+          aria-label={`Explore ${service.name}`}
+          className="inline-flex min-h-11 w-fit items-center justify-center gap-2.5 rounded-[13px] bg-[#161616] px-4 py-2.5 text-[12.5px] font-semibold text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#ed2024] focus-visible:outline-offset-2 sm:px-5 sm:text-[13px]"
+        >
+          Explore service <span aria-hidden="true" className="text-[18px] leading-none">→</span>
+        </Link>
       </div>
     </article>
   );
 }
 
-function Card({ s, className, style }: { s: ServiceContent; className?: string; style?: CSSProperties }) {
-  const inner = PHOTO.has(s.slug) ? <PhotoCard s={s} className="h-full" /> : <GradientCard s={s} className="h-full" />;
-  return (
-    <div className={className} style={style}>
-      {inner}
-    </div>
-  );
-}
-
+/**
+ * Desktop row 1: featured card spans two of four tracks, then two standard
+ * cards. Row 2: three equal cards. Mobile/tablet: natural stacking.
+ */
 export function Solutions() {
-  const featured = SERVICES.find((s) => s.slug === FEATURED)!;
-  const rest = SERVICES.filter((s) => s.slug !== FEATURED);
+  const total = SERVICES.length;
+  const firstRow = SERVICES.slice(0, 3);
+  const secondRow = SERVICES.slice(3, 6);
 
   return (
-    <section id="solutions" className="bg-paper">
-      <div className="container-emlen py-20 sm:py-28">
-        <SectionHeading
-          eyebrow="Our Solutions"
-          title={<>The right support for every stage of <span className="text-red">your event.</span></>}
-          lead="From private CXO rooms to global delegations, we design and deliver business events end to end."
-        />
-
-        {/* Featured globe card + two photo cards */}
-        <div className="mt-12 grid gap-4 lg:grid-cols-12">
-          {/* International Tours & Delegations — the globe showcase */}
-          <article className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-ink text-white lg:col-span-7 lg:row-span-2">
-            <div
-              className="absolute inset-0 -z-0"
-              style={{ background: "radial-gradient(120% 90% at 70% 10%, rgba(237,32,36,0.18), transparent 55%), #0f0e0e" }}
-            />
-            <Globe className="pointer-events-none absolute right-[-8%] top-1/2 z-0 h-[115%] w-[75%] -translate-y-1/2 opacity-95" />
-            <div className="relative z-10 p-7 sm:p-9">
-              <p className="t-eyebrow text-red-soft">Flagship</p>
-            </div>
-            <div className="relative z-10 max-w-md p-7 sm:p-9 [text-shadow:0_2px_18px_rgba(0,0,0,0.75)]">
-              <h3 className="font-[family-name:var(--font-heading)] text-[28px] font-bold leading-tight text-white sm:text-[32px]">{featured.name}</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-white/90">{featured.shortDesc}</p>
-              <Link
-                href={`/services/${featured.slug}/`}
-                className="mt-6 inline-flex w-fit items-center gap-2 rounded-[12px] bg-red px-5 py-3 text-[14px] font-semibold text-white shadow-cta transition-transform hover:-translate-y-0.5"
-              >
-                Explore service <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </article>
-
-          <Card s={rest[0]} className="lg:col-span-5" />
-          <Card s={rest[1]} className="lg:col-span-5" />
+    <section id="solutions" aria-labelledby="solutions-heading" className="bg-white py-20 sm:py-28">
+      <div className="container-emlen">
+        <div id="solutions-heading">
+          <SectionHeading
+            eyebrow="Our Solutions"
+            title={<>The right support for every stage of <span className="text-red">your event.</span></>}
+            lead="From private CXO rooms to global delegations, we design and deliver business events end to end."
+          />
         </div>
 
-        {/* Remaining services */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.slice(2).map((s) => (
-            <Card key={s.slug} s={s} />
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-12 xl:grid-cols-4 xl:gap-5">
+          {firstRow.map((service, index) => (
+            <div key={service.slug} className={index === 0 ? "min-w-0 sm:col-span-2" : "min-w-0"}>
+              <PhotoServiceCard service={service} index={index} total={total} featured={index === 0} />
+            </div>
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-5 xl:grid-cols-3 xl:gap-5">
+          {secondRow.map((service, index) => (
+            <PhotoServiceCard key={service.slug} service={service} index={index + firstRow.length} total={total} />
+          ))}
+        </div>
+
+        <div className="mt-10 flex justify-center sm:mt-12">
           <Button href="/services/" withArrow>Explore All Services</Button>
         </div>
       </div>

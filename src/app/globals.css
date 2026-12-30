@@ -114,6 +114,21 @@
 .hero-reveal { opacity: 0; animation: emlen-rise 0.8s var(--ease-emlen) both; }
 @media (prefers-reduced-motion: reduce) { .hero-reveal { opacity: 1 !important; animation: none !important; } }
 
+/* Approach — the YOU character walks the dotted journey */
+.journey-you { position: absolute; left: 16.5%; top: 100px; transform: translate(-50%, -100%); opacity: 0; z-index: 20; will-change: left, top; }
+.journey.play .journey-you { animation: youwalk 3.9s cubic-bezier(0.66, 0, 0.34, 1) 0.35s forwards; }
+@keyframes youwalk {
+  0%   { left: 16.5%; top: 100px; opacity: 0; }
+  7%   { opacity: 1; }
+  25%  { left: 33.25%; top: 28px; }
+  50%  { left: 50%; top: 100px; }
+  75%  { left: 66.75%; top: 28px; }
+  100% { left: 83.5%; top: 100px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-you { opacity: 1; animation: none !important; }
+}
+
 /* Focus visibility */
 :focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; border-radius: 4px; }
 
