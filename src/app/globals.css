@@ -676,3 +676,22 @@
  .we-benefits.is-enhanced .we-benefit-card[aria-current="true"] .we-benefit-details{pointer-events:auto;}
 }
 @media(max-width:1023px){.we-benefits .we-benefit-card{height:auto!important;transform:none!important;}}
+
+/* Final parity: WE footage begins with only the active benefits card;
+ * incoming cards turn in from below the clipped viewport. */
+@media(min-width:1024px){
+ .we-benefits.is-enhanced .we-benefit-stage{perspective:1200px;perspective-origin:50% 15%;}
+ .we-benefits.is-enhanced .we-benefit-card{
+   transform-origin:top center;
+   transform:translate3d(0,var(--we-stack-top),0) rotateX(var(--we-stack-tilt,0deg));
+   transition:none!important;
+ }
+}
+/* Reference staircase is stationary; steps fade in, not rise on scroll. */
+@keyframes ee-step-up {
+  from{opacity:0;transform:none}
+  to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .we-benefits .we-benefit-card{transform:none!important;}
+}

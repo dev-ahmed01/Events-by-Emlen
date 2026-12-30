@@ -40,6 +40,7 @@ const BENEFITS = [
 
 const PEEK = 52;
 const FULL = 340;
+const STAGE = 510;
 const STICKY_TOP = 112;
 const clamp = (value:number,min:number,max:number) => Math.min(max,Math.max(min,value));
 const mix = (a:number,b:number,t:number) => a+(b-a)*t;
@@ -47,7 +48,8 @@ const mix = (a:number,b:number,t:number) => a+(b-a)*t;
 function cardGeometry(index:number,active:number) {
   if (index < active) return { top:index*PEEK, height:PEEK };
   if (index === active) return { top:index*PEEK, height:FULL };
-  return {top:active*PEEK+FULL+(index-active-1)*PEEK,height:PEEK};
+  // Wait below the pinned viewport until this panel is being revealed.
+  return {top:STAGE+index*12,height:PEEK};
 }
 
 function cardStyle(index:number,progress:number):CSSProperties {
@@ -60,10 +62,12 @@ function cardStyle(index:number,progress:number):CSSProperties {
   const height=mix(before.height,after.height,t);
   const top=mix(before.top,after.top,t);
   const details=clamp((height-PEEK)/(FULL-PEEK),0,1);
+  const tilt=right>left&&index===right?-9*Math.sin(Math.PI*t):0;
   return {
     "--we-stack-top":`${top}px`,
     "--we-stack-height":`${height}px`,
     "--we-stack-details":`${details}`,
+    "--we-stack-tilt":`${tilt}deg`,
     zIndex:index+1,
   } as CSSProperties;
 }
@@ -131,6 +135,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
               <article
                 key={benefit.title}
                 className="we-benefit-card relative overflow-hidden rounded-[22px] border border-[#eee9e5] bg-white shadow-[0_15px_32px_rgba(76,47,36,.11)]"
+                aria-current={enhanced && activeIndex===index ? "true" : undefined}
                 style={cardStyle(index,progress)}
               >
                 <div className="absolute inset-y-0 left-0 w-[5px]" style={{background:index%2===0?"#ed2024":"#ffb900"}} aria-hidden="true" />
