@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/*
+  EmlenEventsDesignSystem
+  Tokens derived from inspecting workspacebyemlen.co.uk computed styles.
+  Type: Bricolage Grotesque (headings) + Poppins (body).
+*/
+
+@theme {
+  /* Brand */
+  --color-red: #ed2024;
+  --color-red-dark: #b71c20;
+  --color-red-soft: #fdebe0;
+
+  /* Neutrals */
+  --color-ink: #161616; /* near-black text */
+  --color-charcoal: #262323;
+  --color-slate: #514e4c;
+  --color-mute: #716966; /* neutral grey text */
+  --color-mute-2: #8a837e;
+  --color-line: #eee9e4; /* borders */
+  --color-cream: #f3e9e1; /* warm surface */
+  --color-paper: #f6f5f3; /* off-white surface */
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-heading: var(--font-bricolage), "Bricolage Grotesque", Arial, sans-serif;
+  --font-body: var(--font-poppins), "Poppins", Arial, sans-serif;
+
+  /* Radius */
+  --radius-btn: 13px;
+  --radius-card: 24px;
+  --radius-lg: 30px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 3px 10px 0 rgba(88, 15, 17, 0.1);
+  --shadow-cta: 0 8px 18px 0 rgba(237, 32, 36, 0.16);
+  --shadow-float: 0 12px 40px -8px rgba(22, 22, 22, 0.14);
+
+  /* Layout */
+  --container: 1200px;
+}
+
+:root {
+  --ease-emlen: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--color-ink);
+  }
+}
+
+/* Type scale */
+.t-hero { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
+.t-h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em; }
+.t-h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.025em; }
+.t-h3 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 600; letter-spacing: -0.02em; }
+.t-eyebrow { font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-red); }
+.t-lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--color-slate); line-height: 1.6; }
+
+@layer utilities {
+  .container-emlen { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 1.25rem; }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-cta { box-shadow: var(--shadow-cta); }
+  .shadow-float { box-shadow: var(--shadow-float); }
+}
+
+/* Reduced motion: disable non-essential animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Marquee */
+@keyframes emlen-marquee {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-track { display: flex; width: max-content; animation: emlen-marquee 38s linear infinite; }
+.marquee-track:hover, .marquee-track:focus-within { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Fade/rise on view */
+@keyframes emlen-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; }
+.reveal.in-view { animation: emlen-rise 0.7s var(--ease-emlen) forwards; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; animation: none !important; } }
+
+/* Focus visibility */
+:focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; border-radius: 4px; }
+
+/* ===== Our Approach animation =====
+   Default state (no JS / reduced motion) = fully readable static layout.
+   The `.play` class (added when the section scrolls into view) runs the
+   entrance choreography once, starting from a hidden keyframe (animation-fill: backwards). */
+.approach-rail { display: flex; flex-direction: column; gap: 2rem; }
+.approach-track { position: relative; display: flex; flex-direction: column; gap: 1.5rem; padding-top: 0; }
+.approach-line {
+  position: absolute; left: 31px; top: 70px; bottom: 24px; width: 3px;
+  background: rgba(255,255,255,0.14); transform-origin: top;
+}
+.approach-step { position: relative; display: flex; align-items: flex-start; gap: 1rem; }
+.approach-dot { margin-top: 6px; height: 14px; width: 14px; flex: none; border-radius: 999px; background: var(--color-red); box-shadow: 0 0 0 5px rgba(237,32,36,0.18); }
+.approach-block { flex: 1; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); border-radius: 18px; padding: 16px 18px; }
+.approach-block-key { font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.02em; font-size: 18px; color: #fff; }
+.approach-block-detail { margin-top: 4px; font-size: 14px; color: rgba(255,255,255,0.75); }
+.approach-emlen { align-self: flex-start; border: 1px solid rgba(237,32,36,0.4); background: linear-gradient(180deg, rgba(237,32,36,0.16), rgba(237,32,36,0.06)); border-radius: 22px; padding: 18px 22px; }
+
+/* YOU character — minimal rounded box with little arms + legs */
+.you-char { position: relative; width: 64px; height: 56px; margin-left: 2px; }
+.you-body { width: 64px; height: 44px; border-radius: 14px; background: #fff; color: var(--color-ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; font-size: 15px; letter-spacing: -0.02em; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+.you-arm { position: absolute; top: 16px; width: 12px; height: 3px; border-radius: 3px; background: #fff; }
+.you-arm-l { left: -10px; transform: rotate(18deg); }
+.you-arm-r { right: -10px; transform: rotate(-18deg); }
+.you-leg { position: absolute; bottom: 2px; width: 3px; height: 12px; border-radius: 3px; background: #fff; }
+.you-leg-l { left: 22px; }
+.you-leg-r { right: 22px; }
+
+.approach-point { opacity: 1; }
+
+@media (min-width: 1024px) {
+  .approach-rail { flex-direction: row; align-items: stretch; gap: 1.5rem; }
+  .approach-track { flex: 1; flex-direction: row; justify-content: space-between; gap: 1.25rem; padding-top: 92px; }
+  .approach-line { left: 0; right: 0; top: 112px; bottom: auto; width: auto; height: 3px; transform-origin: left; }
+  .approach-step { flex: 1; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .approach-dot { margin-top: 0; }
+  .approach-block { text-align: center; }
+  .approach-emlen { align-self: center; max-width: 180px; text-align: center; }
+  .you-char { position: absolute; left: 0; top: 20px; z-index: 5; }
+}
+
+/* Entrance choreography (only with .play and motion allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  .play .approach-line { animation: appr-line 0.9s var(--ease-emlen) backwards; animation-delay: 0.3s; }
+  .play .approach-step { animation: appr-step 0.6s var(--ease-emlen) backwards; }
+  .play .approach-step-0 { animation-delay: 0.8s; }
+  .play .approach-step-1 { animation-delay: 1.6s; }
+  .play .approach-step-2 { animation-delay: 2.4s; }
+  .play .approach-emlen { animation: appr-step 0.6s var(--ease-emlen) backwards; animation-delay: 0.2s; }
+  .play .approach-outcome h3 { animation: appr-step 0.6s var(--ease-emlen) backwards; animation-delay: 3.2s; }
+  .play .approach-point { animation: appr-step 0.5s var(--ease-emlen) backwards; }
+  .play .you-char { animation: appr-step 0.6s var(--ease-emlen) backwards; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .play .you-char { animation: you-journey 3.1s var(--ease-emlen) forwards; }
+}
+
+@keyframes appr-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes appr-step { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* ===== Benefits flip cards ===== */
+.flip-card { perspective: 1200px; height: 230px; }
+.flip-card-inner-btn { display: block; width: 100%; height: 100%; text-align: left; }
+.flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s var(--ease-emlen); transform-style: preserve-3d; }
+.flip-card-inner.flipped { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: var(--radius-card); padding: 1.5rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-front { background: #fff; border: 1px solid var(--color-line); box-shadow: var(--shadow-card); }
+.flip-back { background: var(--color-ink); transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner { transition: none; }
+  .flip-card-inner.flipped { transform: rotateY(180deg); }
+}
+
+@keyframes you-journey {
+  0%   { left: 0%;   transform: translateY(0); }
+  12%  { left: 7%;   transform: translateY(-26px); }
+  22%  { left: 14%;  transform: translateY(0); }
+  36%  { left: 30%;  transform: translateY(-26px); }
+  50%  { left: 47%;  transform: translateY(0); }
+  64%  { left: 63%;  transform: translateY(-26px); }
+  78%  { left: 80%;  transform: translateY(0); }
+  100% { left: 80%;  transform: translateY(0); }
+}

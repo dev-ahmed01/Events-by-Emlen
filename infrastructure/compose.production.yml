@@ -1,0 +1,57 @@
+# Events by Emlen — isolated production stack.
+# Named project: events-by-emlen. Uses its OWN network, volume and DB.
+# It does NOT touch other Emlen apps on the VPS. No reverse proxy is defined here:
+# attach the app to the server's EXISTING ingress (see infrastructure/reverse-proxy/).
+
+name: events-by-emlen
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile
+    image: events-by-emlen:latest
+    restart: unless-stopped
+    env_file:
+      - ../.env.production
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER:-emlen_events}:${DB_PASSWORD}@db:5432/${DB_NAME:-emlen_events}?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - events_net
+    # Exposed only to the host loopback; the shared ingress proxies to it.
+    ports:
+      - "127.0.0.1:3080:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/robots.txt"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${DB_USER:-emlen_events}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME:-emlen_events}
+    volumes:
+      - events_db:/var/lib/postgresql/data
+    networks:
+      - events_net
+    # DB port NOT published to the host — private to the stack.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-emlen_events} -d ${DB_NAME:-emlen_events}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+networks:
+  events_net:
+    name: events-by-emlen_net
+
+volumes:
+  events_db:
+    name: events-by-emlen_db

@@ -1,0 +1,189 @@
+// Events by Emlen — PostgreSQL schema (Prisma)
+// Content, enquiry and event-brief storage. Isolated DB for this app only.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Global site settings (single active row, keyed by `key`).
+model SiteSetting {
+  id            String   @id @default(cuid())
+  key           String   @unique @default("default")
+  brandName     String   @default("Events by Emlen")
+  logoRef       String?
+  contactEmail  String?
+  contactPhone  String?
+  address       String?
+  footerTagline String   @default("Your outsourced partner for business events.")
+  socialLinks   Json     @default("[]") // [{label, url}]
+  copyrightText String   @default("Copyright © 2026 Events by Emlen | Emlen Global Limited registered in England and Wales No. 17652903")
+  defaultMeta   Json     @default("{}") // {title, description, ogImage}
+  navSettings   Json     @default("{}")
+  updatedAt     DateTime @updatedAt
+}
+
+/// Flexible page content — ordered, validated section blocks stored as JSON.
+model PageContent {
+  id          String   @id @default(cuid())
+  pageKey     String   @unique // home, about, contact, services, upcoming-events, privacy, terms
+  slug        String   @unique
+  title       String
+  description String?
+  sections    Json     @default("[]") // [{ type, order, data }]
+  media       Json     @default("[]")
+  seo         Json     @default("{}") // {title, description, ogImage, canonical}
+  status      PublishStatus @default(PUBLISHED)
+  updatedAt   DateTime @updatedAt
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  menuLabel    String?
+  shortDesc    String
+  fullDesc     String
+  featuredImage String?
+  cardImage    String?
+  benefits     Json     @default("[]") // string[]
+  included     Json     @default("[]") // string[] — "What's included"
+  process      Json     @default("[]") // [{ step, title, detail }]
+  faqRefs      Json     @default("[]") // Faq ids or categories
+  seoTitle     String?
+  seoDesc      String?
+  order        Int      @default(0)
+  status       PublishStatus @default(PUBLISHED)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  enquiries    Enquiry[]
+}
+
+model ClientLogo {
+  id        String   @id @default(cuid())
+  name      String
+  website   String?
+  logoAsset String?
+  altText   String
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Faq {
+  id         String   @id @default(cuid())
+  question   String
+  answer     String
+  category   String   @default("general") // general, services, or a service slug
+  pageKey    String?  // optional association
+  order      Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model UpcomingEvent {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  summary      String
+  startAt      DateTime
+  timeZone     String   @default("Europe/London")
+  location     String?
+  venue        String?
+  format       EventFormat @default(IN_PERSON)
+  image        String?
+  registerUrl  String?
+  status       EventStatus @default(CONFIRMED)
+  published    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Enquiry {
+  id              String   @id @default(cuid())
+  reference       String   @unique // human-readable e.g. ENQ-2026-AB12CD
+  name            String
+  company         String
+  workEmail       String
+  phone           String?
+  eventType       String
+  supportNeeded   String?
+  eventDate       String?  // free text / timeframe
+  location        String?
+  attendees       String?
+  budgetRange     String?
+  description     String   @db.Text
+  sourcePage      String?
+  serviceId       String?
+  service         Service? @relation(fields: [serviceId], references: [id])
+  utm             Json     @default("{}")
+  marketingOptIn  Boolean  @default(false)
+  status          EnquiryStatus @default(NEW)
+  notifyError     String?  // records email delivery failure for retry
+  createdAt       DateTime @default(now())
+
+  brief           EventBrief?
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+model EventBrief {
+  id            String   @id @default(cuid())
+  reference     String   @unique
+  enquiryId     String?  @unique
+  enquiry       Enquiry? @relation(fields: [enquiryId], references: [id])
+  objective     String
+  audience      String
+  format        EventFormat @default(IN_PERSON)
+  timeframe     String?
+  location      String?
+  attendees     String?
+  budgetRange   String?
+  services      Json     @default("[]") // string[]
+  generated     Json     @default("{}") // generated one-page brief structure
+  status        BriefStatus @default(GENERATED)
+  createdAt     DateTime @default(now())
+}
+
+/// Minimal authenticated editor accounts (hashed credentials only).
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum EnquiryStatus {
+  NEW
+  REVIEWED
+  CONTACTED
+  CLOSED
+}
+
+enum BriefStatus {
+  GENERATED
+  FAILED
+}
+
+enum EventFormat {
+  IN_PERSON
+  VIRTUAL
+  HYBRID
+}
+
+enum EventStatus {
+  CONFIRMED
+  CANCELLED
+  POSTPONED
+}
