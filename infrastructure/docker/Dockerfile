@@ -15,7 +15,9 @@ FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npx prisma generate && npm run build
+# Ensure public/ exists even when the repo ships no static assets yet,
+# so the runtime COPY below never fails.
+RUN mkdir -p public && npx prisma generate && npm run build
 
 # ---- runtime ----
 FROM base AS runtime
