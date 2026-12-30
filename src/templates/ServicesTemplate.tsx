@@ -1,10 +1,9 @@
 import { Hero } from "@/sections/Hero/Hero";
 import { SectionHeading } from "@/elements/SectionHeading";
-import { ServiceCard } from "@/elements/ServiceCard";
+import { Solutions } from "@/sections/Solutions/Solutions";
 import { LeadMagnet } from "@/sections/LeadMagnet/LeadMagnet";
 import { Enquiry } from "@/sections/Enquiry/Enquiry";
 import { FAQ } from "@/sections/FAQ/FAQ";
-import { SERVICES } from "@/content/services";
 import { FAQS } from "@/content/faqs";
 
 const SUPPORT_MODES = [
@@ -22,11 +21,7 @@ export function ServicesTemplate() {
         minimal
       />
 
-      <section className="container-emlen py-18 sm:py-24">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
-        </div>
-      </section>
+      <Solutions />
 
       {/* Full vs specialist */}
       <section className="bg-paper py-18 sm:py-24">

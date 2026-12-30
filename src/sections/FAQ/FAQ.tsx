@@ -4,85 +4,52 @@ import { useId, useState } from "react";
 import type { FaqItem } from "@/content/faqs";
 import { cn } from "@/lib/utils";
 
-function Item({ item, open, onToggle, id }: { item: FaqItem; open: boolean; onToggle: () => void; id: string }) {
+function FAQRow({ item, open, onToggle, id }: {item:FaqItem;open:boolean;onToggle:()=>void;id:string}) {
   return (
-    <div className={cn("overflow-hidden rounded-[18px] border bg-white transition-colors", open ? "border-red/25 shadow-card" : "border-line")}>
+    <article className={cn(
+      "overflow-hidden rounded-[25px] border bg-white shadow-[0_8px_24px_rgba(22,22,22,.055)] transition-[box-shadow,border-color] duration-300",
+      open ? "border-red/25 shadow-[0_12px_32px_rgba(22,22,22,.09)]" : "border-[#ece8e4]"
+    )}>
       <h3>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={`${id}-panel`}
-          id={`${id}-btn`}
-          onClick={onToggle}
-          className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[16px] font-bold text-ink transition-colors hover:text-red"
-        >
+        <button type="button" id={`${id}-button`} aria-controls={`${id}-panel`} aria-expanded={open} onClick={onToggle}
+          className="flex min-h-[72px] w-full items-center justify-between gap-5 px-5 py-4 text-left font-[family-name:var(--font-heading)] text-[clamp(15px,1.35vw,18px)] font-bold leading-snug text-ink transition-colors hover:text-red sm:px-7">
           <span>{item.q}</span>
-          <span
-            className={cn(
-              "flex-none text-[28px] font-light leading-none text-red transition-transform duration-300",
-              open && "rotate-45"
-            )}
-            aria-hidden="true"
-          >
-            +
-          </span>
+          <span aria-hidden="true" className={cn(
+            "grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#fff5f2] text-[24px] font-medium leading-none text-red transition-[background-color,transform] duration-300",
+            open && "rotate-45 bg-red/10"
+          )}>+</span>
         </button>
       </h3>
-      <div
-        id={`${id}-panel`}
-        role="region"
-        aria-labelledby={`${id}-btn`}
-        className={cn("grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
-      >
+      <div id={`${id}-panel`} role="region" aria-labelledby={`${id}-button`} aria-hidden={!open}
+        className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)]",open?"grid-rows-[1fr] opacity-100":"grid-rows-[0fr] opacity-0")}>
         <div className="overflow-hidden">
-          <p className="px-6 pb-6 text-[14.5px] leading-relaxed text-mute">{item.a}</p>
+          <p className="px-5 pb-6 text-[14px] leading-[1.75] text-mute sm:px-7 sm:text-[14.5px]">{item.a}</p>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
-export function FAQ({
-  items,
-  eyebrow,
-  title = "Before you decide.",
-  lead = "Answers to the practical questions that matter when choosing an events partner.",
-}: {
-  items: FaqItem[];
-  eyebrow?: string;
-  title?: string;
-  lead?: string;
-}) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const baseId = useId();
-  const dotted = title.endsWith(".");
-  const titleText = dotted ? title.slice(0, -1) : title;
-
+export function FAQ({items,eyebrow,title="Before you decide.",lead="Answers to the practical questions that matter when choosing an events partner."}:
+  {items:FaqItem[];eyebrow?:string;title?:string;lead?:string}) {
+  const [openIndex,setOpenIndex] = useState<number|null>(null);
+  const id=useId();
+  const dot=title.endsWith(".");
   return (
-    <section className="bg-paper py-20 sm:py-28">
-      <div className="container-emlen">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
-          {/* Left — heading */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            {eyebrow && <p className="t-eyebrow mb-3">{eyebrow}</p>}
-            <h2 className="font-[family-name:var(--font-heading)] text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">
-              {titleText}{dotted && <span className="text-red">.</span>}
-            </h2>
-            {lead && <p className="t-lead mt-5 max-w-sm">{lead}</p>}
-          </div>
-
-          {/* Right — accordion */}
-          <div className="space-y-3">
-            {items.map((item, i) => (
-              <Item
-                key={item.q}
-                id={`${baseId}-${i}`}
-                item={item}
-                open={openIndex === i}
-                onToggle={() => setOpenIndex((cur) => (cur === i ? null : i))}
-              />
-            ))}
-          </div>
+    <section className="bg-white py-20 sm:py-24" id="faqs">
+      <div className="container-emlen grid items-start gap-8 lg:grid-cols-[minmax(0,.76fr)_minmax(0,1.24fr)] lg:gap-16">
+        <div className="lg:pt-3">
+          {eyebrow && <p className="t-eyebrow mb-3">{eyebrow}</p>}
+          <h2 className="font-[family-name:var(--font-heading)] text-[clamp(2.5rem,4vw,4rem)] font-extrabold leading-[1.04] tracking-[-.045em] text-ink">
+            {dot ? title.slice(0,-1) : title}{dot && <span className="text-red">.</span>}
+          </h2>
+          {lead && <p className="mt-6 max-w-[410px] text-[clamp(14px,1.35vw,17px)] leading-[1.75] text-mute">{lead}</p>}
+        </div>
+        <div className="space-y-3">
+          {items.map((item,i)=>(
+            <FAQRow key={item.q} item={item} id={`${id}-${i}`}
+              open={openIndex===i} onToggle={()=>setOpenIndex(cur=>cur===i?null:i)}/>
+          ))}
         </div>
       </div>
     </section>

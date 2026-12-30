@@ -28,10 +28,13 @@ const STEPS = [
 export function Approach() {
   const ref = useRef<HTMLDivElement>(null);
   const [play, setPlay] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    setReady(true);
     const io = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect(); } },
       { threshold: 0.3 }
@@ -55,7 +58,7 @@ export function Approach() {
         </div>
 
         {/* Staircase steps */}
-        <div ref={ref} className={cn("hs-grid mt-14 grid gap-7 md:grid-cols-3 md:gap-8", play && "play")}>
+        <div ref={ref} className={cn("hs-grid mt-14 grid gap-7 md:grid-cols-3 md:gap-8", ready && "ready", play && "play")}>
           {STEPS.map((s) => (
             <div key={s.n} className="hs-step">
               <article
