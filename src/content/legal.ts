@@ -17,6 +17,8 @@ export type LegalDoc = {
   reviewNote: string;
 };
 
+/** Switch on only when all six policy drafts are approved for publication. */
+export const LEGAL_PUBLICATION_APPROVED = false;
 const UPDATED = "Draft — awaiting business and legal approval";
 const NOTICE = "This is a working draft for business and legal review. Confirm the organisation's actual practices, applicable UK requirements, contact information and relevant contractual terms before approving it.";
 
