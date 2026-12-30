@@ -1,57 +1,48 @@
 "use client";
-
-import { useEffect, useRef, useState } from "react";
+import { useEffect,useRef,useState } from "react";
 import type { CSSProperties } from "react";
 import { Button } from "@/elements/Button";
 import { cn } from "@/lib/utils";
 
-const STEPS = [
-  { n: "01", stage: "DISCOVER", accent: "#ED2024", title: "Tell us your brief", body: "Share your objectives, audience, dates and budget — the whole event or a single element." },
-  { n: "02", stage: "PLAN", accent: "#FFB900", title: "We shape the plan", body: "We design the event and recommend the right format, suppliers and promotion for your goals." },
-  { n: "03", stage: "DELIVER", accent: "#ED2024", title: "We deliver the day", body: "We handle production, logistics and on-the-day delivery, so you can focus on your guests." },
+const STEPS=[
+ {n:"01",stage:"DISCOVER",accent:"#ed2024",title:"Tell us your brief",body:"Share your objectives, audience, dates and budget — the whole event or a single element."},
+ {n:"02",stage:"PLAN",accent:"#ffb900",title:"We shape the plan",body:"We design the event and recommend the right format, suppliers and promotion for your goals."},
+ {n:"03",stage:"DELIVER",accent:"#ed2024",title:"We deliver the day",body:"We handle production, logistics and on-the-day delivery, so you can focus on your guests."},
 ] as const;
 
-/** Shared with Home and All Services. Based on WE's three rising glass step cards. */
-export function Approach() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-  const [play, setPlay] = useState(false);
-
-  useEffect(() => {
-    const el=ref.current;
-    if (!el || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io=new IntersectionObserver(([entry])=> {
-      if(entry.isIntersecting) {setPlay(true);io.disconnect();}
-    },{threshold:.2});
-    io.observe(el);
-    setReady(true);
-    return ()=>io.disconnect();
-  }, []);
-
-  return (
-    <section id="how-it-works" className="bg-[#fffaf7] py-[84px] sm:py-[104px]">
-      <div className="container-emlen">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="t-eyebrow mb-4">Our Approach</p>
-            <h2 className="t-h2">Your event, <span className="text-red">made simple.</span></h2>
-          </div>
-          <Button href="/contact/" withArrow className="rounded-full">Talk with us</Button>
-        </div>
-        <div ref={ref} className={cn("we-steps relative mt-16 grid items-start gap-7 md:grid-cols-3 md:gap-6",ready&&"ready",play&&"play")}>
-          <div className="we-step-line" aria-hidden="true" />
-          {STEPS.map(s=>(
-            <div key={s.n} className="we-step-item">
-              <article className="we-step-card relative px-7 pb-8 pt-10 sm:px-8" style={{"--step-accent":s.accent} as CSSProperties}>
-                <div aria-hidden="true" className="absolute -top-[19px] left-6 z-10 grid h-12 w-12 place-items-center rounded-full text-[15px] font-extrabold text-white shadow-[0_12px_22px_rgba(22,22,22,.18)] ring-4 ring-white" style={{background:s.accent}}>{s.n}</div>
-                <p className="mb-3 text-[11px] font-bold uppercase tracking-[.17em] text-red">{s.stage}</p>
-                <h3 className="font-[family-name:var(--font-heading)] text-[clamp(22px,2vw,26px)] font-extrabold leading-[1.15] tracking-[-.04em] text-ink">{s.title}</h3>
-                <p className="mt-3 text-[14px] leading-[1.75] text-mute">{s.body}</p>
-              </article>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+export function Approach(){
+ const root=useRef<HTMLDivElement>(null);
+ const [play,setPlay]=useState(false);
+ useEffect(()=>{
+   const el=root.current;
+   if(!el||!("IntersectionObserver" in window)){setPlay(true);return;}
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setPlay(true);return;}
+   const io=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setPlay(true);io.disconnect();}},{threshold:.18});
+   io.observe(el);
+   return ()=>io.disconnect();
+ },[]);
+ return <section id="how-it-works" className="ee-process bg-[#fffaf8] py-[78px] sm:py-[96px]">
+  <div className="container-emlen">
+    <div className="flex flex-wrap items-end justify-between gap-5">
+      <div><p className="t-eyebrow mb-3">How To Get Started</p>
+        <h2 className="t-h2">Your event, <span className="text-red">made simple.</span></h2></div>
+      <Button href="/contact/" withArrow className="rounded-[13px]">Talk with us</Button>
+    </div>
+    <div ref={root} className={cn("ee-process-grid relative mt-12 grid gap-6 md:grid-cols-3",play&&"is-animated")}>
+      {/* WE's connector only runs in gaps, in steps—not through the middle of the cards. */}
+      <svg className="ee-process-connectors pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M383 224 H408 V182 H415 M785 182 H809 V140 H816" fill="none" stroke="#ed2024" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="square"/>
+      </svg>
+      {STEPS.map((step,index)=><article key={step.n}
+        className="ee-process-card relative z-10 min-w-0 rounded-[27px] border border-[#eee9e5] bg-white px-7 pb-9 pt-11 shadow-[0_15px_34px_rgba(76,47,36,.08)]"
+        style={{"--step-accent":step.accent,"--step-index":index} as CSSProperties}>
+        <span className="ee-process-topbar" aria-hidden="true"/>
+        <span className="ee-process-number">{step.n}</span>
+        <p className="mb-2 text-[11px] font-bold uppercase tracking-[.13em] text-red">{step.stage}</p>
+        <h3 className="font-[family-name:var(--font-heading)] text-[clamp(23px,2.2vw,31px)] font-extrabold leading-[1.14] tracking-[-.04em]">{step.title}</h3>
+        <p className="mt-3 max-w-[330px] text-[14px] leading-[1.75] text-slate">{step.body}</p>
+      </article>)}
+    </div>
+  </div>
+ </section>;
 }
