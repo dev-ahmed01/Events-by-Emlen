@@ -67,11 +67,11 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="container-emlen pt-3 sm:pt-4">
+      <div className="mx-auto w-[calc(100%-24px)] max-w-[1460px] pt-3 sm:w-[calc(100%-36px)] sm:pt-3">
         <nav
           aria-label="Primary"
           className={cn(
-            "nav-glass flex items-center justify-between rounded-full py-2 pl-5 pr-2.5 transition-all duration-300",
+            "nav-glass relative flex min-h-[70px] items-center justify-between gap-4 rounded-full py-2 pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:pl-7 sm:pr-3",
             scrolled ? "nav-glass-solid shadow-float" : "shadow-card"
           )}
         >
@@ -80,7 +80,7 @@ export function Navbar() {
           {/* Desktop nav */}
           <ul className="hidden items-center gap-1 lg:flex">
             <li>
-              <Link href="/about/" className="rounded-full px-3.5 py-2 text-[14px] font-medium text-ink/80 transition-colors hover:bg-paper hover:text-ink">
+              <Link href="/about/" className="rounded-full px-4 py-2.5 text-[14px] font-medium text-ink/85 transition-[background-color,color,transform] duration-250 hover:-translate-y-0.5 hover:bg-white/60 hover:text-red">
                 About Us
               </Link>
             </li>
@@ -99,7 +99,7 @@ export function Navbar() {
                 aria-expanded={megaOpen}
                 aria-haspopup="true"
                 onClick={() => setMegaOpen((v) => !v)}
-                className="flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-ink/80 transition-colors hover:bg-paper hover:text-ink"
+                className="flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-medium text-ink/85 transition-[background-color,color,transform] duration-250 hover:-translate-y-0.5 hover:bg-white/60 hover:text-red"
               >
                 Our Services
                 <span className={cn("transition-transform duration-300", megaOpen && "rotate-180")}>▾</span>
@@ -108,11 +108,11 @@ export function Navbar() {
               {/* Mega panel — kept inside the hoverable <li>, no gap */}
               <div
                 className={cn(
-                  "absolute left-1/2 top-full z-50 w-[min(92vw,900px)] -translate-x-1/2 pt-3 transition-all duration-200",
+                  "absolute left-1/2 top-full z-50 w-[min(92vw,1150px)] -translate-x-1/2 pt-2 transition-[opacity,transform,visibility] duration-250",
                   megaOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"
                 )}
               >
-                <div className="grid grid-cols-4 gap-5 rounded-[24px] border border-line bg-white p-6 shadow-float">
+                <div className="grid grid-cols-4 gap-5 rounded-[30px] border border-white/80 bg-white/95 p-7 shadow-[0_25px_70px_rgba(30,20,18,0.17)] backdrop-blur-2xl">
                   <div className="pr-2">
                     <p className="t-eyebrow mb-2">What We Do</p>
                     <p className="text-[13px] leading-relaxed text-mute">
@@ -147,7 +147,7 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <Link href="/upcoming-events/" className="hidden items-center rounded-full border border-line px-4 py-2 text-[13.5px] font-semibold text-ink/80 transition-colors hover:border-ink/30 hover:text-ink lg:inline-flex">
+            <Link href="/upcoming-events/" className="hidden min-h-[44px] items-center rounded-full border border-white/75 bg-white/25 px-5 py-2 text-[13.5px] font-semibold text-ink/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-lg transition-[background-color,border-color,transform] hover:-translate-y-0.5 hover:border-red/20 hover:bg-white/55 lg:inline-flex">
               Upcoming Events
             </Link>
             <Button href="/contact/" withArrow className="hidden h-[44px] rounded-full px-5 sm:inline-flex">

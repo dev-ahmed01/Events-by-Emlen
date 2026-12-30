@@ -1,51 +1,34 @@
 import Link from "next/link";
-import type { ServiceContent } from "@/content/services";
-import { SERVICES } from "@/content/services";
+import { SERVICES, type ServiceContent } from "@/content/services";
 import { SectionHeading } from "@/elements/SectionHeading";
-import { Chevron } from "@/elements/icons";
+import { Button } from "@/elements/Button";
 
-const PHOTO_POS: Record<string, string> = {
+const PHOTO_POSITION: Record<string, string> = {
   "cxo-meetups": "center 35%",
-  "business-networking": "center",
+  "business-networking": "center 48%",
   "business-launch": "center 40%",
-  "international-tours-delegations": "center",
-  "award-shows": "center",
+  "international-tours-delegations": "center 46%",
+  "award-shows": "center 42%",
   "venue-hotel-booking": "center 55%",
 };
 
-function PhotoServiceCard({ service, featured = false }: { service: ServiceContent; featured?: boolean }) {
+function ServiceTile({ service, featured = false, index }: { service: ServiceContent; featured?: boolean; index: number }) {
   return (
-    <article
-      className={
-        "group relative isolate flex min-w-0 flex-col justify-end overflow-hidden rounded-[26px] bg-[#282320] shadow-[0_12px_34px_rgba(22,22,22,0.08)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(22,22,22,0.16)] focus-within:-translate-y-1.5 " +
-        (featured ? "h-[420px] xl:h-full xl:min-h-[560px]" : "h-[340px]")
-      }
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055] group-focus-within:scale-[1.055]"
+    <article className="group relative isolate flex h-[380px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] bg-[#282320] shadow-[0_12px_30px_rgba(22,22,22,.09)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(22,22,22,.16)] focus-within:-translate-y-1.5 sm:h-[435px]">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover transition-transform duration-700 group-hover:scale-105 group-focus-within:scale-105"
         style={{
-          backgroundImage: `linear-gradient(180deg,rgba(20,16,16,0.02) 0%,rgba(20,16,16,0.05) 35%,rgba(20,16,16,0.34) 100%),url("/images/services/${service.slug}.jpg")`,
-          backgroundPosition: PHOTO_POS[service.slug] ?? "center",
-        }}
-      />
-      <div className="relative m-3 flex flex-col rounded-[22px] border border-white/65 bg-[#f7efe8]/[0.92] px-5 py-5 text-[#191715] shadow-[0_10px_30px_rgba(0,0,0,0.13)] backdrop-blur-xl transition-[background-color,border-color] duration-300 group-hover:border-white/85 group-hover:bg-[#fff8f1]/[0.97] sm:m-4">
-        <h3
-          className={
-            featured
-              ? "font-[family-name:var(--font-heading)] text-[clamp(1.4rem,2.2vw,2rem)] font-bold leading-[1.08] tracking-[-0.035em]"
-              : "font-[family-name:var(--font-heading)] text-[clamp(1.15rem,1.5vw,1.4rem)] font-bold leading-[1.15] tracking-[-0.03em]"
-          }
-        >
-          {service.name}
-        </h3>
-        <p className="mt-2.5 mb-4 text-[12.5px] leading-[1.6] text-[#3b3632] sm:text-[13px]">{service.shortDesc}</p>
-        <Link
-          href={`/services/${service.slug}/`}
-          aria-label={`Explore ${service.name}`}
-          className="group/btn inline-flex min-h-10 w-fit items-center justify-center gap-2 rounded-[12px] bg-[#161616] px-4 py-2.5 text-[12.5px] font-semibold text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#ed2024] sm:text-[13px]"
-        >
-          Explore service <Chevron className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
+          backgroundImage: `linear-gradient(180deg,rgba(16,12,12,.08),rgba(16,12,12,.08) 36%,rgba(16,12,12,.42)),url("/images/services/${service.slug}.jpg")`,
+          backgroundPosition: PHOTO_POSITION[service.slug] || "center",
+        }} />
+      <div className="absolute left-5 top-5 rounded-full border border-white/45 bg-black/30 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-white backdrop-blur-md">
+        {featured ? "FEATURED SERVICE" : `0${index+1} / 06`}
+      </div>
+      <div className="m-3 flex min-h-[214px] flex-col rounded-[24px] border border-white/70 bg-[#f5e9df]/[.88] px-5 py-5 text-ink shadow-[0_12px_30px_rgba(0,0,0,.12)] backdrop-blur-xl transition-[background-color,border-color] duration-300 group-hover:bg-[#fff4eb]/95 group-hover:border-white sm:m-4">
+        <h3 className={featured ? "font-[family-name:var(--font-heading)] text-[clamp(1.35rem,2.2vw,2rem)] font-extrabold leading-[1.08] tracking-[-.035em]" : "font-[family-name:var(--font-heading)] text-[clamp(1.12rem,1.5vw,1.35rem)] font-bold leading-[1.14] tracking-[-.03em]"}>{service.name}</h3>
+        <p className="mb-4 mt-3 flex-1 text-[12.5px] leading-[1.6] text-[#393532] sm:text-[13px]">{service.shortDesc}</p>
+        <Link href={`/services/${service.slug}/`}
+          className="inline-flex min-h-11 w-fit items-center gap-3 rounded-[12px] bg-[#161616] px-5 py-2 text-[13px] font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-red">
+          Explore service <span aria-hidden="true">→</span>
         </Link>
       </div>
     </article>
@@ -53,31 +36,28 @@ function PhotoServiceCard({ service, featured = false }: { service: ServiceConte
 }
 
 export function Solutions() {
-  const [featured, ...rest] = SERVICES; // 1 featured + 5
-
+  const first = SERVICES.slice(0,4);
+  const second = SERVICES.slice(4,6);
   return (
-    <section id="solutions" aria-labelledby="solutions-heading" className="bg-white py-20 sm:py-28">
+    <section id="solutions" className="bg-white py-20 sm:py-24" aria-labelledby="solutions-heading">
       <div className="container-emlen">
         <div id="solutions-heading">
-          <SectionHeading
-            eyebrow="Our Solutions"
+          <SectionHeading eyebrow="Our Solutions"
             title={<>The right support for every stage of <span className="text-red">your event.</span></>}
-            lead="From planning and promotion to delivery and engagement, we provide end-to-end and specialist event solutions for businesses."
-          />
+            lead="From intimate executive meet-ups to international delegations, we plan, promote and deliver business events."/>
         </div>
-
-        {/* Bento: tall featured card on the left, photo grid on the right */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-12 xl:grid-cols-5 xl:gap-5">
-          <div className="sm:col-span-2 xl:col-span-2">
-            <PhotoServiceCard service={featured} featured />
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:col-span-2 sm:grid-cols-2 xl:col-span-3 xl:gap-5">
-            {rest.map((service, i) => (
-              <div key={service.slug} className={i === rest.length - 1 ? "sm:col-span-2 xl:col-span-2" : ""}>
-                <PhotoServiceCard service={service} />
-              </div>
-            ))}
-          </div>
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5 xl:gap-5">
+          {first.map((service,i) => (
+            <div className={i===0?"min-w-0 sm:col-span-2 xl:col-span-2":"min-w-0"} key={service.slug}>
+              <ServiceTile service={service} featured={i===0} index={i}/>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-5 xl:gap-5">
+          {second.map((service,i)=><ServiceTile key={service.slug} service={service} index={i+first.length}/>)}
+        </div>
+        <div className="mt-10 flex justify-center">
+          <Button href="/services/" withArrow className="rounded-full">Explore All Services</Button>
         </div>
       </div>
     </section>

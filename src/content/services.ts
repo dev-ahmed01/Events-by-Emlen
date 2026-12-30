@@ -48,8 +48,8 @@ export const SERVICES: ServiceContent[] = [
   },
   {
     slug: "business-networking",
-    name: "Business Networking Events",
-    menuLabel: "Business Networking Events",
+    name: "Business Networking Event",
+    menuLabel: "Business Networking Event",
     menuGroup: "signature",
     shortDesc:
       "Designed networking that puts the right people in the room and gives them a reason to connect.",
@@ -77,8 +77,8 @@ export const SERVICES: ServiceContent[] = [
   },
   {
     slug: "business-launch",
-    name: "Business Launch Events",
-    menuLabel: "Business Launch Events",
+    name: "Business Launch Event",
+    menuLabel: "Business Launch Event",
     menuGroup: "signature",
     shortDesc:
       "Launch moments that land — brand reveals, product launches and openings that command attention.",

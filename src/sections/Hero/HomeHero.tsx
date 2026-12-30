@@ -2,110 +2,74 @@
 
 import { useState } from "react";
 import { Button } from "@/elements/Button";
-import { Check } from "@/elements/icons";
 import { cn } from "@/lib/utils";
 
-const BADGES = ["End-to-End Support", "Business-Focused Events", "Global Delivery"];
-
 const CAPABILITIES = [
-  { title: "Event Strategy", body: "We shape the concept, format and plan around your business objectives." },
-  { title: "Guest Curation", body: "We build and manage the right audience, so the room is full of the right people." },
-  { title: "Production & Staging", body: "Staging, lighting, AV and full show production — handled end to end." },
-  { title: "Global Logistics", body: "Travel, venues and on-the-ground delivery, coordinated anywhere in the world." },
-  { title: "On-the-Day Delivery", body: "A professional team running your event start to finish, so you can be present." },
+  { title: "Event Strategy", body: "Concept, format and planning built around your business objectives." },
+  { title: "Guest Curation", body: "Thoughtful invitations and delegate coordination for the right audience." },
+  { title: "Production & Staging", body: "Technical production, AV, lighting and show coordination." },
+  { title: "Global Logistics", body: "Venues, travel and local event arrangements managed together." },
+  { title: "On-the-Day Delivery", body: "Professional coordination to keep your event running to plan." },
 ];
 
 export function HomeHero() {
-  const [active, setActive] = useState(2);
+  const [active, setActive] = useState<number | null>(2);
 
   return (
     <section className="home-hero relative isolate overflow-hidden bg-ink text-white">
-      {/* Photographic plate */}
       <div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 -z-10 bg-cover bg-center"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, rgba(14,13,13,0.72) 0%, rgba(14,13,13,0.55) 42%, rgba(14,13,13,0.82) 100%), url('/images/hero.webp')",
-          backgroundSize: "cover",
+            "linear-gradient(180deg, rgba(14,13,13,.6) 0%, rgba(14,13,13,.43) 43%, rgba(14,13,13,.75) 100%), url('/images/hero.webp')",
           backgroundPosition: "center 42%",
         }}
       />
-      {/* Fallback / ambience */}
-      <div
-        className="absolute inset-0 -z-20"
-        style={{
-          background:
-            "radial-gradient(1200px 520px at 50% 0%, rgba(237,32,36,0.20), transparent 60%), radial-gradient(900px 600px at 15% 95%, rgba(237,32,36,0.12), transparent 55%), #121010",
-        }}
-      />
-      {/* Top glow to seat the floating nav */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/60 to-transparent" />
-
-      <div className="container-emlen flex min-h-[100svh] flex-col items-center justify-center pb-10 pt-36 text-center sm:pt-40">
-        {/* Eyebrow with flanking lines */}
-        <div className="hero-reveal flex items-center gap-4 text-white/70" style={{ animationDelay: "60ms" }}>
-          <span className="h-px w-10 bg-white/35 sm:w-16" />
-          <span className="text-[0.72rem] font-semibold uppercase tracking-[0.34em]">Corporate Events</span>
-          <span className="h-px w-10 bg-white/35 sm:w-16" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/40 via-transparent to-black/20" />
+      <div className="container-emlen flex min-h-[760px] flex-col items-center justify-end pb-6 pt-[160px] text-center sm:min-h-[800px] sm:pb-8 lg:min-h-[min(100svh,940px)] lg:pt-[145px]">
+        <div className="mb-auto mt-auto max-w-[1050px] pb-8 sm:pb-10">
+          <div className="hero-reveal flex items-center justify-center gap-4 text-white/85" style={{ animationDelay: "60ms" }}>
+            <span className="h-px w-8 bg-white/50 sm:w-16" />
+            <span className="text-[10px] font-semibold uppercase tracking-[.30em] sm:text-[12px]">Corporate Events</span>
+            <span className="h-px w-8 bg-white/50 sm:w-16" />
+          </div>
+          <h1 className="hero-reveal mt-5 font-[family-name:var(--font-heading)] text-[clamp(2.5rem,6.7vw,5.6rem)] font-extrabold leading-[1.01] tracking-[-.045em] [text-wrap:balance]" style={{ animationDelay: "140ms" }}>
+            <span className="block text-white">Your events team,</span>
+            <span className="block text-red">without the overhead.</span>
+          </h1>
+          <p className="hero-reveal mx-auto mt-6 max-w-[820px] text-[clamp(.92rem,1.5vw,1.12rem)] leading-[1.72] text-white/90" style={{ animationDelay: "220ms" }}>
+            From CXO meet-ups and launches to award shows and international delegations, we help businesses plan, promote and deliver events that bring the right people together.
+          </p>
+          <div className="hero-reveal mt-7 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "300ms" }}>
+            <Button href="/contact/" withArrow className="rounded-full px-7">Discuss Your Event</Button>
+            <Button href="/services/" variant="secondary" withArrow className="rounded-full border-white/35 bg-white/10 px-7 text-white shadow-none backdrop-blur-xl hover:border-white/60 hover:bg-white/20">Explore Services</Button>
+          </div>
         </div>
-
-        <h1 className="hero-reveal mt-6 font-[family-name:var(--font-heading)] text-[clamp(2.6rem,7.5vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em]" style={{ animationDelay: "140ms" }}>
-          <span className="block text-white">Your events team,</span>
-          <span className="block text-red">without the overhead.</span>
-        </h1>
-
-        <p className="hero-reveal mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-white/80 sm:text-[1.18rem]" style={{ animationDelay: "220ms" }}>
-          From CXO meet-ups and launches to award shows and international delegations, we help
-          businesses plan, promote and deliver events that bring the right people together.
-        </p>
-
-        <div className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "300ms" }}>
-          <Button href="/contact/" withArrow>Discuss Your Event</Button>
-          <Button href="/services/" variant="secondary" withArrow className="border-white/25 bg-white/10 text-white shadow-none backdrop-blur hover:border-white/40 hover:bg-white/20">
-            Explore Services
-          </Button>
-        </div>
-
-        {/* Highlight pills */}
-        <div className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-2.5" style={{ animationDelay: "380ms" }}>
-          {BADGES.map((b) => (
-            <span key={b} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[13px] font-medium text-white/90 backdrop-blur-md">
-              <Check className="h-3.5 w-3.5 text-red" />
-              {b}
-            </span>
-          ))}
-        </div>
-
-        {/* Capability accordion strip */}
-        <div className="hero-reveal mt-12 w-full max-w-5xl" style={{ animationDelay: "460ms" }}>
-          <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:items-stretch">
-            {CAPABILITIES.map((c, i) => {
-              const isActive = active === i;
+        <div className="hero-reveal w-full max-w-[1280px]" style={{ animationDelay: "400ms" }}>
+          <div className="flex snap-x gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible lg:flex lg:items-stretch">
+            {CAPABILITIES.map((cap, i) => {
+              const selected = active === i;
               return (
                 <button
-                  key={c.title}
+                  key={cap.title}
                   type="button"
-                  onClick={() => setActive(i)}
                   onMouseEnter={() => setActive(i)}
-                  aria-expanded={isActive}
+                  onFocus={() => setActive(i)}
+                  onClick={() => setActive(selected ? null : i)}
+                  aria-pressed={selected}
                   className={cn(
-                    "group relative overflow-hidden rounded-[20px] border p-5 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    isActive
-                      ? "border-transparent bg-red text-white shadow-cta lg:flex-[2.4]"
-                      : "border-line bg-white/95 text-ink hover:bg-white lg:flex-[1]"
+                    "group relative min-h-[112px] min-w-[205px] flex-1 snap-center rounded-[25px] border px-4 py-4 text-left shadow-[0_12px_30px_rgba(0,0,0,.12)] transition-[background-color,transform,box-shadow,border-color] duration-300 hover:-translate-y-2 focus-visible:-translate-y-2 sm:min-w-0 sm:px-5 sm:py-5 lg:min-h-[135px]",
+                    selected ? "-translate-y-2 border-red bg-red text-white shadow-[0_18px_38px_rgba(237,32,36,.3)]" : "border-white/90 bg-white text-ink hover:border-red hover:bg-red hover:text-white"
                   )}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className={cn("font-[family-name:var(--font-heading)] text-[16px] font-bold leading-tight", isActive ? "text-white" : "text-ink")}>
-                      {c.title}
-                    </h3>
-                    <span className={cn("mt-0.5 text-[18px] leading-none transition-transform", isActive ? "text-white" : "text-red")}>
-                      {isActive ? "–" : "+"}
-                    </span>
-                  </div>
-                  <div className={cn("grid transition-all duration-500", isActive ? "mt-2 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-                    <p className="overflow-hidden text-[13px] leading-relaxed text-white/90">{c.body}</p>
-                  </div>
+                  <span className="flex items-start justify-between gap-3">
+                    <span className={cn("font-[family-name:var(--font-heading)] text-[15px] font-bold leading-tight lg:text-[17px]",selected?"text-white":"text-ink group-hover:text-white")}>{cap.title}</span>
+                    <span className={cn("text-[23px] font-light leading-none",selected?"text-white":"text-red group-hover:text-white")}>{selected?"−":"+"}</span>
+                  </span>
+                  <span className={cn(
+                    "mt-2 block text-[12.5px] leading-relaxed transition-colors",
+                    selected ? "text-white/95" : "text-slate group-hover:text-white/95"
+                  )}>{cap.body}</span>
                 </button>
               );
             })}

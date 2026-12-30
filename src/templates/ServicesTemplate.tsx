@@ -18,7 +18,7 @@ export function ServicesTemplate() {
       <Hero
         eyebrow="Our Services"
         heading="Corporate event solutions, built around your business."
-        subheading="Seven ways we help UK businesses plan, promote and deliver professional events — as your full events team or for a single specialist need."
+        subheading="Six ways we help UK businesses plan, promote and deliver professional events — as your full events team or for a single specialist need."
         minimal
       />
 

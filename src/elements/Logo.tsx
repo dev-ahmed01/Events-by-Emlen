@@ -1,21 +1,29 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-// Lowercase wordmark, consistent with the Emlen family (workspace by emlen / accom by emlen).
+/** Emlen family logo lock-up: red business name, dark by-emlen suffix, restrained trademark. */
 export function Logo({ className, tone = "ink" }: { className?: string; tone?: "ink" | "white" }) {
-  const ink = tone === "white" ? "text-white" : "text-ink";
   return (
     <Link
       href="/"
       aria-label="Events by Emlen home"
       className={cn(
-        "group relative inline-flex items-start lowercase font-[family-name:var(--font-heading)] tracking-[-0.03em] text-[22px] leading-none",
+        "group inline-flex shrink-0 items-center whitespace-nowrap font-[family-name:var(--font-heading)] text-[clamp(18px,1.65vw,25px)] leading-none tracking-[-0.05em]",
         className
       )}
     >
-      <span className={cn("font-extrabold", ink)}>events</span>
-      <span className={cn("ml-[0.3em] font-medium", tone === "white" ? "text-white/85" : "text-ink/80")}>by emlen</span>
-      <span className={cn("ml-[1px] mt-[1px] text-[9px] font-semibold not-italic", tone === "white" ? "text-white/70" : "text-ink/55")} aria-hidden="true">™</span>
+      <span className="font-extrabold text-red">events</span>
+      <span className="ml-[3px] text-red">.</span>
+      <span className={cn("ml-[5px] font-semibold tracking-[-0.055em]", tone === "white" ? "text-white" : "text-ink")}>
+        by emlen
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "relative -top-[7px] ml-[3px] inline-grid h-[10px] w-[10px] place-items-center rounded-full border text-[5px] font-semibold tracking-normal",
+          tone === "white" ? "border-white/70 text-white/80" : "border-ink/60 text-ink/70"
+        )}
+      >TM</span>
     </Link>
   );
 }
