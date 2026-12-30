@@ -8,18 +8,21 @@ const STEPS = [
   {
     n: "01",
     accent: "#ED2024",
+    stage: "DISCOVER",
     title: "Tell us your brief",
     body: "Share your objectives, audience, dates and budget — the whole event or a single element.",
   },
   {
     n: "02",
     accent: "#ffb900",
+    stage: "PLAN",
     title: "We shape the plan",
     body: "We design the event and recommend the right format, suppliers and promotion for your goals.",
   },
   {
     n: "03",
     accent: "#ED2024",
+    stage: "DELIVER",
     title: "We deliver the day",
     body: "We handle production, logistics and on-the-day delivery end to end, so you can focus on your guests.",
   },
@@ -74,6 +77,7 @@ export function Approach() {
                 >
                   {s.n}
                 </span>
+                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-red">{s.stage}</p>
                 <h3 className="mb-2 font-[family-name:var(--font-heading)] text-[22px] font-extrabold leading-tight tracking-[-0.04em] text-ink">
                   {s.title}
                 </h3>

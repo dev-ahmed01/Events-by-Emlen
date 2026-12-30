@@ -96,14 +96,14 @@ function StackCard({ benefit, index, flipped, toggle }: {
   );
 }
 
-export function WhyDifferent() {
+export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}) {
   const [flipped, setFlipped] = useState<number[]>([]);
   return (
     <section id="why-different" className="bg-[#fffaf7] py-16 sm:py-24">
       <div className="container-emlen">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="t-eyebrow mb-3">Benefits</p>
+            <p className="t-eyebrow mb-3">{eyebrow}</p>
             <h2 className="t-h2">Why work with <span className="text-red">Events by Emlen?</span></h2>
             <p className="t-lead mt-4 max-w-[720px]">Thoughtfully planned business events, with flexible support and one coordinated approach.</p>
           </div>

@@ -35,14 +35,14 @@ function ServiceTile({ service, featured = false, index }: { service: ServiceCon
   );
 }
 
-export function Solutions() {
+export function Solutions({ eyebrow = "Our Solutions", showAllCta = true }: { eyebrow?: string; showAllCta?: boolean } = {}) {
   const first = SERVICES.slice(0,4);
   const second = SERVICES.slice(4,6);
   return (
     <section id="solutions" className="bg-white py-20 sm:py-24" aria-labelledby="solutions-heading">
       <div className="container-emlen">
         <div id="solutions-heading">
-          <SectionHeading eyebrow="Our Solutions"
+          <SectionHeading eyebrow={eyebrow}
             title={<>The right support for every stage of <span className="text-red">your event.</span></>}
             lead="From intimate executive meet-ups to international delegations, we plan, promote and deliver business events."/>
         </div>
@@ -56,9 +56,11 @@ export function Solutions() {
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-5 xl:gap-5">
           {second.map((service,i)=><ServiceTile key={service.slug} service={service} index={i+first.length}/>)}
         </div>
-        <div className="mt-10 flex justify-center">
-          <Button href="/services/" withArrow className="rounded-full">Explore All Services</Button>
-        </div>
+        {showAllCta && (
+          <div className="mt-10 flex justify-center">
+            <Button href="/services/" withArrow className="rounded-full">Explore All Services</Button>
+          </div>
+        )}
       </div>
     </section>
   );
