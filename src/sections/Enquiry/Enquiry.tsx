@@ -2,9 +2,9 @@ import Image from "next/image";
 import { EnquiryForm } from "./EnquiryForm";
 
 const METRICS=[
- {value:"7",label:"Countries of Presence"},
+ {value:"7+",label:"Countries of Presence"},
  {value:"10+",label:"Years of Group Experience"},
- {value:"6",label:"Event Solutions"},
+ {value:"12+",label:"Companies Helped"},
 ] as const;
 
 /** Same WE trust + enquiry composition, used by Home and All Services. */

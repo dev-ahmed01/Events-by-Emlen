@@ -3,52 +3,48 @@
 import { useState } from "react";
 import { BriefBuilder } from "./BriefBuilder";
 
-const PREVIEW_SECTIONS = ["Event overview", "Business objective", "Intended audience", "Key requirements", "Planning considerations", "Suggested next steps"];
+/** Things worth nailing down before an event — clarified by the brief builder. */
+const CHECKS = [
+  "Your objectives and what success looks like",
+  "The right audience, format and timing",
+  "Venue, suppliers and a realistic budget",
+  "Clear owners and practical next steps",
+];
 
 export function LeadMagnet() {
   const [open, setOpen] = useState(false);
   return (
     <section id="lead-magnet" className="container-emlen py-20 sm:py-28">
-      <div className="overflow-hidden rounded-[30px] bg-ink text-white">
-        <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div>
-            <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-red-soft">The Corporate Event Brief Builder</p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-[clamp(1.8rem,3.2vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-              Have an event in mind? Let&apos;s give it direction.
-            </h2>
-            <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-white/75">
-              Turn your idea into a structured starting brief. Define your objectives, audience and event requirements so your next steps are clearer.
-            </p>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="mt-7 inline-flex h-[52px] items-center justify-center rounded-[13px] bg-red px-7 text-[15px] font-semibold text-white shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-dark"
-            >
-              Build Your Event Brief
-            </button>
-          </div>
-
-          {/* Output preview */}
-          <div className="relative">
-            <div className="rotate-[1.5deg] rounded-[18px] bg-white p-6 text-ink shadow-float">
-              <div className="flex items-center justify-between border-b border-line pb-3">
-                <span className="font-[family-name:var(--font-heading)] text-[14px] font-extrabold">Corporate Event Brief</span>
-                <span className="text-[11px] text-mute">ENQ-2026-••••</span>
-              </div>
-              <div className="mt-4 space-y-3">
-                {PREVIEW_SECTIONS.map((s, i) => (
-                  <div key={s}>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-red">{s}</p>
-                    <div className="mt-1 space-y-1">
-                      <div className="h-1.5 rounded-full bg-line" style={{ width: `${90 - i * 6}%` }} />
-                      <div className="h-1.5 rounded-full bg-line" style={{ width: `${70 - i * 5}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+      <div className="grid items-center gap-10 rounded-[30px] border border-line bg-white p-8 shadow-[0_18px_44px_rgba(70,38,22,0.08)] sm:p-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <h2 className="font-[family-name:var(--font-heading)] text-[clamp(1.9rem,3.4vw,2.75rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-ink">
+            Before you plan your event,<br />
+            <span className="text-red">check these first.</span>
+          </h2>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="mt-8 inline-flex h-[54px] items-center justify-center gap-3 rounded-[13px] bg-red px-7 text-[15px] font-semibold text-white shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-dark"
+          >
+            Build Your Event Brief
+            <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden="true">
+              <path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
+
+        <ul className="grid gap-6 lg:border-l lg:border-line lg:pl-12">
+          {CHECKS.map((check) => (
+            <li key={check} className="flex items-center gap-4">
+              <span className="grid h-[22px] w-[22px] shrink-0 place-items-center" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" className="h-[22px] w-[22px]">
+                  <path d="M4 12.5l5 5 11-12" stroke="#ED2024" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span className="text-[clamp(15px,1.15vw,17px)] leading-[1.45] text-ink">{check}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <BriefBuilder open={open} onClose={() => setOpen(false)} />

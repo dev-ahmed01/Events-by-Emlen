@@ -7,30 +7,81 @@ import type { ReactNode } from "react";
  */
 const RED = "#ed2024";
 
+/** A seated guest: head, shoulders and a hint of a chair back behind them. */
+function guest(x: number, y: number, near: boolean): ReactNode {
+ const r = near ? 9 : 8;
+ return (
+  <g key={`${x}-${y}`}>
+   {near ? (
+    <path d={`M${x - 17} ${y + 30} v-20 q0 -13 17 -13 q17 0 17 13 v20`} opacity=".5" />
+   ) : (
+    <path d={`M${x - 12} ${y + 1} q12 -17 24 0`} opacity=".45" />
+   )}
+   <circle cx={x} cy={y} r={r} />
+   <path d={`M${x - 15} ${y + 27} q15 ${near ? -23 : -22} 30 0`} />
+   {!near && <path d={`M${x - 4} ${y + 14} l4 6 l4 -6`} opacity=".7" />}
+  </g>
+ );
+}
+
+/** A plate with a thin inner rim. */
+function plate(x: number, y: number, w: number): ReactNode {
+ return (
+  <g key={`p${x}-${y}`}>
+   <ellipse cx={x} cy={y} rx={w} ry={w * 0.3} />
+   <ellipse cx={x} cy={y} rx={w * 0.52} ry={w * 0.16} opacity=".45" />
+  </g>
+ );
+}
+
+/** A dressed round banquet table with centrepiece, settings and guests. */
+function banquetTable(cx: number): ReactNode {
+ return (
+  <>
+   {/* ring chandelier with a warm red glow */}
+   <path d={`M${cx} 22 v6`} />
+   <path d={`M${cx} 28 L${cx - 23} 52 M${cx} 28 L${cx + 23} 52 M${cx} 28 L${cx} 53`} opacity=".8" />
+   <ellipse cx={cx} cy="56" rx="27" ry="6.5" />
+   <ellipse cx={cx} cy="56" rx="18" ry="3.8" stroke={RED} />
+   {/* far guests, facing in */}
+   {guest(cx - 48, 108, false)}
+   {guest(cx, 100, false)}
+   {guest(cx + 48, 108, false)}
+   {/* table: cloth skirt, top rim and setting guide */}
+   <path d={`M${cx - 95} 150 C${cx - 80} 191 ${cx - 40} 201 ${cx} 201 C${cx + 40} 201 ${cx + 80} 191 ${cx + 95} 150`} />
+   <path d={`M${cx - 58} 171 v26 M${cx - 22} 179 v22 M${cx + 22} 179 v22 M${cx + 58} 171 v26`} opacity=".4" />
+   <ellipse cx={cx} cy="150" rx="95" ry="29" />
+   <ellipse cx={cx} cy="149" rx="73" ry="19" opacity=".4" />
+   {/* place settings */}
+   {plate(cx - 44, 137, 10)}
+   {plate(cx, 133, 10)}
+   {plate(cx + 44, 137, 10)}
+   {plate(cx - 30, 166, 11)}
+   {plate(cx + 30, 166, 11)}
+   {/* two wine glasses */}
+   <path d={`M${cx - 58} 136 q4 -8 8 0 v-1 l-4 7 -4 -7z`} opacity=".8" />
+   <path d={`M${cx + 54} 136 q4 -8 8 0 v-1 l-4 7 -4 -7z`} opacity=".8" />
+   {/* floral centrepiece in red */}
+   <path d={`M${cx - 6} 150 l1.5 -12 h9 l1.5 12`} />
+   <path d={`M${cx} 138 v-7 M${cx - 5} 140 l-5 -5 M${cx + 5} 140 l5 -5`} opacity=".7" />
+   <circle cx={cx} cy="129" r="3" stroke={RED} />
+   <circle cx={cx - 7} cy="133" r="2.4" stroke={RED} />
+   <circle cx={cx + 7} cy="133" r="2.4" stroke={RED} />
+   <circle cx={cx} cy="124" r="2.2" stroke={RED} />
+   {/* near guests, backs to us */}
+   {guest(cx - 32, 187, true)}
+   {guest(cx + 32, 187, true)}
+  </>
+ );
+}
+
 function scene(slug: string, side: "left" | "right"): ReactNode {
  const L = side === "left";
  switch (slug) {
-  case "cxo-meetups": {
-   // Round banquet table with guests seated around it (one on each side of the hero).
-   const cx = L ? 168 : 242;
-   return (
-    <>
-     {/* pendant light over the table */}
-     <path d={`M${cx} 40v18`}/><path d={`M${cx - 16} 58h32l-7 13h-18z`}/><path stroke={RED} d={`M${cx} 71v6`}/>
-     {/* table top + skirt + red centrepiece */}
-     <ellipse cx={cx} cy="150" rx="92" ry="28"/>
-     <path d={`M${cx - 92} 150q92 40 184 0`}/>
-     <path stroke={RED} d={`M${cx} 150v-13m-7 5q7-10 14 0`}/>
-     {/* far guests (facing in) */}
-     <g><circle cx={cx - 50} cy="114" r="10"/><path d={`M${cx - 67} 146q17-27 34 0`}/></g>
-     <g><circle cx={cx} cy="106" r="10"/><path d={`M${cx - 17} 138q17-27 34 0`}/></g>
-     <g><circle cx={cx + 50} cy="114" r="10"/><path d={`M${cx + 33} 146q17-27 34 0`}/></g>
-     {/* near guests (backs to us) */}
-     <g><circle cx={cx - 34} cy="190" r="11"/><path d={`M${cx - 52} 215q18-25 36 0`}/></g>
-     <g><circle cx={cx + 34} cy="190" r="11"/><path d={`M${cx + 16} 215q18-25 36 0`}/></g>
-    </>
-   );
-  }
+  case "cxo-meetups":
+   // A refined round banquet table — dressed with a cloth, place settings,
+   // a floral centrepiece and seated guests — one setting on each side.
+   return banquetTable(L ? 158 : 252);
   case "business-networking":
    return L ? (
     <>

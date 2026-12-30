@@ -18,7 +18,6 @@ export function EventTypeMosaic({service}:{service:ServiceContent}) {
  return <section id="event-formats" className="ee-event-formats bg-white py-[72px] sm:py-[92px]">
   <div className="container-emlen">
    <div className="max-w-[930px]">
-    <p className="t-eyebrow mb-3">Event formats</p>
     <h2 className="t-h2">{service.name}: <span className="text-red">built around your brief.</span></h2>
     <p className="t-lead mt-4 max-w-[750px]">Explore the event formats and arrangements we can help coordinate. The right approach starts with your audience, objectives and practical requirements.</p>
    </div>
