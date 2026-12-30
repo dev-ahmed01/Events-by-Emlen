@@ -38,7 +38,7 @@ export function ServicesTemplate() {
       {/* 04 — Reuse the Discover → Plan → Deliver staircase animation. */}
       <Approach />
 
-      {/* 05 — Reuse the sticky, stacking flip-card benefits as Why Us. */}
+      {/* 05 — Reuse the WE-style pinned scroll-stacking benefits as Why Us. */}
       <WhyDifferent eyebrow="Why Us" />
 
       {/* 06 — Reuse the WE-style two-column accordion and existing answers. */}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Button } from "@/elements/Button";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +42,7 @@ export function Approach() {
           <div className="we-step-line" aria-hidden="true" />
           {STEPS.map(s=>(
             <div key={s.n} className="we-step-item">
-              <article className="we-step-card relative px-7 pb-8 pt-10 sm:px-8" style={{"--step-accent":s.accent} as React.CSSProperties}>
+              <article className="we-step-card relative px-7 pb-8 pt-10 sm:px-8" style={{"--step-accent":s.accent} as CSSProperties}>
                 <div aria-hidden="true" className="absolute -top-[19px] left-6 z-10 grid h-12 w-12 place-items-center rounded-full text-[15px] font-extrabold text-white shadow-[0_12px_22px_rgba(22,22,22,.18)] ring-4 ring-white" style={{background:s.accent}}>{s.n}</div>
                 <p className="mb-3 text-[11px] font-bold uppercase tracking-[.17em] text-red">{s.stage}</p>
                 <h3 className="font-[family-name:var(--font-heading)] text-[clamp(22px,2vw,26px)] font-extrabold leading-[1.15] tracking-[-.04em] text-ink">{s.title}</h3>

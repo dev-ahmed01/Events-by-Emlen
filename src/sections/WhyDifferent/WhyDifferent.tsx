@@ -1,9 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { Check } from "@/elements/icons";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Button } from "@/elements/Button";
+import { Check } from "@/elements/icons";
+import { cn } from "@/lib/utils";
 
+/**
+ * WE One-Person Office benefits pattern:
+ * one pinned stage, one expanded card, neighbouring collapsed cards.
+ * As the visitor scrolls, cards trade places instead of flipping 180deg.
+ */
 const BENEFITS = [
   {
     title: "Events built around your business goals",
@@ -31,90 +38,139 @@ const BENEFITS = [
   },
 ] as const;
 
-function StackCard({ benefit, index, flipped, toggle }: {
-  benefit: (typeof BENEFITS)[number];
-  index: number;
-  flipped: boolean;
-  toggle: () => void;
-}) {
-  return (
-    <article
-      className="relative lg:sticky"
-      style={{ top: `${104 + index * 15}px`, zIndex: index + 1 }}
-    >
-      <div className="relative h-[440px] w-full rounded-[28px] [perspective:1400px] sm:h-[355px] lg:h-[390px]">
-        <button
-          type="button"
-          aria-pressed={flipped}
-          aria-label={`${benefit.title}: ${flipped ? "show overview" : "flip to see key details"}`}
-          onClick={toggle}
-          className="relative block h-full w-full rounded-[28px] text-left shadow-[0_24px_56px_rgba(40,26,24,.14)] transition-[box-shadow] hover:shadow-[0_30px_64px_rgba(40,26,24,.20)] focus-visible:outline-offset-4"
-        >
-          <div
-            className="relative h-full w-full rounded-[28px] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] [transform-style:preserve-3d]"
-            style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
-          >
-            <div
-              className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] border border-[#eee7e2] bg-white [backface-visibility:hidden] sm:flex-row"
-              style={{ backfaceVisibility: "hidden" }}
-            >
-              <span className="absolute left-0 right-0 top-0 z-10 h-[6px] bg-red" aria-hidden="true" />
-              <div className="flex min-w-0 flex-1 flex-col justify-center px-6 py-7 sm:px-9 lg:px-12">
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red text-[13px] font-extrabold text-white">0{index+1}</span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[.17em] text-red">Why Events by Emlen</span>
-                </div>
-                <h3 className="font-[family-name:var(--font-heading)] text-[clamp(1.45rem,2.7vw,2.1rem)] font-extrabold leading-[1.12] tracking-[-.04em] text-ink">{benefit.title}</h3>
-                <p className="mt-4 max-w-[550px] text-[13px] leading-[1.7] text-mute sm:text-[14px]">{benefit.description}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-[12px] font-bold text-red">Flip to see the details <span aria-hidden="true">↗</span></span>
-              </div>
-              <div className="relative h-[135px] shrink-0 overflow-hidden bg-[#e9ded7] sm:mr-5 sm:my-5 sm:h-auto sm:w-[39%] sm:rounded-[21px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={benefit.image} alt="" loading="lazy" className="h-full w-full object-cover" />
-              </div>
-            </div>
-            <div
-              className="absolute inset-0 flex flex-col justify-center overflow-hidden rounded-[28px] border border-[#cf2528] bg-[#ed2024] px-7 py-7 text-white [backface-visibility:hidden] sm:px-12"
-              style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-            >
-              <span className="text-[11px] font-semibold uppercase tracking-[.18em] text-white/85">0{index+1} / 04 — What you get</span>
-              <h3 className="mt-4 max-w-[900px] font-[family-name:var(--font-heading)] text-[clamp(1.4rem,2.5vw,2.05rem)] font-extrabold leading-tight text-white">{benefit.title}</h3>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {benefit.points.map((point)=>(
-                  <li key={point} className="flex items-start gap-3 text-[12.5px] font-medium leading-[1.5] sm:text-[14px]">
-                    <span className="mt-0.5 inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-red"><Check className="h-4 w-4"/></span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 text-[12px] font-semibold text-white/90">Tap again to return ↩</span>
-            </div>
-          </div>
-        </button>
-      </div>
-    </article>
-  );
+const PEEK = 72;
+const FULL = 335;
+const STICKY_TOP = 115;
+const clamp = (value:number,min:number,max:number) => Math.min(max,Math.max(min,value));
+const mix = (a:number,b:number,t:number) => a+(b-a)*t;
+
+function cardGeometry(index:number,active:number) {
+  if (index < active) return { top:index*PEEK, height:PEEK };
+  if (index === active) return { top:index*PEEK, height:FULL };
+  return {top:active*PEEK+FULL+(index-active-1)*PEEK,height:PEEK};
+}
+
+function cardStyle(index:number,progress:number):CSSProperties {
+  const scaled=clamp(progress*(BENEFITS.length-1),0,BENEFITS.length-1);
+  const left=Math.min(BENEFITS.length-1,Math.floor(scaled));
+  const right=Math.min(BENEFITS.length-1,left+1);
+  const t=scaled-left;
+  const before=cardGeometry(index,left);
+  const after=cardGeometry(index,right);
+  const height=mix(before.height,after.height,t);
+  const top=mix(before.top,after.top,t);
+  const details=clamp((height-PEEK)/(FULL-PEEK),0,1);
+  return {
+    "--we-stack-top":`${top}px`,
+    "--we-stack-height":`${height}px`,
+    "--we-stack-details":`${details}`,
+    zIndex:index+1,
+  } as CSSProperties;
 }
 
 export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}) {
-  const [flipped, setFlipped] = useState<number[]>([]);
+  const storyRef=useRef<HTMLDivElement>(null);
+  const stageRef=useRef<HTMLDivElement>(null);
+  const [enhanced,setEnhanced]=useState(false);
+  const [progress,setProgress]=useState(0);
+
+  useEffect(()=>{
+    if (!window.matchMedia("(min-width:1024px) and (prefers-reduced-motion: no-preference)").matches) return;
+    let raf=0;
+    const read=()=>{
+      raf=0;
+      const story=storyRef.current,stage=stageRef.current;
+      if(!story||!stage)return;
+      const rect=story.getBoundingClientRect();
+      const distance=Math.max(1,story.offsetHeight-stage.offsetHeight);
+      const next=clamp((STICKY_TOP-rect.top)/distance,0,1);
+      setProgress(prev=>Math.abs(prev-next)>.001?next:prev);
+    };
+    const schedule=()=>{if(!raf)raf=requestAnimationFrame(read);};
+    const onResize=()=>{
+      setEnhanced(window.matchMedia("(min-width:1024px) and (prefers-reduced-motion: no-preference)").matches);
+      schedule();
+    };
+    setEnhanced(true);
+    schedule();
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",onResize);
+    return ()=>{
+      window.removeEventListener("scroll",schedule);
+      window.removeEventListener("resize",onResize);
+      cancelAnimationFrame(raf);
+    };
+  },[]);
+
+  const goTo=useCallback((index:number)=>{
+    const story=storyRef.current,stage=stageRef.current;
+    if(!story||!stage||window.innerWidth<1024)return;
+    const rect=story.getBoundingClientRect();
+    const distance=Math.max(1,story.offsetHeight-stage.offsetHeight);
+    const target=window.scrollY+rect.top-STICKY_TOP+(index/(BENEFITS.length-1))*distance;
+    window.scrollTo({top:target,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  },[]);
+
+  const activeIndex=Math.round(progress*(BENEFITS.length-1));
+
   return (
-    <section id="why-different" className="bg-[#fffaf7] py-16 sm:py-24">
+    <section id="why-different" className={cn("we-benefits bg-[#fffaf7] py-20 sm:py-24",enhanced&&"is-enhanced")}>
       <div className="container-emlen">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="t-eyebrow mb-3">{eyebrow}</p>
             <h2 className="t-h2">Why work with <span className="text-red">Events by Emlen?</span></h2>
-            <p className="t-lead mt-4 max-w-[720px]">Thoughtfully planned business events, with flexible support and one coordinated approach.</p>
+            <p className="t-lead mt-4 max-w-[750px]">Thoughtfully planned business events, with flexible support and one coordinated approach.</p>
           </div>
           <Button href="/contact/" withArrow className="rounded-full">Request a callback</Button>
         </div>
-        <div className="relative mt-10 space-y-5 lg:space-y-[90px] lg:pb-28">
-          {BENEFITS.map((benefit,index)=>(
-            <StackCard key={benefit.title} benefit={benefit} index={index}
-              flipped={flipped.includes(index)}
-              toggle={() => setFlipped(old => old.includes(index) ? old.filter(x=>x!==index) : [...old,index])}/>
-          ))}
+        <div ref={storyRef} className="we-benefit-story relative mt-10">
+          <div ref={stageRef} className="we-benefit-stage relative mx-auto max-w-[1280px]">
+            {BENEFITS.map((benefit,index)=>(
+              <article
+                key={benefit.title}
+                className="we-benefit-card relative overflow-hidden rounded-[28px] border border-white bg-white shadow-[0_16px_36px_rgba(76,47,36,.13)]"
+                style={cardStyle(index,progress)}
+              >
+                <div className="absolute inset-y-0 left-0 w-[5px]" style={{background:index%2===0?"#ed2024":"#ffb900"}} aria-hidden="true" />
+                <div className="we-benefit-top relative flex min-h-[72px] items-center gap-4 px-6 py-3 sm:px-8">
+                  <span className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#fff0ed] text-[12px] font-extrabold text-red">0{index+1}</span>
+                  <button
+                    type="button"
+                    className="hidden min-h-11 flex-1 items-center justify-between gap-4 text-left font-[family-name:var(--font-heading)] text-[clamp(17px,2vw,23px)] font-extrabold leading-tight tracking-[-.03em] text-ink transition-colors hover:text-red focus-visible:text-red lg:flex"
+                    aria-expanded={activeIndex===index}
+                    aria-label={`Show ${benefit.title} in the benefits stack`}
+                    onClick={()=>goTo(index)}
+                  >
+                    <span>{benefit.title}</span>
+                    <span className="text-[18px] font-normal text-red" aria-hidden="true">{activeIndex===index?"−":"+"}</span>
+                  </button>
+                  <h3 className="font-[family-name:var(--font-heading)] text-[clamp(18px,2.2vw,24px)] font-extrabold leading-tight tracking-[-.03em] text-ink lg:hidden">{benefit.title}</h3>
+                </div>
+                <div className="we-benefit-details px-6 pb-6 sm:px-8 sm:pb-8">
+                  <div className="grid items-center gap-5 sm:grid-cols-[1.2fr_.8fr] sm:gap-7">
+                    <div>
+                      <p className="max-w-[590px] text-[14px] leading-[1.75] text-mute sm:text-[15px]">{benefit.description}</p>
+                      <ul className="mt-5 grid gap-x-4 gap-y-3 sm:grid-cols-2">
+                        {benefit.points.map(point=>(
+                          <li key={point} className="flex items-start gap-2 text-[12.5px] font-semibold leading-[1.55] text-ink sm:text-[13px]">
+                            <span className="mt-[2px] inline-grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red text-white">
+                              <Check className="h-3 w-3" />
+                            </span>
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="relative h-[190px] overflow-hidden rounded-[20px] bg-[#ece3dc] sm:h-[230px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={benefit.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
