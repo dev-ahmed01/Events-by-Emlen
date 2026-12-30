@@ -9,6 +9,16 @@ import { Chevron } from "@/elements/icons";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+/** Match each service URL to the exact accepted event-type label. */
+const SERVICE_EVENT_TYPE:Record<string,(typeof EVENT_TYPES)[number]>={
+ "cxo-meetups":"CXO Meet-up",
+ "business-networking":"Business Networking Event",
+ "business-launch":"Business Launch Event",
+ "international-tours-delegations":"International Tour / Delegation",
+ "award-shows":"Award Show",
+ "venue-hotel-booking":"Venue & Hotel Booking",
+};
+
 export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; serviceSlug?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -119,7 +129,7 @@ export function EnquiryForm({ sourcePage, serviceSlug }: { sourcePage?: string; 
         </div>
         <div>
           <span className="sr-only"><Label htmlFor="eventType">Event Type</Label></span>
-          <Select id="eventType" name="eventType" defaultValue="" invalid={!!errors.eventType} aria-describedby={errors.eventType ? "err-eventType" : undefined} required>
+          <Select id="eventType" name="eventType" defaultValue={SERVICE_EVENT_TYPE[serviceSlug??""]??""} invalid={!!errors.eventType} aria-describedby={errors.eventType ? "err-eventType" : undefined} required>
             <option value="" disabled>Event type *</option>
             {EVENT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
           </Select>
