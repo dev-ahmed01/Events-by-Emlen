@@ -1,11 +1,5 @@
-import { LegalTemplate } from "@/templates/LegalTemplate";
-import { PRIVACY } from "@/content/legal";
-import { pageMeta } from "@/lib/seo";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata = pageMeta({
-  title: "Privacy Policy",
-  description: "How Events by Emlen handles personal data collected through this website.",
-  path: "/privacy-policy/",
-});
-
-export default function PrivacyPage() { return <LegalTemplate doc={PRIVACY} />; }
+export default function PrivacyRedirect() {
+  permanentRedirect("/legal/privacy-policy/");
+}

@@ -1,32 +1,42 @@
+import Link from "next/link";
 import type { LegalDoc } from "@/content/legal";
 
-export function LegalTemplate({ doc }: { doc: LegalDoc }) {
+export function LegalTemplate({doc}:{doc:LegalDoc}) {
   return (
-    <article className="container-emlen max-w-3xl pb-24 pt-36">
-      <p className="t-eyebrow mb-3">Legal</p>
-      <h1 className="t-h1">{doc.title}</h1>
-      <p className="mt-2 text-[13px] text-mute">Last updated: {doc.updated}</p>
-
-      <div className="mt-5 rounded-[16px] border border-red/20 bg-red-soft px-5 py-4 text-[13px] text-red-dark">
-        {doc.reviewNote}
+    <article className="container-emlen legal-page legal-policy-page">
+      <header className="legal-intro">
+        <Link href="/legal/" className="legal-back-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          All policies
+        </Link>
+        <h1 className="legal-title">{doc.title}</h1>
+        <p className="legal-subtitle">{doc.description}</p>
+      </header>
+      <div className="legal-preamble">
+        <p className="text-[14px] leading-[1.7] text-mute">Status: {doc.updated}</p>
+        <p className="mt-5">{doc.intro}</p>
+        <div className="legal-review-notice" role="note">
+          <strong className="block font-semibold">Business and legal review required</strong>
+          <span className="mt-1 block">{doc.reviewNote}</span>
+        </div>
       </div>
-
-      <p className="mt-8 text-[15px] leading-relaxed text-slate">{doc.intro}</p>
-
-      <div className="mt-10 space-y-8">
-        {doc.sections.map((s) => (
-          <section key={s.heading}>
-            <h2 className="t-h3">{s.heading}</h2>
-            {s.paragraphs.map((p, i) => (
-              <p key={i} className="mt-2 text-[14.5px] leading-relaxed text-mute">{p}</p>
-            ))}
-            {s.list && (
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-[14.5px] text-mute">
-                {s.list.map((li) => <li key={li}>{li}</li>)}
-              </ul>
-            )}
-          </section>
+      <div className="legal-article" aria-label={`${doc.title} sections`}>
+        {doc.sections.map((section,index)=>(
+          <details className="legal-policy-section" key={section.heading}>
+            <summary>
+              <span>{index+1}. {section.heading.toUpperCase()}</span>
+              <span className="legal-policy-toggle" aria-hidden="true"/>
+            </summary>
+            <div className="legal-policy-body">
+              {section.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+              {section.list && <ul>{section.list.map(item=><li key={item}>{item}</li>)}</ul>}
+            </div>
+          </details>
         ))}
+      </div>
+      <div className="mt-9 flex flex-wrap items-center gap-4">
+        <Link href="/legal/" className="legal-back-link">View all policies</Link>
+        <Link href="/contact/" className="font-semibold text-red hover:underline hover:underline-offset-4">Contact Events by Emlen</Link>
       </div>
     </article>
   );
