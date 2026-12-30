@@ -69,15 +69,15 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto w-[calc(100%-24px)] max-w-[1410px] pt-3 sm:w-[calc(100%-36px)] sm:pt-4">
+      <div className="mx-auto w-[calc(100%-24px)] max-w-[1480px] pt-3 sm:w-[calc(100%-36px)]">
         <nav aria-label="Primary"
-          className={cn("nav-glass relative flex min-h-[72px] items-center justify-between gap-4 rounded-full py-2 pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:min-h-[76px] sm:pl-7 sm:pr-3",scrolled?"nav-glass-solid shadow-float":"shadow-card")}>
+          className={cn("nav-glass relative flex min-h-[72px] items-center justify-between gap-3 rounded-full py-[9px] pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:pl-[25px] sm:pr-[13px]",scrolled?"nav-glass-solid shadow-float":"shadow-card")}>
           <Logo/>
           <ul className="hidden items-center gap-1 lg:flex">
             <li>
               <Link href="/about/" className="rounded-full px-4 py-2.5 text-[14px] font-medium text-ink/85 transition-colors hover:bg-white/60 hover:text-red">About Us</Link>
             </li>
-            <li ref={megaRef} className="relative" onMouseEnter={openMega} onMouseLeave={scheduleClose}
+            <li ref={megaRef} className="" onMouseEnter={openMega} onMouseLeave={scheduleClose}
               onFocus={openMega} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))closeMega();}}>
               <button type="button" aria-haspopup="true" aria-expanded={megaOpen}
                 aria-controls="events-services-mega"
@@ -85,37 +85,37 @@ export function Navbar() {
                 className={cn("flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium transition-colors",megaOpen?"text-red":"text-ink/85 hover:text-red")}>
                 Our Services <span aria-hidden="true" className={cn("ee-nav-caret",megaOpen&&"is-open")}/>
               </button>
-              <div id="events-services-mega" className={cn(
-                  "ee-mega-panel absolute left-1/2 top-full z-50 w-[min(97vw,1400px)] -translate-x-1/2 pt-2 transition-[opacity,transform,visibility] duration-200",
+              <div id="events-services-mega" onMouseEnter={openMega} onMouseLeave={scheduleClose} className={cn(
+                  "ee-mega-panel absolute left-0 right-0 top-full z-50 w-full pt-2 transition-[opacity,transform,visibility] duration-200",
                   megaOpen?"visible translate-y-0 opacity-100":"invisible -translate-y-1 opacity-0"
                 )}>
-                <div className="ee-mega-grid grid rounded-[30px] border border-white/95 bg-[rgba(255,254,252,.96)] p-[clamp(20px,2.25vw,32px)] shadow-[0_24px_62px_rgba(47,29,21,.14)] backdrop-blur-[30px]">
+                <div className="ee-mega-grid grid rounded-[28px] border border-white/95 bg-[rgba(255,254,252,.98)] p-[clamp(22px,2.2vw,32px)] shadow-[0_24px_62px_rgba(47,29,21,.14)] backdrop-blur-[30px]">
                   <div className="min-w-0 pr-4">
                     <h2 className="font-[family-name:var(--font-heading)] text-[18px] font-bold tracking-[-.035em] text-ink">Our Services</h2>
                     <p className="mt-4 max-w-[200px] text-[13.5px] leading-[1.75] text-mute">Corporate event solutions built around your business objectives.</p>
-                    <Link href="/services/" onClick={closeMega} className="ee-mega-overview mt-6 inline-flex min-h-11 items-center gap-3 rounded-[13px] border border-[#e5ded8] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:border-red hover:text-red">
+                    <Link href="/services/" onClick={closeMega} className="ee-mega-overview mt-6 inline-flex min-h-[52px] items-center gap-3 rounded-[13px] border border-[#e5ded8] bg-white px-5 py-2 text-[12.5px] font-semibold text-ink shadow-[0_5px_12px_rgba(22,22,22,.07)] hover:border-red hover:text-red">
                       Explore all services <Chevron className="h-4 w-4"/>
                     </Link>
                   </div>
                   <div className="min-w-0 border-l border-[#e7e1dc] px-3">
-                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.12em] text-mute">Categories</p>
+                    
                     <div className="grid gap-1">
                       {CATEGORIES.map(category=><button key={category.key} type="button"
                         aria-pressed={activeGroup===category.key}
                         onMouseEnter={()=>setActiveGroup(category.key)}
                         onFocus={()=>setActiveGroup(category.key)}
                         onClick={()=>setActiveGroup(category.key)}
-                        className={cn("ee-mega-category min-h-[54px] w-full rounded-[12px] px-3 py-3 text-left text-[14px] font-medium leading-snug transition-colors",activeGroup===category.key?"bg-[#fdf0ef] text-red":"text-ink hover:bg-[#fbf5f1] hover:text-red")}>
-                        {category.label}
+                        className={cn("ee-mega-category flex min-h-[54px] w-full items-center justify-between gap-2 rounded-[12px] px-3 py-3 text-left text-[14px] font-medium leading-snug transition-colors",activeGroup===category.key?"bg-[#fdf0ef] text-red":"text-ink hover:bg-[#fbf5f1] hover:text-red")}>
+                        <span>{category.label}</span><span aria-hidden="true" className="text-[17px] leading-none opacity-55">›</span>
                       </button>)}
                     </div>
                   </div>
                   <div className="min-w-0 border-l border-[#e7e1dc] px-4">
-                    <p id="events-service-list-title" className="mb-2 text-[12px] font-semibold text-ink">{selected.label}</p>
-                    <div aria-labelledby="events-service-list-title" className="grid">
+                    
+                    <div aria-label={`${selected.label} services`} className="grid">
                       {selectedServices.map(service=><MenuServiceLink key={service.slug} slug={service.slug} label={service.menuLabel} onNavigate={closeMega}/>)}
                     </div>
-                    <p className="mt-3 text-[11.5px] leading-[1.5] text-mute">{selected.caption}</p>
+
                   </div>
                   <div className="min-w-0">
                     <div className="ee-mega-offer flex h-full min-h-[206px] flex-col rounded-[20px] p-4">

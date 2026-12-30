@@ -38,9 +38,9 @@ const BENEFITS = [
   },
 ] as const;
 
-const PEEK = 72;
-const FULL = 350;
-const STICKY_TOP = 115;
+const PEEK = 52;
+const FULL = 340;
+const STICKY_TOP = 112;
 const clamp = (value:number,min:number,max:number) => Math.min(max,Math.max(min,value));
 const mix = (a:number,b:number,t:number) => a+(b-a)*t;
 
@@ -130,14 +130,14 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
             {BENEFITS.map((benefit,index)=>(
               <article
                 key={benefit.title}
-                className="we-benefit-card relative overflow-hidden rounded-[27px] border border-[#eee9e5] bg-white shadow-[0_15px_32px_rgba(76,47,36,.11)]"
+                className="we-benefit-card relative overflow-hidden rounded-[22px] border border-[#eee9e5] bg-white shadow-[0_15px_32px_rgba(76,47,36,.11)]"
                 style={cardStyle(index,progress)}
               >
                 <div className="absolute inset-y-0 left-0 w-[5px]" style={{background:index%2===0?"#ed2024":"#ffb900"}} aria-hidden="true" />
-                <div className="we-benefit-top relative flex min-h-[72px] items-center gap-2 px-6 py-3 sm:px-8">
+                <div className="we-benefit-top relative flex min-h-[52px] items-center gap-2 px-6 py-2 sm:px-8">
                   <button
                     type="button"
-                    className="hidden min-h-11 flex-1 items-center justify-between gap-4 text-left font-[family-name:var(--font-heading)] text-[clamp(17px,2vw,23px)] font-extrabold leading-tight tracking-[-.03em] text-ink transition-colors hover:text-red focus-visible:text-red lg:flex"
+                    className="hidden min-h-11 flex-1 items-center justify-between gap-4 text-left font-[family-name:var(--font-heading)] text-[clamp(18px,1.6vw,21px)] font-extrabold leading-tight tracking-[-.03em] text-ink transition-colors hover:text-red focus-visible:text-red lg:flex"
                     aria-expanded={activeIndex===index}
                     aria-label={`Show ${benefit.title} in the benefits stack`}
                     onClick={()=>goTo(index)}
@@ -147,7 +147,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
                   </button>
                   <h3 className="font-[family-name:var(--font-heading)] text-[clamp(18px,2.2vw,24px)] font-extrabold leading-tight tracking-[-.03em] text-ink lg:hidden">{benefit.title}</h3>
                 </div>
-                <div className="we-benefit-details px-6 pb-6 sm:px-8 sm:pb-8" style={enhanced ? {visibility: (1 - Math.abs(index - progress * (BENEFITS.length-1))) > .55 ? "visible" : "hidden"} : undefined}>
+                <div className="we-benefit-details px-6 pb-5 sm:px-8 sm:pb-6" style={enhanced ? {pointerEvents:activeIndex===index?"auto":"none"} : undefined}>
                   <div className="grid items-center gap-5 sm:grid-cols-[1.2fr_.8fr] sm:gap-7">
                     <div>
                       <p className="max-w-[590px] text-[14px] leading-[1.75] text-mute sm:text-[15px]">{benefit.description}</p>
@@ -162,7 +162,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
                         ))}
                       </ul>
                     </div>
-                    <div className="relative h-[190px] overflow-hidden rounded-[21px] bg-[#ece3dc] sm:h-[230px]">
+                    <div className="relative h-[185px] overflow-hidden rounded-[16px] bg-[#ece3dc] sm:h-[220px]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={benefit.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                     </div>
