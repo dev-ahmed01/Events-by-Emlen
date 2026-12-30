@@ -11,6 +11,28 @@ export const ABOUT_PAGE = {
     image: "/images/services/cxo-meetups.webp",
     imageAlt: "Senior business leaders in a focused professional roundtable meeting",
   },
+  pillars: {
+    eyebrow: "WHO WE ARE",
+    lead: "An events partner",
+    accent: "built around your business.",
+    cards: [
+      {
+        stat: "10+ years",
+        title: "Group experience",
+        body: "Our team brings more than a decade of combined experience across corporate events, hospitality and delegate programmes — bringing planning, promotion and delivery together under one roof.",
+      },
+      {
+        stat: "7 countries",
+        title: "Where we operate",
+        body: "We support events across the United Kingdom, France, Belgium, the Netherlands, India, Saudi Arabia and Canada, so the right people can be brought together wherever your business needs them.",
+      },
+      {
+        stat: "End to end",
+        title: "Managed for you",
+        body: "From the first brief to the final guest, we take responsibility for strategy, suppliers, logistics and on-the-day delivery — giving your team a single, accountable point of contact.",
+      },
+    ],
+  },
   introduction: {
     eyebrow: "WHO WE ARE",
     lead: "Your business has the idea.",

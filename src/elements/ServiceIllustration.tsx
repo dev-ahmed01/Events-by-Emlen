@@ -10,26 +10,27 @@ const RED = "#ed2024";
 function scene(slug: string, side: "left" | "right"): ReactNode {
  const L = side === "left";
  switch (slug) {
-  case "cxo-meetups":
-   return L ? (
+  case "cxo-meetups": {
+   // Round banquet table with guests seated around it (one on each side of the hero).
+   const cx = L ? 168 : 242;
+   return (
     <>
-     <path d="M150 42v15"/><path d="M133 57h34l-8 13h-18z"/><path stroke={RED} d="M150 70v7"/>
-     <ellipse cx="150" cy="152" rx="120" ry="25"/>
-     <path d="M30 152q120 42 240 0"/>
-     <circle cx="150" cy="104" r="12"/><path d="M133 140q17-27 34 0"/>
-     <path d="M58 120q14-18 28 0m128 0q14-18 28 0"/>
-     <path stroke={RED} d="M126 150h48"/>
-    </>
-   ) : (
-    <>
-     <path d="M66 208v-40q0-20 22-20h24v60"/><path d="M66 176h46"/>
-     <path d="M250 208v-40q0-20-22-20h-24v60"/><path d="M204 176h46"/>
-     <ellipse cx="158" cy="182" rx="40" ry="10"/><path d="M122 182v18m72-18v18"/>
-     <path stroke={RED} d="M140 170h13v8a6 6 0 0 1-13 0z"/><path d="M153 172h5a4 4 0 0 1 0 8"/>
-     <path d="M312 208v-28"/><path stroke={RED} d="M312 182q-16-12-11-30m11 30q16-12 11-30m-11 30v-30"/>
-     <path d="M302 208l3-16h14l3 16z"/>
+     {/* pendant light over the table */}
+     <path d={`M${cx} 40v18`}/><path d={`M${cx - 16} 58h32l-7 13h-18z`}/><path stroke={RED} d={`M${cx} 71v6`}/>
+     {/* table top + skirt + red centrepiece */}
+     <ellipse cx={cx} cy="150" rx="92" ry="28"/>
+     <path d={`M${cx - 92} 150q92 40 184 0`}/>
+     <path stroke={RED} d={`M${cx} 150v-13m-7 5q7-10 14 0`}/>
+     {/* far guests (facing in) */}
+     <g><circle cx={cx - 50} cy="114" r="10"/><path d={`M${cx - 67} 146q17-27 34 0`}/></g>
+     <g><circle cx={cx} cy="106" r="10"/><path d={`M${cx - 17} 138q17-27 34 0`}/></g>
+     <g><circle cx={cx + 50} cy="114" r="10"/><path d={`M${cx + 33} 146q17-27 34 0`}/></g>
+     {/* near guests (backs to us) */}
+     <g><circle cx={cx - 34} cy="190" r="11"/><path d={`M${cx - 52} 215q18-25 36 0`}/></g>
+     <g><circle cx={cx + 34} cy="190" r="11"/><path d={`M${cx + 16} 215q18-25 36 0`}/></g>
     </>
    );
+  }
   case "business-networking":
    return L ? (
     <>
