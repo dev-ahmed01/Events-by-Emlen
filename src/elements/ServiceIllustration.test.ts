@@ -12,9 +12,12 @@ describe("Architectural illustrations for all Events services",()=>{
  it("supports every canonical service and gives each a two-sided illustration",()=>{
   for(const s of SERVICES)expect(art).toContain('case "'+s.slug+'"');
   expect(art).toContain('<ArchitecturalSetting slug={slug} side={side}/>');
-  expect(art).toContain("executiveLounge()");
-  expect(css).toContain(".ee-service-art-right{right:-45px;transform:none;}");
-  expect(css).toContain("opacity:.71");
+  expect(art).toContain("boardroomMeeting()");
+  expect(art).toContain("presentationStage()");
+  expect(css).toContain(".ee-service-art-right{right:-45px;transform:none;");
+  expect(css).toContain("height:auto;opacity:.29;");
+  expect(css).toContain("mask-image:linear-gradient(to right,#000 0%,#000 67%,transparent 100%)");
+  expect(css).toContain("mask-image:linear-gradient(to left,#000 0%,#000 67%,transparent 100%)");
  });
  it("uses a plain eyebrow and drops the CXO description from the detail hero",()=>{
   expect(hero).toContain('<p className="ee-service-eyebrow">{service.name}</p>');
@@ -26,5 +29,23 @@ describe("Architectural illustrations for all Events services",()=>{
   expect(hero).toContain('<HeroHighlights capabilities={visual.highlights}/>');
   expect(hero).toContain('href="#enquiry"');
   expect(hero).toContain('href="#lead-magnet"');
+ });
+});
+
+
+describe("Understated WE-style service hero illustrations", () => {
+ it("keeps outlines behind copy at every viewport width", () => {
+  expect(css).toContain("bottom:205px;width:clamp(355px,36vw,550px)");
+  expect(css).toContain("bottom:215px;opacity:.25;");
+  expect(css).toContain("bottom:165px;width:280px;opacity:.16;");
+  expect(hero).toContain('className="ee-home-hero ee-service-detail-hero');
+  expect(hero).toContain('<ServiceIllustration slug={service.slug} side="left"/>');
+  expect(hero).toContain('<ServiceIllustration slug={service.slug} side="right"/>');
+ });
+ it("renders a distinct, understated room for each of the six services", () => {
+  for(const service of SERVICES) expect(art).toContain('case "'+service.slug+'"');
+  expect(art).toContain("boardroomMeeting()");
+  expect(art).toContain("presentationStage()");
+  expect(art).toContain('<ArchitecturalSetting slug={slug} side={side}/>');
  });
 });
