@@ -901,17 +901,7 @@
  transform-origin:center top;backface-visibility:hidden;
  border:1px solid #f0e6e0;background:linear-gradient(120deg,#fff 42%,#fff8f6);
  box-shadow:0 20px 48px rgba(70,38,22,.14),0 2px 6px rgba(70,38,22,.05);}
-/* Each card flips down onto the growing pile as it scrolls up into place.
-   Progressive enhancement: where scroll-driven animations aren't supported
-   the cards simply stack (flat), so the effect never blocks the content. */
-@supports (animation-timeline: view()){
- @media(min-width:901px) and (prefers-reduced-motion:no-preference){
-  @keyframes ee-bn-flip{from{transform:rotateX(78deg);opacity:.15;}
-   52%{transform:rotateX(0deg);opacity:1;}to{transform:rotateX(0deg);opacity:1;}}
-  .ee-bn-card{animation:ee-bn-flip linear both;animation-timeline:view();
-   animation-range:entry 2% entry 62%;}
- }
-}
+/* Rotation is applied to the inner surface, not this sticky stacking element. */
 .ee-bn-card.is-yellow{--ac:#ffb900;background:linear-gradient(120deg,#fff 42%,#fffaf0);}
 .ee-bn-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac);z-index:2;}
 .ee-bn-strip{display:flex;align-items:center;flex:none;height:60px;padding:0 30px 0 35px;
@@ -946,6 +936,62 @@
  .ee-bn-card{position:static;height:auto;}
 }
 
+
+/* Why Choose Us: one full 360deg page-turn per card.
+   Keep the original sticky card size, offsets, text, checklist and photo intact.
+   A stable architectural scene sits UNDER each transparent rotating surface.
+   It is visible mid-flip when the face points away from the viewer. */
+.ee-bn-stack { perspective:none; }
+.ee-bn-card {
+ isolation:isolate; perspective:1500px; z-index:calc(1 + var(--i));
+ overflow:visible; border:0; background:transparent; box-shadow:none;
+ backface-visibility:visible; transform:none;
+}
+.ee-bn-card.is-yellow { background:transparent; }
+.ee-bn-card:hover { box-shadow:none; }
+.ee-bn-underlay {
+ position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+ border-radius:24px;
+ background:linear-gradient(120deg,#fffaf4,#fff1ea 50%,#fff8f4);
+ border:1px solid rgba(237,32,36,.13);
+}
+.ee-bn-underlay .ee-service-art {
+ position:absolute;bottom:-12px;top:auto;width:44%;height:auto;
+ max-height:none;opacity:.65;pointer-events:none;
+ -webkit-mask-image:none;mask-image:none;
+}
+.ee-bn-underlay .ee-service-art-left {left:-1%;right:auto;transform:none;}
+.ee-bn-underlay .ee-service-art-right {right:-1%;left:auto;transform:none;}
+.ee-bn-surface {
+ position:relative;z-index:1;display:flex;flex-direction:column;
+ width:100%;height:100%;min-height:inherit;
+ border:1px solid #f0e6e0;border-radius:24px;overflow:hidden;
+ background:linear-gradient(120deg,#fff 42%,#fff8f6);
+ box-shadow:0 20px 48px rgba(70,38,22,.14),0 2px 6px rgba(70,38,22,.05);
+ transform:rotateX(0deg);transform-origin:center center;
+ -webkit-backface-visibility:hidden;backface-visibility:hidden;
+}
+.ee-bn-card.is-yellow .ee-bn-surface {background:linear-gradient(120deg,#fff 42%,#fffaf0);}
+.ee-bn-card.has-spun .ee-bn-surface {
+ animation:ee-bn-full-flip 1200ms cubic-bezier(.48,.05,.25,1) 1 both;
+}
+@keyframes ee-bn-full-flip {
+ 0% {transform:rotateX(0deg);}
+ 50% {transform:rotateX(180deg);}
+ 100% {transform:rotateX(360deg);}
+}
+@media(max-width:900px) {
+ .ee-bn-surface {height:auto;min-height:0;}
+ .ee-bn-underlay .ee-service-art {width:53%;bottom:-8px;}
+}
+@media(max-width:620px) {
+ .ee-bn-underlay .ee-service-art {width:72%;opacity:.45;}
+ .ee-bn-underlay .ee-service-art-left {left:-29%;}
+ .ee-bn-underlay .ee-service-art-right {right:-29%;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .ee-bn-surface,.ee-bn-card.has-spun .ee-bn-surface {animation:none;transform:none;}
+}
 
 /* 31 Dec: clean client marks instead of enclosed white logo tiles.
    Keep their accessible links and marquee scroll behaviour unchanged. */
