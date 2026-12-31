@@ -10,27 +10,27 @@ const RED = "#ed2024";
 /** Refined executive boardroom: ring pendant, conference table, office chairs. */
 function boardroomMeeting(): ReactNode {
  return <>
-  {/* ring pendant lamp centred over the table */}
-  <path d="M176 34v18"/>
-  <ellipse cx="176" cy="60" rx="47" ry="11"/>
-  <ellipse cx="176" cy="60" rx="33" ry="7"/>
-  {/* rectangular conference table in perspective */}
-  <path d="M102 128h148l26 44H76z"/>
-  <path d="M100 128v4M252 128v4 M78 172v12M274 172v12 M96 184h160"/>
+  {/* bold round pendant lamp on a cord */}
+  <path d="M176 28v22"/>
+  <ellipse cx="176" cy="58" rx="45" ry="14"/>
+  <ellipse cx="176" cy="58" rx="32" ry="9"/>
+  {/* conference table in perspective, with legs */}
+  <path d="M104 126h144l24 42H80z"/>
+  <path d="M104 126v3M248 126v3 M96 168v14M256 168v14 M120 168v11M232 168v11"/>
   {/* floral centrepiece on the table */}
-  <path d="M171 150h10l-2 11h-6z"/>
-  <path stroke="#ed2024" d="M176 150v-8 M172 148l-2-5 M180 148l2-5"/>
-  <ellipse cx="176" cy="139" rx="3" ry="3" stroke="#ed2024"/>
-  <ellipse cx="169" cy="142" rx="2.3" ry="2.3" stroke="#ed2024"/>
-  <ellipse cx="183" cy="142" rx="2.3" ry="2.3" stroke="#ed2024"/>
-  {/* two far chairs — padded backs rising above the table edge */}
-  <path d="M136 127v-15q0-11 13-11q13 0 13 11v15 M202 127v-15q0-11 13-11q13 0 13 11v15"/>
-  {/* two near office chairs — curved back, pedestal and castor base */}
-  {[120,232].map(x=><g key={x}>
-    <path d={`M${x-18} 197v-16q0-12 18-12q18 0 18 12v16z`}/>
-    <path d={`M${x} 197v14`}/>
-    <path d={`M${x-16} 211h32`}/>
-    <path d={`M${x-12} 216v-4M${x} 217v-5M${x+12} 216v-4`}/>
+  <path d="M171 148h10l-2 11h-6z"/>
+  <path stroke="#ed2024" d="M176 148v-8 M172 146l-2-5 M180 146l2-5"/>
+  <ellipse cx="176" cy="137" rx="3" ry="3" stroke="#ed2024"/>
+  <ellipse cx="169" cy="140" rx="2.3" ry="2.3" stroke="#ed2024"/>
+  <ellipse cx="183" cy="140" rx="2.3" ry="2.3" stroke="#ed2024"/>
+  {/* two far office chairs — backs above the table edge */}
+  <path d="M138 126v-14q0-11 13-11q13 0 13 11v14 M200 126v-14q0-11 13-11q13 0 13 11v14"/>
+  {/* two near office chairs — curved back, pedestal and five-star castor base */}
+  {[118,234].map(x=><g key={x}>
+    <path d={`M${x-17} 190v-14q0-12 17-12q17 0 17 12v14z`}/>
+    <path d={`M${x} 190v11`}/>
+    <path d={`M${x} 201l-16 12M${x} 201l-6 13M${x} 201l6 13M${x} 201l16 12`}/>
+    <ellipse cx={x-16} cy="214" rx="2" ry="2"/><ellipse cx={x-6} cy="215" rx="2" ry="2"/><ellipse cx={x+6} cy="215" rx="2" ry="2"/><ellipse cx={x+16} cy="214" rx="2" ry="2"/>
   </g>)}
  </>;
 }
@@ -38,22 +38,22 @@ function boardroomMeeting(): ReactNode {
 /** Companion presentation scene: framed bar-chart screen, lectern, guest chairs. */
 function presentationStage(): ReactNode {
  return <>
-  {/* rectangular ceiling light fixture */}
-  <path d="M304 26v12M364 26v12"/>
-  <path d="M296 38h76v13h-76z"/>
+  {/* suspended rectangular ceiling light panel, in perspective */}
+  <path d="M312 20v10M360 20v10"/>
+  <path d="M300 30h78l-12 16h-78z"/>
   {/* framed presentation screen */}
-  <path d="M92 58h224v102H92z M104 69h200v80H104z"/>
+  <path d="M92 58h224v100H92z M104 69h200v78H104z"/>
   <path d="M116 149h176"/>
   {/* bar chart */}
   <path stroke="#ed2024" opacity=".72" d="M136 149v-30h20v30 M170 149v-48h20v48 M204 149v-62h20v62 M238 149v-40h20v40"/>
   {/* lectern with microphone */}
-  <path d="M38 214l7-44h34l7 44z"/>
+  <path d="M38 214l7-42h34l7 42z"/>
   <path d="M44 174h42"/>
   <path d="M63 170v-18"/>
   <ellipse cx="63" cy="147" rx="5" ry="5" stroke="#ed2024"/>
   {/* a tidy row of guest chairs */}
   {[116,160,204,248,292].map(x=><g key={x}>
-   <path d={`M${x-13} 172v42 M${x-13} 194h24 M${x+11} 194v20`}/>
+   <path d={`M${x-12} 170v44 M${x-12} 194h22 M${x+10} 194v20`}/>
   </g>)}
  </>;
 }
@@ -70,12 +70,13 @@ function ArchitecturalSetting({ slug, side }: { slug: string; side: "left" | "ri
   <g opacity=".68">
    <path d={left ? "M14 225H404" : "M5 225H398"} strokeWidth="1.5"/>
    {left ? <>
-     <path d="M25 225h48l-5-15H30zM49 210v-75"/>
+     <path d="M25 225h48l-5-15H30zM49 210v-78"/>
      <path d="M49 193q-24-15-29-40 24 4 29 40 M49 183q24-16 29-40-27 5-29 40 M49 166q-15-16-12-36 17 11 12 36"/>
-     <path d="M49 155q16-15 12-35-16 12-12 35"/>
+     <path d="M49 155q16-15 12-35-16 12-12 35 M49 176q-21-9-23-31 19 4 23 31 M49 171q22-11 25-33-23 5-25 33"/>
     </>:<>
-     <path d="M349 225h46l-4-13h-38zM372 211v-77"/>
+     <path d="M349 225h46l-4-13h-38zM372 211v-80"/>
      <path d="M372 196q-24-15-28-34 20 2 28 34 M372 185q24-16 26-37-25 6-26 37 M372 167q-13-15-9-36 14 12 9 36"/>
+     <path d="M372 157q13-14 9-33-14 11 -9 33 M372 178q-21-10-23-29 18 3 23 29"/>
     </>}
    {!cxo && <path d={ceremonial ? (left ? "M90 76v41m-18 13q18-25 36 0" : "M295 65v47m-18 11q18-25 36 0") :
     (left ? "M124 36v55 M102 105q22-25 44 0" : "M292 35v56 M270 105q22-25 44 0")}/>}
