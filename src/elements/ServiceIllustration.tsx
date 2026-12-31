@@ -51,27 +51,26 @@ function boardroomMeeting(): ReactNode {
 function presentationStage(): ReactNode {
  return <>
   <path d="M5 282h510"/>
-  {/* Angled ceiling soffit and recessed downlights. */}
-  <path d="M294 88l190-58 27 11-191 65zM294 88v8l26 11"/>
-  {[341,391,443].map(x=><ellipse key={x} cx={x} cy={82-(x-341)*.32} rx="2.9" ry="1.6"/>)}
-  {/* Projection screen with chart: preserve generous empty space above chairs. */}
-  <path d="M321 112h160v122H321zM332 124h137v96H332z"/>
-  <path d="M347 219h109" strokeWidth="1.25"/>
-  <path d="M354 219v-20h17v20M382 219v-32h17v32M410 219v-49h17v49M438 219v-39h17v39"
-   stroke={RED} strokeWidth="1.7" opacity=".67"/>
-  <path d="M343 138h68M343 145h44" opacity=".45" strokeWidth="1.2"/>
-  {/* Speaker lectern and gooseneck microphone at the far left. */}
-  <path d="M93 279l10-57h34l10 57zM94 222h52M105 229h28"/>
-  <path d="M120 221v-23q0-8 8-13l6-3" strokeWidth="1.6"/>
-  <circle cx="137" cy="180" r="2.5" stroke={RED}/>
-  {/* Six uniform audience chairs, same baseline, no high-backed stools. */}
-  {[160,203,246,289,332,375].map(x=><g key={x}>
-   <path d={`M${x-14} 280v-28q0-14 14-14t14 14v28`}/>
-   <path d={`M${x-16} 260h32M${x-15} 268h30M${x-13} 269v13M${x+13} 269v13`}/>
+  {/* Low-contrast slanted ceiling canopy in the upper right gutter. */}
+  <path d="M176 85l294-69 30 14-292 79zM176 85v7l32 17"/>
+  {[244,301,358,415].map(x=><ellipse key={x} cx={x} cy={85-(x-176)*.235} rx="2.9" ry="1.5"/>)}
+  {/* Conference projection screen, thin architectural double outline. */}
+  <path d="M236 115h214v119H236zM246 125h194v98H246z"/>
+  <path d="M260 217h167M260 140h51M260 146h34" strokeWidth="1.2" opacity=".68"/>
+  <path d="M285 217v-23h17v23M316 217v-36h17v36M347 217v-55h17v55M378 217v-40h17v40"
+   stroke={RED} strokeWidth="1.6" opacity=".63"/>
+  {/* Small speaker podium at screen's left with a gooseneck microphone. */}
+  <path d="M84 281l10-54h35l10 54zM87 227h50M97 234h28"/>
+  <path d="M113 226v-22q0-8 9-13l5-3" strokeWidth="1.4"/>
+  <circle cx="129" cy="184" r="2.4" stroke={RED}/>
+  {/* Exactly six identical audience chairs with even baseline and spacing. */}
+  {[40,95,150,205,260,315].map(x=><g key={x}>
+   <path d={`M${x-14} 282v-29q0-13 14-13t14 13v29`}/>
+   <path d={`M${x-16} 262h32M${x-14} 271h28M${x-12} 271v11M${x+12} 271v11`}/>
   </g>)}
-  {/* Tall, fine-leaved plant framing the outer right of the hero. */}
-  <path d="M452 282h56l-6-26h-43zM480 256V167"/>
-  <path d="M480 220q-25-19-29-44 23 4 29 44M480 214q24-23 26-50-27 8-26 50M480 198q-20-21-18-46 21 12 18 46M480 192q21-23 17-48-20 13-17 48M480 241q-31-18-31-39 28 8 31 39M480 235q31-19 34-37-31 6-34 37"/>
+  {/* Side plant, contained at the outermost edge. */}
+  <path d="M455 282h54l-6-25h-42zM482 256V170"/>
+  <path d="M482 221q-26-20-29-45 25 5 29 45M482 213q25-23 27-48-29 6-27 48M482 199q-20-21-18-45 21 12 18 45M482 192q22-23 18-48-21 14-18 48M482 241q-32-17-32-38 29 8 32 38M482 235q31-19 34-37-32 7-34 37"/>
  </>;
 }
 
