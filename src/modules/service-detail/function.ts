@@ -9,7 +9,7 @@ export type ServiceVisual = {
 const names: Record<string,{lead:string;accent:string;background:string;highlightTitles:string[];eventTypes:string[]}> = {
  "cxo-meetups":{
   lead:"Where leaders connect.",accent:"Conversations that matter.",
-  background:"radial-gradient(ellipse at 84% 5%,rgba(237,32,36,.12),transparent 43%),linear-gradient(145deg,#fffdf9 0%,#fff3ee 64%,#fffbf8 100%)",
+  background:"radial-gradient(ellipse at 84% 5%,rgba(237,32,36,.085),transparent 52%),linear-gradient(155deg,#fffdf9 0%,#fff6f2 52%,#fcfaf6 100%)",
   highlightTitles:["Curated Guest Lists","Thoughtful Formats","Private Venues","Seamless Hosting","Meaningful Follow-up"],
   eventTypes:["Executive Roundtables","Private Leadership Dinners","Boardroom Conversations","CXO Networking Breakfasts","Leadership Forums","Investor & Partner Meetings","Closed-Door Discussions"],
  },

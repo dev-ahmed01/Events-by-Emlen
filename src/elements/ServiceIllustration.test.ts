@@ -16,22 +16,21 @@ describe("Architectural illustrations for all Events services",()=>{
   expect(art).toContain("presentationStage()");
   expect(art).not.toContain("M12 215V39H395V215");
   expect(art).toContain('stroke: "#191919"');
-  // Refined CXO scene: ring pendant + its own overhead light (no cone pendant for CXO).
-  // Approved CXO composition: architectural perspective, ring pendant,
-  // four meeting chairs, screen with chart, lectern and six audience seats.
-  expect(art).toContain('<ellipse cx="253" cy="105"');
-  expect(art).toContain('M4 53L150 114v169');
-  expect(art).toContain('M176 85l294-69');
-  expect(art).toContain('[40,95,150,205,260,315]');
-  expect(art).toContain('viewBox={slug === "cxo-meetups" ? "0 0 520 300"');
-  expect(css).toContain('.ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art{');
-  expect(css).toContain('max-height:none;');
-  expect(css).toContain('opacity:.27;');
   expect(art).toContain('const cxo = slug === "cxo-meetups"');
   expect(css).toContain(".ee-service-art-right{right:-20px;transform:none;");
   expect(css).toContain("max-height:320px;opacity:.36;");
   expect(css).toContain("mask-image:linear-gradient(to right,#000 0%,#000 70%,transparent 100%)");
   expect(css).toContain("mask-image:linear-gradient(to left,#000 0%,#000 70%,transparent 100%)");
+ });
+ it("keeps the CXO room on the intro baseline and the highlights in their own row",()=>{
+  const scene=css.split('.ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art{')[1].split("}")[0];
+  expect(scene).toContain("grid-area:1/1");
+  expect(scene).toContain("align-self:end");
+  expect(scene).not.toContain("bottom:");
+  expect(css).toMatch(/\[data-service="cxo-meetups"\] \.ee-highlight-region\{[^}]*grid-area:2\/1/);
+  expect(hero).toContain("ee-service-intro");
+  expect(art).toContain("swivelChair(");
+  expect(art).toContain("roomPlant(");
  });
  it("uses a plain eyebrow and drops the CXO description from the detail hero",()=>{
   expect(hero).toContain('<p className="ee-service-eyebrow">{service.name}</p>');

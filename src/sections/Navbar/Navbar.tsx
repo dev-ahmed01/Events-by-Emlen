@@ -148,7 +148,7 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <Link href="/upcoming-events/"
               className="hidden min-h-[44px] items-center rounded-full border border-white/75 bg-white/40 px-5 py-2 text-[13.5px] font-semibold text-ink/85 backdrop-blur-lg transition-colors hover:bg-white/70 lg:inline-flex">Upcoming Events</Link>
-            <Button href="/contact/" withArrow className="hidden h-[44px] rounded-full px-5 sm:inline-flex">Discuss Your Event</Button>
+            <Button href="/contact/" withArrow className="max-sm:hidden h-[44px] rounded-full px-5">Discuss Your Event</Button>
             <button type="button" aria-label={mobileOpen?"Close navigation":"Open navigation"} aria-expanded={mobileOpen}
               onClick={()=>setMobileOpen(value=>!value)}
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink lg:hidden">
