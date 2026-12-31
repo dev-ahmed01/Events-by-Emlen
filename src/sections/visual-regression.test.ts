@@ -30,12 +30,16 @@ describe("home visual regression contracts", () => {
 
   it("allows each Why Us card to complete a 360 degree flip", () => {
     const why = source("src/sections/WhyDifferent/WhyDifferent.tsx");
-    expect(why).toContain("halfTurns * 180");
+    expect(why).toContain('stage="start"');
+    expect(why).toContain('stage="middle"');
+    expect(why).toContain('stage="finish"');
     expect(why).toContain("onPointerEnter={onEnter}");
     expect(why).toContain("onPointerLeave={onLeave}");
     expect(why).toContain("onClick={onActivate}");
-    expect(why).toContain("aria-pressed={isBack}");
-    expect(css).toContain("transform:rotateY(var(--ee-turn,0deg))");
+    expect(why).toContain("aria-pressed={showBack}");
+    expect(why).not.toContain("halfTurns * 180");
+    expect(css).toContain("@keyframes ee-why-full-spin");
+    expect(css).toContain("100%{transform:rotateY(360deg)}");
     expect(css).toContain("-webkit-backface-visibility:hidden");
     expect(css).toContain("@media(prefers-reduced-motion:reduce)");
   });

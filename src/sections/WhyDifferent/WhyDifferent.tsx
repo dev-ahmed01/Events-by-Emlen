@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type AnimationEvent, type MouseEvent, type
 import { Button } from "@/elements/Button";
 
 /** Shared by Home, All Services and every service route.
- * A first half-turn reveals the back; leaving hover or flipping again completes
- * a continuous 360-degree turn (180 -> 360) rather than reversing direction.
- * Touch and keyboard users can toggle the two faces by activating the button.
+ * Each flip is one complete 360-degree turn, with the opposite face
+ * settling outward. Hover returns it with another full 360 turn.
+ * Tap and keyboard activation use the same interaction.
  */
 const BENEFITS = [
   {
