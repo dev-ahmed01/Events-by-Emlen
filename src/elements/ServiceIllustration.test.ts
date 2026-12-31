@@ -17,7 +17,16 @@ describe("Architectural illustrations for all Events services",()=>{
   expect(art).not.toContain("M12 215V39H395V215");
   expect(art).toContain('stroke: "#191919"');
   // Refined CXO scene: ring pendant + its own overhead light (no cone pendant for CXO).
-  expect(art).toContain('<ellipse cx="176" cy="50"');
+  // Approved CXO composition: architectural perspective, ring pendant,
+  // four meeting chairs, screen with chart, lectern and six audience seats.
+  expect(art).toContain('<ellipse cx="253" cy="105"');
+  expect(art).toContain('M4 53L150 114v169');
+  expect(art).toContain('M176 85l294-69');
+  expect(art).toContain('[40,95,150,205,260,315]');
+  expect(art).toContain('viewBox={slug === "cxo-meetups" ? "0 0 520 300"');
+  expect(css).toContain('.ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art{');
+  expect(css).toContain('max-height:none;');
+  expect(css).toContain('opacity:.27;');
   expect(art).toContain('const cxo = slug === "cxo-meetups"');
   expect(css).toContain(".ee-service-art-right{right:-20px;transform:none;");
   expect(css).toContain("max-height:320px;opacity:.36;");
