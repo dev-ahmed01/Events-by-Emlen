@@ -46,6 +46,6 @@ describe("home visual regression contracts", () => {
     expect(why).toContain("Math.sin(Math.PI * eased)");
     expect(why).toContain('className="ee-bn-face ee-bn-front"');
     expect(why).toContain('className="ee-bn-face ee-bn-back"');
-    expect(css).toContain("@media(max-width:860px)");
+    expect(css).toContain("@media(max-width:900px), (max-height:479px)");
   });
 });

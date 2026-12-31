@@ -16,7 +16,7 @@ describe("Architectural illustrations for all Events services",()=>{
   expect(art).toContain("presentationStage()");
   expect(art).not.toContain("M12 215V39H395V215");
   expect(art).toContain('stroke: "#191919"');
-  expect(css).toContain(".ee-service-art-right{right:-45px;transform:none;");
+  expect(css).toContain(".ee-service-art-right{right:-24px;transform:none;");
   expect(css).toContain("max-height:270px;opacity:.36;");
   expect(css).toContain("mask-image:linear-gradient(to right,#000 0%,#000 64%,transparent 100%)");
   expect(css).toContain("mask-image:linear-gradient(to left,#000 0%,#000 64%,transparent 100%)");
