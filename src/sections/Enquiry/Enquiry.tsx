@@ -14,7 +14,7 @@ export function Enquiry({sourcePage,serviceSlug,hideFounderNote=false}:{sourcePa
    <div className="container-emlen grid items-start gap-10 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:gap-12">
     <div>
       <p className="t-eyebrow mb-3">Why Us</p>
-      <h2 className="t-h2">An events partner for <span className="text-red">your next event.</span></h2>
+      <h2 className="t-h2" data-ebe="enquiry_heading" data-ebe-html>An events partner for <span className="text-red">your next event.</span></h2>
       <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
         {METRICS.map((metric,index)=><div key={metric.label} className="ee-stat-card">
           <strong className={index===1?"text-ink":"text-red"}>{metric.value}</strong>

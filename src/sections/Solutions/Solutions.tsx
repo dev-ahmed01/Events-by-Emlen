@@ -34,7 +34,7 @@ export function Solutions({eyebrow="Our Solutions"}:{eyebrow?:string}={}) {
   <section id="solutions" className="bg-[#fffaf8] py-[72px] sm:py-[90px]" aria-labelledby="solutions-heading">
     <div className="container-emlen">
       <div id="solutions-heading">
-        <SectionHeading eyebrow={eyebrow}
+        <SectionHeading eyebrow={eyebrow} titleBind="solutions_heading"
           title={<>The right support for every stage of <span className="text-red">your event.</span></>}
           lead="From planning and promotion to delivery and engagement, we provide flexible event solutions for businesses."/>
       </div>

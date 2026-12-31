@@ -9,7 +9,7 @@ export function LegalTemplate({doc}:{doc:LegalDoc}) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
           All policies
         </Link>
-        <h1 className="legal-title">{doc.title}</h1>
+        <h1 className="legal-title" data-ebe="title">{doc.title}</h1>
         <p className="legal-subtitle">{doc.description}</p>
       </header>
       <div className="legal-preamble">
@@ -20,7 +20,7 @@ export function LegalTemplate({doc}:{doc:LegalDoc}) {
           <span className="mt-1 block">{doc.reviewNote}</span>
         </div>
       </div>
-      <div className="legal-article" aria-label={`${doc.title} sections`}>
+      <div className="legal-article" data-ebe="body" data-ebe-html aria-label={`${doc.title} sections`}>
         {doc.sections.map((section,index)=>(
           <details className="legal-policy-section" key={section.heading}>
             <summary>

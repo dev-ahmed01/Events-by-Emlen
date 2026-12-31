@@ -21,7 +21,7 @@ export function OurPresence(){
     <div className="container-emlen flex w-full flex-col items-center">
       <div className="max-w-[1120px] text-center">
         <p className="t-eyebrow mb-2">Our Presence</p>
-        <h2 id="presence-title" className="t-h2 ee-presence-title">Across borders. <span className="text-red">Connected by purpose.</span></h2>
+        <h2 id="presence-title" data-ebe="presence_heading" data-ebe-html className="t-h2 ee-presence-title">Across borders. <span className="text-red">Connected by purpose.</span></h2>
         <p className="t-lead mt-3">Present across seven countries in Europe, Asia and North America.</p>
       </div>
       <div className="ee-presence-map relative mt-2 w-full max-w-[1320px]">

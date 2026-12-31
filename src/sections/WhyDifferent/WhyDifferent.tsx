@@ -105,7 +105,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0 flex-1 basis-[560px]">
             <p className="t-eyebrow mb-3">{eyebrow}</p>
-            <h2 className="t-h2">Built around your business. <span className="text-red">Delivered with care.</span></h2>
+            <h2 className="t-h2" data-ebe="benefits_heading" data-ebe-html>Built around your business. <span className="text-red">Delivered with care.</span></h2>
             <p className="t-lead mt-4 max-w-[750px]">A coordinated team to make the work behind your event easier, from defining the brief to taking care of the details.</p>
           </div>
           <Button href="/contact/" withArrow className="rounded-full">Discuss Your Event</Button>

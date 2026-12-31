@@ -88,34 +88,54 @@ def static_master(name: str) -> Path | None:
 
 
 def from_static(path: Path) -> str:
-    """Serve a master unchanged, with an empty live payload so [data-ebe] hooks
-    added later still bind. Keeps hydration clean."""
-    html = path.read_text(encoding="utf-8")
-    script = f'<script id="ebe-live">window.__EBE__={{}};{_LIVE_JS}</script>'
-    marker = "</body>"
-    if marker in html:
-        return html.replace(marker, script + marker, 1)
-    return html + script
+    """Serve a listing/index master unchanged, with the global site_settings
+    fields in the payload so the shared footer/nav stay editable here too."""
+    data = {}
+    try:
+        site = content_read.singleton("site_settings") or {}
+        data.update(_row_fields("site_settings", site))
+    except Exception:
+        pass
+    return _inject(path.read_text(encoding="utf-8"), json.dumps(data, default=str))
 
 
-def _content_json(module: str, row: dict) -> str:
+def _row_fields(module: str, row: dict) -> dict:
+    """Keep only a module's own content columns, dropping meta columns and nulls
+    (a null field means 'show the design default')."""
     module_def = get_module(module)
     cols = {c["name"] for c in module_def["columns"]} if module_def else set(row.keys())
-    data = {k: v for k, v in (row or {}).items()
+    return {k: v for k, v in (row or {}).items()
             if k in cols and k not in _META_COLS and v is not None}
+
+
+def _payload(module: str, row: dict) -> str:
+    """Build the __EBE__ payload: the page module's fields plus the global
+    site_settings fields (footer, contact, brand), so shared elements are
+    editable on every page. Page fields win on any key clash."""
+    data = {}
+    try:
+        site = content_read.singleton("site_settings") or {}
+        data.update(_row_fields("site_settings", site))
+    except Exception:
+        pass
+    data.update(_row_fields(module, row or {}))
     return json.dumps(data, default=str)
+
+
+def _script(payload: str) -> str:
+    return f'<script id="ebe-live">window.__EBE__={payload};{_LIVE_JS}</script>'
+
+
+def _inject(html: str, payload: str) -> str:
+    script = _script(payload)
+    marker = "</body>"
+    return html.replace(marker, script + marker, 1) if marker in html else html + script
 
 
 def from_master(path: Path, module: str, row: dict) -> str:
     """Serve the approved master unchanged (so hydration matches) and append a
     small script that layers the DB content on after hydration."""
-    html = path.read_text(encoding="utf-8")
-    payload = _content_json(module, row or {})
-    script = (f'<script id="ebe-live">window.__EBE__={payload};{_LIVE_JS}</script>')
-    marker = "</body>"
-    if marker in html:
-        return html.replace(marker, script + marker, 1)
-    return html + script
+    return _inject(path.read_text(encoding="utf-8"), _payload(module, row or {}))
 
 
 # ------------------------------------------------------- minimal fallback render

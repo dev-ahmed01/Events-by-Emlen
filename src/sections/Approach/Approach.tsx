@@ -25,7 +25,7 @@ export function Approach({steps,serviceDetail=false,about=false}:{steps?:{title:
   <div className="container-emlen ee-process-container">
     <div className="flex flex-wrap items-end justify-between gap-5">
       <div><p className="t-eyebrow mb-2">{about?"HOW WE HELP BUSINESSES":serviceDetail?"Our Approach":"How To Get Started"}</p>
-        <h2 className="ee-process-heading">{about?<>Your business goals, <span className="text-red">our coordinated support.</span></>:serviceDetail?<>From brief to <span className="text-red">delivery.</span></>:<>Your event, <span className="text-red">made simple.</span></>}</h2></div>
+        <h2 className="ee-process-heading" data-ebe={about||serviceDetail?undefined:"approach_heading"} data-ebe-html={about||serviceDetail?undefined:""}>{about?<>Your business goals, <span className="text-red">our coordinated support.</span></>:serviceDetail?<>From brief to <span className="text-red">delivery.</span></>:<>Your event, <span className="text-red">made simple.</span></>}</h2></div>
       {!about&&<Button href="/contact/" withArrow className="h-[49px] rounded-[13px]">Talk with us</Button>}
     </div>
     <div ref={root} className={cn("ee-process-grid relative mt-10 grid gap-6 md:grid-cols-3",play&&"is-animated")}>

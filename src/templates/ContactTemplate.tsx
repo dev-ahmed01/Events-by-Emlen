@@ -16,6 +16,8 @@ export function ContactTemplate() {
         eyebrow="Contact"
         heading="Let's discuss your next event."
         subheading="Tell us what you're planning and what support you need. We'll review your brief and explore the next steps."
+        headingBind="heading"
+        subheadingBind="intro"
         minimal
       />
 
@@ -37,7 +39,7 @@ export function ContactTemplate() {
 
             <div className="mt-8 rounded-[20px] border border-line bg-paper p-5">
               <p className="text-[13px] text-mute">
-                {SITE.contactEmail ? <>Prefer email? <a href={`mailto:${SITE.contactEmail}`} className="font-semibold text-red">{SITE.contactEmail}</a></> : "Direct contact details are being finalised — the form reaches us in the meantime."}
+                {SITE.contactEmail ? <>Prefer email? <a data-ebe="contact_email" href={`mailto:${SITE.contactEmail}`} className="font-semibold text-red">{SITE.contactEmail}</a></> : "Direct contact details are being finalised — the form reaches us in the meantime."}
               </p>
             </div>
 

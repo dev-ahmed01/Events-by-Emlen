@@ -10,6 +10,9 @@ type Props = {
   minimal?: boolean;
   align?: "left" | "center";
   showSecondary?: boolean;
+  // Database field names for live editing (null in the DB keeps the default).
+  headingBind?: string;
+  subheadingBind?: string;
 };
 
 export function Hero({
@@ -22,6 +25,8 @@ export function Hero({
   minimal = false,
   align = "left",
   showSecondary = true,
+  headingBind,
+  subheadingBind,
 }: Props) {
   const centered = align === "center";
 
@@ -51,8 +56,8 @@ export function Hero({
       <div className={`container-emlen w-full pb-16 pt-40 sm:pb-24 ${centered ? "text-center" : ""}`}>
         <div className={centered ? "mx-auto max-w-[950px]" : "max-w-3xl"}>
           {eyebrow && <p className="mb-4 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white/70">{eyebrow}</p>}
-          <h1 className="t-hero text-white">{heading}</h1>
-          <p className={`mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/85 sm:text-[1.2rem] ${centered ? "mx-auto" : ""}`}>{subheading}</p>
+          <h1 className="t-hero text-white" data-ebe={headingBind}>{heading}</h1>
+          <p className={`mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-white/85 sm:text-[1.2rem] ${centered ? "mx-auto" : ""}`} data-ebe={subheadingBind}>{subheading}</p>
           <div className={`mt-9 flex flex-wrap gap-3 ${centered ? "justify-center" : ""}`}>
             <Button href={ctaHref}>{ctaLabel}</Button>
             {showSecondary && (

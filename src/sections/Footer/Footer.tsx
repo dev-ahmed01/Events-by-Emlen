@@ -23,7 +23,7 @@ export function Footer() {
     <div className="ee-footer-grid grid gap-9 md:grid-cols-2 lg:grid-cols-[minmax(0,.94fr)_minmax(0,1.93fr)_minmax(0,.7fr)_minmax(0,.98fr)] lg:gap-10">
       <div className="min-w-0">
         <Logo className="text-[25px]"/>
-        <p className="mt-4 max-w-[215px] text-[13.5px] leading-[1.8] text-mute">{SITE.footerTagline}</p>
+        <p data-ebe="footer_tagline" className="mt-4 max-w-[215px] text-[13.5px] leading-[1.8] text-mute">{SITE.footerTagline}</p>
         <Button href="/contact/" withArrow className="mt-5 min-h-11 rounded-[13px] px-5">Discuss Your Event</Button>
       </div>
       <nav aria-label="Our services" className="min-w-0">
@@ -55,9 +55,9 @@ export function Footer() {
         </nav>
         <div className="mt-7">
           <h2 className="ee-footer-heading mb-3">Contact</h2>
-          {SITE.contactEmail?<a href={`mailto:${SITE.contactEmail}`} className="ee-footer-link break-all">{SITE.contactEmail}</a>:
+          {SITE.contactEmail?<a data-ebe="contact_email" href={`mailto:${SITE.contactEmail}`} className="ee-footer-link break-all">{SITE.contactEmail}</a>:
              <Link href="/contact/" className="ee-footer-link text-red">Send an enquiry</Link>}
-          {SITE.contactPhone&&<a href={`tel:${SITE.contactPhone}`} className="ee-footer-link mt-2 block">{SITE.contactPhone}</a>}
+          {SITE.contactPhone&&<a data-ebe="contact_phone" href={`tel:${SITE.contactPhone}`} className="ee-footer-link mt-2 block">{SITE.contactPhone}</a>}
           {SITE.socialLinks.length>0&&<ul className="mt-3 flex flex-wrap gap-3">
             {SITE.socialLinks.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="ee-footer-link">{s.label}</a></li>)}
           </ul>}
@@ -65,7 +65,7 @@ export function Footer() {
       </div>
     </div>
     <div className="mt-11 flex flex-wrap items-center justify-between gap-4 border-t border-[#ede8e4] pt-5">
-      <p className="text-[12px] leading-[1.7] text-mute">{SITE.copyrightText}</p>
+      <p data-ebe="copyright_text" className="text-[12px] leading-[1.7] text-mute">{SITE.copyrightText}</p>
       <Link href="/legal/" className="text-[12px] text-mute hover:text-red">Terms &amp; Policies</Link>
     </div>
    </div>
