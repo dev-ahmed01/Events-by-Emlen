@@ -13,6 +13,16 @@ describe("home visual regression contracts", () => {
     expect(client).not.toContain("shadow-card transition-transform");
   });
 
+  it("applies the same card layout and SVG plus outside the homepage hero", () => {
+    for (const component of ["Hero/HomeHero", "About/AboutCapabilities"]) {
+      expect(source(`src/sections/${component}.tsx`)).toMatch(/<HeroHighlights\s*\/>/);
+    }
+    expect(css).toMatch(/\.ee-hero-highlights\s*\{[^}]*grid-auto-flow:column/);
+    expect(css).toMatch(/\.ee-highlight-plus :is\(line,path\)\{[^}]*fill:none/);
+    expect(css).not.toContain(".ee-home-hero .ee-highlight-card");
+    expect(css).not.toContain(".ee-highlight-sign::before");
+  });
+
   it("stops the home hero image immediately after the highlights", () => {
     const hero = source("src/sections/Hero/HomeHero.tsx");
     expect(hero).toContain("gap-8 pb-0 pt-[185px]");

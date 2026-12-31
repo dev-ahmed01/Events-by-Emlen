@@ -7,71 +7,62 @@ import type { ReactNode } from "react";
  */
 const RED = "#ed2024";
 
-/** Refined executive boardroom: ring pendant, conference table, office chairs. */
-function boardroomMeeting(): ReactNode {
- return <>
-  {/* Reference composition: the meeting room recedes from the outer LEFT edge.
-      Use architectural perspective, never the front-facing trapezoid table. */}
-  <g strokeWidth="1.65">
-   <path d="M4 53L150 114v169M39 83l111 47M39 83v181M76 100v157M7 282h510"/>
-   <path d="M150 114h82" opacity=".55"/>
-   <path d="M117 131v105" opacity=".5"/>
-  </g>
-  {/* Circular ceiling pendant with a tiny, restrained red reflected line. */}
-  <path d="M253 36v59" strokeWidth="1.45"/>
-  <ellipse cx="253" cy="105" rx="65" ry="14"/>
-  <ellipse cx="253" cy="111" rx="65" ry="14"/>
-  <ellipse cx="253" cy="108" rx="43" ry="8"/>
-  <path d="M221 113h64" stroke={RED} strokeWidth="1.5" opacity=".55"/>
-  {/* Architectural potted plant, intentionally outside the copy area. */}
-  <path d="M30 282h58l-8-28H38zM59 254V159"/>
-  <path d="M59 226q-28-24-27-48 27 8 27 48M59 213q32-25 29-51-30 9-29 51M59 200q-22-25-17-48 23 11 17 48M59 192q21-31 17-55-23 17-17 55M59 244q-37-18-38-45 33 7 38 45M59 240q35-21 39-46-35 9-39 46"/>
-  <path d="M59 225q-18-12-37-13M59 219q24-13 34-23M59 202q-13-15-17-31" strokeWidth="1.3"/>
-  {/* Four clearly delineated conference chairs around a rectangular table. */}
-  {[214,328].map(x => <g key={x}>
-   <path d={`M${x-15} 219v-38q0-15 15-15t15 15v38`}/>
-   <path d={`M${x-20} 219h40M${x-20} 227h40M${x-15} 227v13M${x+15} 227v13`}/>
-  </g>)}
-  <path d="M194 220h155l-8 13H201zM215 233v38M330 233v38M215 267h115"/>
-  {[192,351].map(x => <g key={x}>
-   <path d={`M${x-15} 246v-25q0-13 15-13t15 13v25M${x-18} 245h36`}/>
-   <path d={`M${x} 246v22M${x} 268l-18 9M${x} 268l18 9M${x} 268v10`}/>
-   <circle cx={x-18} cy="278" r="2"/><circle cx={x+18} cy="278" r="2"/>
-  </g>)}
-  {/* Small red flower vase: the only warm detail on the left. */}
-  <path d="M264 206h11l-2 14h-7zM269 206v-17"/>
-  <path d="M269 193l-8-8M270 197l9-10" stroke={RED} strokeWidth="1.3"/>
-  <circle cx="261" cy="184" r="3" stroke={RED}/>
-  <circle cx="269" cy="187" r="3" stroke={RED}/>
-  <circle cx="280" cy="184" r="3" stroke={RED}/>
- </>;
+/** Shared end plants keep both halves of the room on the same floor. */
+function roomPlant(x: number) {
+ return <g transform={`translate(${x} 280)`}>
+  <path d="M-14-46h28q9 31 0 45h-28q-9-14 0-45ZM0-46v-65"/>
+  <path d="M0-100q-18-36 0-63 18 27 0 63ZM0-81q-27-15-35-47 29 8 35 47ZM0-80q5-34 36-49-6 29-36 49ZM0-58q-29-10-35-33 27 5 35 33ZM0-58q11-27 35-33-6 22-35 33Z"/>
+ </g>;
 }
 
-/** Reference auditorium: suspended canopy, screen, lectern, six seated places. */
+function swivelChair(x: number, mirror: boolean) {
+ return <g transform={`translate(${x} 280) scale(${mirror ? -1 : 1} 1)`}>
+  <path d="M-23-69q0-2 4-2 7 0 9 7l8 31h26q5 0 5 6t-6 5h-29q-8 0-10-10Z"/>
+  <path d="M-7-45h21q5 0 5 5v7M3-22v13m-16 5 16-5 17 5M3-9v5"/>
+  {[-13,3,20].map(dx=><ellipse key={dx} cx={dx} cy="-2" rx="3" ry="1.6"/>)}
+ </g>;
+}
+
+function boardroomMeeting(): ReactNode {
+ return <g strokeWidth="1.2">
+  <path d="M14 9 175 74M14 18l158 62M6 43l154 51v163l-88 12M60 61v126M105 76v188" opacity=".72"/>
+  {roomPlant(42)}
+  <path d="M192 47v59"/><ellipse cx="192" cy="45" rx="3" ry="1.3"/>
+  <ellipse cx="192" cy="118" rx="59" ry="12"/>
+  <ellipse cx="192" cy="120" rx="56" ry="9" stroke={RED}/>
+  <path d="M133 118v4c0 16 118 16 118 0v-4"/>
+  {/* Far seats, bevelled tabletop and central pedestal. */}
+  <path d="M193 228l-4-14q-1-5 4-5h19q4 0 5 4l2 14M277 227l2-14q1-4 5-4h19q5 0 4 5l-4 14"/>
+  <path d="M134 230q112-7 233 0v5H134ZM235 236l-5 43h40l-6-43"/>
+  <path d="M244 200h13q-7 5-1 17l-1 9h-10l-1-9q6-12 0-17ZM250 200v-19m-1 19-10-15m13 15 10-13"/>
+  <g stroke={RED}>
+   {[[239,184],[245,180],[251,177],[257,181],[263,185],[241,190],[256,188]].map(([x,y])=>
+    <circle key={x} cx={x} cy={y} r="2.7"/>)}
+  </g>
+  {swivelChair(139,false)}{swivelChair(363,true)}
+  <g fill="#fffaf7">
+   {swivelChair(182,false)}{swivelChair(320,true)}
+  </g>
+ </g>;
+}
+
 function presentationStage(): ReactNode {
- return <>
-  <path d="M5 282h510"/>
-  {/* Low-contrast slanted ceiling canopy in the upper right gutter. */}
-  <path d="M176 85l294-69 30 14-292 79zM176 85v7l32 17"/>
-  {[244,301,358,415].map(x=><ellipse key={x} cx={x} cy={85-(x-176)*.235} rx="2.9" ry="1.5"/>)}
-  {/* Conference projection screen, thin architectural double outline. */}
-  <path d="M236 115h214v119H236zM246 125h194v98H246z"/>
-  <path d="M260 217h167M260 140h51M260 146h34" strokeWidth="1.2" opacity=".68"/>
-  <path d="M285 217v-23h17v23M316 217v-36h17v36M347 217v-55h17v55M378 217v-40h17v40"
-   stroke={RED} strokeWidth="1.6" opacity=".63"/>
-  {/* Small speaker podium at screen's left with a gooseneck microphone. */}
-  <path d="M84 281l10-54h35l10 54zM87 227h50M97 234h28"/>
-  <path d="M113 226v-22q0-8 9-13l5-3" strokeWidth="1.4"/>
-  <circle cx="129" cy="184" r="2.4" stroke={RED}/>
-  {/* Exactly six identical audience chairs with even baseline and spacing. */}
-  {[40,95,150,205,260,315].map(x=><g key={x}>
-   <path d={`M${x-14} 282v-29q0-13 14-13t14 13v29`}/>
-   <path d={`M${x-16} 262h32M${x-14} 271h28M${x-12} 271v11M${x+12} 271v11`}/>
+ return <g strokeWidth="1.2">
+  {/* Recessed lights in a perspective ceiling panel. */}
+  <path d="M186 79 376 28l67 15v13l-214 44-43-10Zm0 11 190-49 67 15M376 28v13"/>
+  {[[241,88],[297,76],[365,60]].map(([x,y])=><ellipse key={x} cx={x} cy={y} rx="4" ry="1.6"/>)}
+  <path d="M417 68v48M235 119l185-55" opacity=".6"/>
+  <path d="M230 119l141-20v105H230ZM234 123l133-18v95H234Z"/>
+  <path d="M247 180v-32m0 32h104M253 153h21m-21 5h15m-15 6h20" opacity=".55"/>
+  {[13,22,32,46].map((h,i)=><rect key={h} x={285+i*17} y={180-h} width="10" height={h}
+   fill={RED} fillOpacity={.35+i*.16} stroke={RED}/>)}
+  <path d="M128 174h31l16 3v5l-16-3h-31ZM133 179v48m25-48v47m13-44v49M150 174q0-10 11-15"/>
+  <ellipse cx="164" cy="157" rx="3.8" ry="1.7" transform="rotate(-35 164 157)"/>
+  {[26,78,130,182,234,286,338].map(x=><g key={x} transform={`translate(${x} 280)`}>
+   <path d="M0 0v-36q0-21 22-21t22 21V0M3 0v-31q0-12 11-12h16q11 0 11 12V0M3-20h38M3-17h38"/>
   </g>)}
-  {/* Side plant, contained at the outermost edge. */}
-  <path d="M455 282h54l-6-25h-42zM482 256V170"/>
-  <path d="M482 221q-26-20-29-45 25 5 29 45M482 213q25-23 27-48-29 6-27 48M482 199q-20-21-18-45 21 12 18 45M482 192q22-23 18-48-21 14-18 48M482 241q-32-17-32-38 29 8 32 38M482 235q31-19 34-37-32 7-34 37"/>
- </>;
+  {roomPlant(418)}
+ </g>;
 }
 
 /** Separate architectural vignettes, not a continuous room backdrop.
@@ -207,7 +198,7 @@ export function ServiceIllustration({ slug, side }: { slug: string; side: "left"
  const base = { fill: "none", stroke: "#191919", strokeWidth: 1.85, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
  return (
   <svg className={side === "left" ? "ee-service-art ee-service-art-left" : "ee-service-art ee-service-art-right"}
-   viewBox={slug === "cxo-meetups" ? "0 0 520 300" : "0 0 410 240"} preserveAspectRatio={side === "left" ? "xMinYMax meet" : "xMaxYMax meet"} aria-hidden="true" focusable="false">
+   viewBox={slug === "cxo-meetups" ? "0 0 450 280" : "0 0 410 240"} preserveAspectRatio={side === "left" ? "xMinYMax meet" : "xMaxYMax meet"} aria-hidden="true" focusable="false">
    <g {...base}>
     {slug !== "cxo-meetups" && <ArchitecturalSetting slug={slug} side={side}/>}
     {slug !== "cxo-meetups" && <path d="M5 217 H404" opacity=".35"/>}

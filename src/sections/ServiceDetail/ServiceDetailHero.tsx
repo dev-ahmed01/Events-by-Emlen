@@ -15,12 +15,12 @@ export function ServiceDetailHero({service}:{service:ServiceContent}) {
   <ServiceIllustration slug={service.slug} side="left"/>
   <ServiceIllustration slug={service.slug} side="right"/>
   <div className="container-emlen relative z-10 flex min-h-[720px] flex-col justify-between gap-8 pb-9 pt-[150px] text-center sm:min-h-[760px] sm:pb-12">
-   <div className="mx-auto flex max-w-[1050px] flex-1 flex-col items-center justify-center pb-5">
+   <div className="ee-service-intro mx-auto flex max-w-[1050px] flex-1 flex-col items-center justify-center pb-5">
     <p className="ee-service-eyebrow">{service.name}</p>
     <h1 className="ee-service-detail-heading mt-4 font-[family-name:var(--font-heading)] font-extrabold tracking-[-.052em] leading-[1.075] text-ink">
      {visual.lead} <span className="text-red">{visual.accent}</span>
     </h1>
-    <div className="mt-7 flex flex-wrap justify-center gap-3">
+    <div className="ee-service-actions mt-7 flex flex-wrap justify-center gap-3">
      <Button href="#enquiry" withArrow className="rounded-[14px] px-7">Discuss Your Event</Button>
      <Button href="#lead-magnet" variant="secondary" withArrow className="rounded-[14px] px-6">Build Your Event Brief</Button>
     </div>
