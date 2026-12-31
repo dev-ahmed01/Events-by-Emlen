@@ -10,10 +10,11 @@ const RED = "#ed2024";
 /** Refined executive boardroom: ring pendant, conference table, office chairs. */
 function boardroomMeeting(): ReactNode {
  return <>
-  {/* bold round pendant lamp on a cord */}
-  <path d="M176 28v22"/>
-  <ellipse cx="176" cy="58" rx="45" ry="14"/>
-  <ellipse cx="176" cy="58" rx="32" ry="9"/>
+  {/* bold round pendant lamp on a cord — a thick ring with a little depth */}
+  <path d="M176 26v16"/>
+  <ellipse cx="176" cy="50" rx="47" ry="13"/>
+  <ellipse cx="176" cy="55" rx="47" ry="13"/>
+  <ellipse cx="176" cy="52" rx="26" ry="7"/>
   {/* conference table in perspective, with legs */}
   <path d="M104 126h144l24 42H80z"/>
   <path d="M104 126v3M248 126v3 M96 168v14M256 168v14 M120 168v11M232 168v11"/>
@@ -51,9 +52,11 @@ function presentationStage(): ReactNode {
   <path d="M44 174h42"/>
   <path d="M63 170v-18"/>
   <ellipse cx="63" cy="147" rx="5" ry="5" stroke="#ed2024"/>
-  {/* a tidy row of guest chairs */}
+  {/* a tidy row of guest chairs — backrest, seat and legs */}
   {[116,160,204,248,292].map(x=><g key={x}>
-   <path d={`M${x-12} 170v44 M${x-12} 194h22 M${x+10} 194v20`}/>
+   <path d={`M${x-9} 193v-23q0-3 3-3`}/>
+   <path d={`M${x-11} 193h22 M${x-11} 198h22`}/>
+   <path d={`M${x-9} 198v15 M${x+9} 198v15`}/>
   </g>)}
  </>;
 }
@@ -73,10 +76,12 @@ function ArchitecturalSetting({ slug, side }: { slug: string; side: "left" | "ri
      <path d="M25 225h48l-5-15H30zM49 210v-78"/>
      <path d="M49 193q-24-15-29-40 24 4 29 40 M49 183q24-16 29-40-27 5-29 40 M49 166q-15-16-12-36 17 11 12 36"/>
      <path d="M49 155q16-15 12-35-16 12-12 35 M49 176q-21-9-23-31 19 4 23 31 M49 171q22-11 25-33-23 5-25 33"/>
+     <path d="M49 190q-28-10-32-28 28 1 32 28 M49 187q28-11 32-29-29 2-32 29"/>
     </>:<>
      <path d="M349 225h46l-4-13h-38zM372 211v-80"/>
      <path d="M372 196q-24-15-28-34 20 2 28 34 M372 185q24-16 26-37-25 6-26 37 M372 167q-13-15-9-36 14 12 9 36"/>
      <path d="M372 157q13-14 9-33-14 11 -9 33 M372 178q-21-10-23-29 18 3 23 29"/>
+     <path d="M372 192q-27-10-31-28 27 1 31 28 M372 189q27-11 31-29-28 2-31 29"/>
     </>}
    {!cxo && <path d={ceremonial ? (left ? "M90 76v41m-18 13q18-25 36 0" : "M295 65v47m-18 11q18-25 36 0") :
     (left ? "M124 36v55 M102 105q22-25 44 0" : "M292 35v56 M270 105q22-25 44 0")}/>}

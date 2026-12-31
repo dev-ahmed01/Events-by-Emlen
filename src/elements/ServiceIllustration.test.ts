@@ -17,7 +17,7 @@ describe("Architectural illustrations for all Events services",()=>{
   expect(art).not.toContain("M12 215V39H395V215");
   expect(art).toContain('stroke: "#191919"');
   // Refined CXO scene: ring pendant + its own overhead light (no cone pendant for CXO).
-  expect(art).toContain('<ellipse cx="176" cy="58"');
+  expect(art).toContain('<ellipse cx="176" cy="50"');
   expect(art).toContain('const cxo = slug === "cxo-meetups"');
   expect(css).toContain(".ee-service-art-right{right:-20px;transform:none;");
   expect(css).toContain("max-height:320px;opacity:.36;");
