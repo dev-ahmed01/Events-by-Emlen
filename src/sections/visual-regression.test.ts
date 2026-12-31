@@ -28,26 +28,27 @@ describe("home visual regression contracts", () => {
     expect(css).toContain("max-height:282px;");
   });
 
-  it("renders Benefits as a pinned, scroll-driven 3D flip sequence (like WE)", () => {
+  it("renders Benefits as cards that stack one on top of another on scroll", () => {
     const why = source("src/sections/WhyDifferent/WhyDifferent.tsx");
-    expect(why).toContain('className="ee-bn-track"');
-    expect(why).toContain('className="ee-bn-pin"');
-    expect(why).toContain('className="ee-bn-stage"');
+    expect(why).toContain('className="ee-bn-stack"');
     expect(why).toContain("ee-bn-card");
-    expect(why).toContain("rotateX(");
-    expect(why).toContain('addEventListener("scroll"');
-    expect(why).not.toContain("ee-why-rotation");
-    expect(css).toContain(".ee-bn-track{position:relative;");
-    expect(css).toContain(".ee-bn-pin{position:sticky;");
-    expect(css).toContain(".ee-bn-stage{position:relative;");
-    expect(css).toContain(".ee-bn-stage{position:relative;height:min(50vh,420px);perspective:2200px;");
-    expect(css).toContain(".ee-bn-back{display:flex;");
-    expect(why).toContain("benefitStackFrames(position,n)");
-    expect(why).toContain("pose.layer");
-    expect(why).toContain("pose.z");
-    expect(css).toContain(".ee-bn-card{position:absolute;inset:0;height:100%");
-    expect(why).toContain('className="ee-bn-face ee-bn-front"');
-    expect(why).toContain('className="ee-bn-face ee-bn-back"');
-    expect(css).toContain("@media(max-width:900px), (max-height:479px)");
+    expect(why).toContain('style={{ "--i": i } as CSSProperties}');
+    // the stack is pure CSS sticky positioning — no scroll handler, no flip
+    expect(why).not.toContain("rotateX(");
+    expect(why).not.toContain('addEventListener("scroll"');
+    expect(why).not.toContain("ee-bn-pin");
+    expect(why).not.toContain("ee-bn-back");
+    expect(css).toContain(".ee-bn-stack{display:flex;flex-direction:column;");
+    expect(css).toContain(".ee-bn-card{position:sticky;top:calc(98px + var(--i,0)*58px)");
+    expect(css).toContain(".ee-bn-card{position:static;height:auto;}");
+  });
+
+  it("gives every service hero the fuller furnished line-art scene", () => {
+    const art = source("src/elements/ServiceIllustration.tsx");
+    expect(art).toContain("boardroomMeeting");
+    expect(art).toContain("presentationStage");
+    // the softened/clipped art is gone: no max-height clamp on the SVG
+    expect(css).not.toContain("max-height:270px");
+    expect(css).toContain(".ee-service-art{position:absolute;z-index:1;bottom:205px;");
   });
 });
