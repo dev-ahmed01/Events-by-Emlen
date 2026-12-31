@@ -10,54 +10,68 @@ const RED = "#ed2024";
 /** Refined executive boardroom: ring pendant, conference table, office chairs. */
 function boardroomMeeting(): ReactNode {
  return <>
-  {/* bold round pendant lamp on a cord — a thick ring with a little depth */}
-  <path d="M176 26v16"/>
-  <ellipse cx="176" cy="50" rx="47" ry="13"/>
-  <ellipse cx="176" cy="55" rx="47" ry="13"/>
-  <ellipse cx="176" cy="52" rx="26" ry="7"/>
-  {/* conference table in perspective, with legs */}
-  <path d="M104 126h144l24 42H80z"/>
-  <path d="M104 126v3M248 126v3 M96 168v14M256 168v14 M120 168v11M232 168v11"/>
-  {/* floral centrepiece on the table */}
-  <path d="M171 148h10l-2 11h-6z"/>
-  <path stroke="#ed2024" d="M176 148v-8 M172 146l-2-5 M180 146l2-5"/>
-  <ellipse cx="176" cy="137" rx="3" ry="3" stroke="#ed2024"/>
-  <ellipse cx="169" cy="140" rx="2.3" ry="2.3" stroke="#ed2024"/>
-  <ellipse cx="183" cy="140" rx="2.3" ry="2.3" stroke="#ed2024"/>
-  {/* two far office chairs — backs above the table edge */}
-  <path d="M138 126v-14q0-11 13-11q13 0 13 11v14 M200 126v-14q0-11 13-11q13 0 13 11v14"/>
-  {/* two near office chairs — curved back, pedestal and five-star castor base */}
-  {[118,234].map(x=><g key={x}>
-    <path d={`M${x-17} 190v-14q0-12 17-12q17 0 17 12v14z`}/>
-    <path d={`M${x} 190v11`}/>
-    <path d={`M${x} 201l-16 12M${x} 201l-6 13M${x} 201l6 13M${x} 201l16 12`}/>
-    <ellipse cx={x-16} cy="214" rx="2" ry="2"/><ellipse cx={x-6} cy="215" rx="2" ry="2"/><ellipse cx={x+6} cy="215" rx="2" ry="2"/><ellipse cx={x+16} cy="214" rx="2" ry="2"/>
+  {/* Reference composition: the meeting room recedes from the outer LEFT edge.
+      Use architectural perspective, never the front-facing trapezoid table. */}
+  <g strokeWidth="1.65">
+   <path d="M4 53L150 114v169M39 83l111 47M39 83v181M76 100v157M7 282h510"/>
+   <path d="M150 114h82" opacity=".55"/>
+   <path d="M117 131v105" opacity=".5"/>
+  </g>
+  {/* Circular ceiling pendant with a tiny, restrained red reflected line. */}
+  <path d="M253 64v59" strokeWidth="1.45"/>
+  <ellipse cx="253" cy="133" rx="65" ry="14"/>
+  <ellipse cx="253" cy="139" rx="65" ry="14"/>
+  <ellipse cx="253" cy="136" rx="43" ry="8"/>
+  <path d="M221 141h64" stroke={RED} strokeWidth="1.5" opacity=".55"/>
+  {/* Architectural potted plant, intentionally outside the copy area. */}
+  <path d="M30 282h58l-8-28H38zM59 254V159"/>
+  <path d="M59 226q-28-24-27-48 27 8 27 48M59 213q32-25 29-51-30 9-29 51M59 200q-22-25-17-48 23 11 17 48M59 192q21-31 17-55-23 17-17 55M59 244q-37-18-38-45 33 7 38 45M59 240q35-21 39-46-35 9-39 46"/>
+  <path d="M59 225q-18-12-37-13M59 219q24-13 34-23M59 202q-13-15-17-31" strokeWidth="1.3"/>
+  {/* Four clearly delineated conference chairs around a rectangular table. */}
+  {[214,328].map(x => <g key={x}>
+   <path d={`M${x-15} 219v-38q0-15 15-15t15 15v38`}/>
+   <path d={`M${x-20} 219h40M${x-20} 227h40M${x-15} 227v13M${x+15} 227v13`}/>
   </g>)}
+  <path d="M194 220h155l-8 13H201zM215 233v38M330 233v38M215 267h115"/>
+  {[192,351].map(x => <g key={x}>
+   <path d={`M${x-15} 246v-25q0-13 15-13t15 13v25M${x-18} 245h36`}/>
+   <path d={`M${x} 246v22M${x} 268l-18 9M${x} 268l18 9M${x} 268v10`}/>
+   <circle cx={x-18} cy="278" r="2"/><circle cx={x+18} cy="278" r="2"/>
+  </g>)}
+  {/* Small red flower vase: the only warm detail on the left. */}
+  <path d="M264 206h11l-2 14h-7zM269 206v-17"/>
+  <path d="M269 193l-8-8M270 197l9-10" stroke={RED} strokeWidth="1.3"/>
+  <circle cx="261" cy="184" r="3" stroke={RED}/>
+  <circle cx="269" cy="187" r="3" stroke={RED}/>
+  <circle cx="280" cy="184" r="3" stroke={RED}/>
  </>;
 }
 
-/** Companion presentation scene: framed bar-chart screen, lectern, guest chairs. */
+/** Reference auditorium: suspended canopy, screen, lectern, six seated places. */
 function presentationStage(): ReactNode {
  return <>
-  {/* suspended rectangular ceiling light panel, in perspective */}
-  <path d="M312 20v10M360 20v10"/>
-  <path d="M300 30h78l-12 16h-78z"/>
-  {/* framed presentation screen */}
-  <path d="M92 58h224v100H92z M104 69h200v78H104z"/>
-  <path d="M116 149h176"/>
-  {/* bar chart */}
-  <path stroke="#ed2024" opacity=".72" d="M136 149v-30h20v30 M170 149v-48h20v48 M204 149v-62h20v62 M238 149v-40h20v40"/>
-  {/* lectern with microphone */}
-  <path d="M38 214l7-42h34l7 42z"/>
-  <path d="M44 174h42"/>
-  <path d="M63 170v-18"/>
-  <ellipse cx="63" cy="147" rx="5" ry="5" stroke="#ed2024"/>
-  {/* a tidy row of guest chairs — backrest, seat and legs */}
-  {[116,160,204,248,292].map(x=><g key={x}>
-   <path d={`M${x-9} 193v-23q0-3 3-3`}/>
-   <path d={`M${x-11} 193h22 M${x-11} 198h22`}/>
-   <path d={`M${x-9} 198v15 M${x+9} 198v15`}/>
+  <path d="M5 282h510"/>
+  {/* Angled ceiling soffit and recessed downlights. */}
+  <path d="M294 88l190-58 27 11-191 65zM294 88v8l26 11"/>
+  {[341,391,443].map(x=><ellipse key={x} cx={x} cy={82-(x-341)*.32} rx="2.9" ry="1.6"/>)}
+  {/* Projection screen with chart: preserve generous empty space above chairs. */}
+  <path d="M321 112h160v122H321zM332 124h137v96H332z"/>
+  <path d="M347 219h109" strokeWidth="1.25"/>
+  <path d="M354 219v-20h17v20M382 219v-32h17v32M410 219v-49h17v49M438 219v-39h17v39"
+   stroke={RED} strokeWidth="1.7" opacity=".67"/>
+  <path d="M343 138h68M343 145h44" opacity=".45" strokeWidth="1.2"/>
+  {/* Speaker lectern and gooseneck microphone at the far left. */}
+  <path d="M93 279l10-57h34l10 57zM94 222h52M105 229h28"/>
+  <path d="M120 221v-23q0-8 8-13l6-3" strokeWidth="1.6"/>
+  <circle cx="137" cy="180" r="2.5" stroke={RED}/>
+  {/* Six uniform audience chairs, same baseline, no high-backed stools. */}
+  {[160,203,246,289,332,375].map(x=><g key={x}>
+   <path d={`M${x-14} 280v-28q0-14 14-14t14 14v28`}/>
+   <path d={`M${x-16} 260h32M${x-15} 268h30M${x-13} 269v13M${x+13} 269v13`}/>
   </g>)}
+  {/* Tall, fine-leaved plant framing the outer right of the hero. */}
+  <path d="M452 282h56l-6-26h-43zM480 256V167"/>
+  <path d="M480 220q-25-19-29-44 23 4 29 44M480 214q24-23 26-50-27 8-26 50M480 198q-20-21-18-46 21 12 18 46M480 192q21-23 17-48-20 13-17 48M480 241q-31-18-31-39 28 8 31 39M480 235q31-19 34-37-31 6-34 37"/>
  </>;
 }
 
@@ -194,10 +208,10 @@ export function ServiceIllustration({ slug, side }: { slug: string; side: "left"
  const base = { fill: "none", stroke: "#191919", strokeWidth: 1.85, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
  return (
   <svg className={side === "left" ? "ee-service-art ee-service-art-left" : "ee-service-art ee-service-art-right"}
-   viewBox="0 0 410 240" preserveAspectRatio={side === "left" ? "xMinYMax meet" : "xMaxYMax meet"} aria-hidden="true" focusable="false">
+   viewBox={slug === "cxo-meetups" ? "0 0 520 300" : "0 0 410 240"} preserveAspectRatio={side === "left" ? "xMinYMax meet" : "xMaxYMax meet"} aria-hidden="true" focusable="false">
    <g {...base}>
-    <ArchitecturalSetting slug={slug} side={side}/>
-    <path d="M5 217 H404" opacity=".35"/>
+    {slug !== "cxo-meetups" && <ArchitecturalSetting slug={slug} side={side}/>}
+    {slug !== "cxo-meetups" && <path d="M5 217 H404" opacity=".35"/>}
     {scene(slug, side)}
    </g>
   </svg>
