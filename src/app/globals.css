@@ -883,62 +883,29 @@
 .ee-pillar-title{margin-top:12px;font:700 15px/1.3 var(--font-body);letter-spacing:.02em;color:#161616;}
 .ee-pillar-body{margin-top:12px;font:400 14.5px/1.72 var(--font-body);color:#4d4647;}
 
-/* WE "Benefits": a large hero line is pinned behind the stack while the cards
- * stack (CSS position:sticky) and each flips a full vertical 360 (from the
- * bottom) as it rises into view. Scroll-driven via an IntersectionObserver.
- * Used by Home, All Services and each service-detail page. */
-.ee-bn-intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 28px;margin-bottom:30px;}
-.ee-bn-introlead{margin:0;max-width:720px;}
-.ee-bn-stage{position:relative;}
-.ee-bn-heroline{position:sticky;top:0;height:100vh;margin:0 0 -100vh;z-index:0;display:flex;
- align-items:center;justify-content:center;text-align:center;padding:0 5vw;pointer-events:none;
- font:800 clamp(34px,5.6vw,82px)/1.03 var(--font-heading);letter-spacing:-.05em;color:#1c1a19;}
-.ee-bn-stack{--stick:150px;--strip:70px;position:relative;z-index:1;padding-top:12vh;padding-bottom:6vh;}
-.ee-bn-card{--ac:#ED2024;position:sticky;top:calc(var(--stick) + var(--i) * var(--strip));
- margin-bottom:16px;perspective:1900px;}
-.ee-bn-card:last-child{margin-bottom:0;}
-.ee-bn-card.is-yellow{--ac:#ffb900;}
-.ee-bn-flip{position:relative;display:block;border-radius:22px;background:#fff;border:1px solid #f0e6e0;
- box-shadow:0 18px 40px rgba(70,38,22,.12),0 2px 6px rgba(70,38,22,.05);overflow:hidden;
- transform-origin:bottom center;backface-visibility:visible;}
-.ee-bn-strip{position:relative;display:flex;align-items:center;gap:15px;min-height:var(--strip);
- padding:0 28px 0 34px;border-bottom:1px solid rgba(22,22,22,.06);background:#fff;}
-.ee-bn-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac);}
-.ee-bn-num{flex:none;min-width:20px;font:700 13px/1 var(--font-body);letter-spacing:.07em;color:var(--ac);}
-.ee-bn-card.is-yellow .ee-bn-num{color:#c98f00;}
-.ee-bn-title{margin:0;min-width:0;font:600 clamp(19px,1.7vw,24px)/1.25 var(--font-heading);
- letter-spacing:-.02em;color:#161616;}
-.ee-bn-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:28px;
- padding:22px 24px 26px 34px;background:#fff;}
-.ee-bn-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;}
-.ee-bn-text{margin:0 0 16px;max-width:40em;font:400 clamp(15px,1.2vw,17px)/1.65 var(--font-body);color:#4d4647;}
-.ee-bn-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px;margin:0;padding:0;
- list-style:none;font:600 clamp(14px,1.05vw,15px)/1.35 var(--font-body);color:#161616;}
-.ee-bn-points li{position:relative;padding-left:28px;}
-.ee-bn-points li::before{content:"";position:absolute;left:0;top:.1em;width:18px;height:18px;border-radius:50%;
- background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;}
-.ee-bn-photo{position:relative;min-height:224px;border-radius:14px;overflow:hidden;background:#e8ded6;}
-/* Whole-card vertical 360 flip from the bottom, on scroll-in: the flip wrapper
-   (strip + body) turns one full revolution on the X axis and rises into place,
-   while the outer sticky card keeps stacking. Single keyframe = reliable
-   everywhere. Without JS the cards render flat and open. */
-.ee-bn-js .ee-bn-flip{opacity:0;transform:rotateX(-360deg) translateY(40px);will-change:transform,opacity;}
-.ee-bn-js .ee-bn-card.is-open .ee-bn-flip{animation:ee-bn-flipup 1.7s cubic-bezier(.22,.7,.26,1) both;}
-@keyframes ee-bn-flipup{
- 0%{opacity:0;transform:rotateX(-360deg) translateY(40px);}
- 12%{opacity:.45;}
- 80%{opacity:.5;}
- 100%{opacity:1;transform:rotateX(0deg) translateY(0);}
-}
+/* WE "Benefits": a calm two-column section that mirrors Workspace by Emlen's
+ * own "Why us" block — heading, intro and CTA on the left, a column of clean
+ * cards on the right, each with a plus icon, a title and a one-line note.
+ * Static (no flip/stack). Used by Home, All Services and every service page. */
+.ee-bn-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:start;}
+.ee-bn-copy{position:sticky;top:104px;}
+.ee-bn-kicker{margin:0;color:#ED2024;}
+.ee-bn-h2{margin:12px 0 16px;font:700 clamp(30px,3.4vw,44px)/1.07 var(--font-heading);letter-spacing:-.035em;color:#161616;}
+.ee-bn-intro{margin:0 0 24px;max-width:42ch;font:400 clamp(15px,1.1vw,16px)/1.62 var(--font-body);color:#5b5557;}
+.ee-bn-cards{display:flex;flex-direction:column;gap:16px;}
+.ee-bn-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;align-items:start;
+ background:#fff;border:1px solid #ece7e3;border-radius:22px;box-shadow:0 3px 14px rgba(22,22,22,.045);
+ padding:20px 22px;transition:box-shadow .25s ease,transform .25s ease;}
+.ee-bn-card:hover{box-shadow:0 12px 28px rgba(22,22,22,.09);transform:translateY(-2px);}
+.ee-bn-ico{grid-row:1 / 3;width:40px;height:40px;display:grid;place-items:center;
+ background:#fff1f0;border-radius:12px;color:#ED2024;}
+.ee-bn-ico svg{width:20px;height:20px;}
+.ee-bn-ct{margin:2px 0 0;min-width:0;font:600 clamp(18px,1.5vw,21px)/1.25 var(--font-heading);letter-spacing:-.01em;color:#161616;}
+.ee-bn-cp{margin:0;min-width:0;font:400 14px/1.6 var(--font-body);color:#5b5557;}
 @media(max-width:860px){
- .ee-bn-stack{--strip:64px;--stick:104px;padding-top:8vh;}
- .ee-bn-heroline{font-size:clamp(30px,8.5vw,46px);}
- .ee-bn-body{grid-template-columns:1fr;padding:18px 22px 22px 30px;}
- .ee-bn-photo{min-height:180px;order:-1;margin-bottom:6px;}
- .ee-bn-points{grid-template-columns:1fr;}
-}
-@media(prefers-reduced-motion:reduce){
- .ee-bn-js .ee-bn-flip{transform:none!important;opacity:1!important;animation:none!important;}
+ .ee-bn-grid{grid-template-columns:1fr;gap:28px;}
+ .ee-bn-copy{position:static;}
+ .ee-bn-h2{font-size:clamp(28px,8vw,36px);}
 }
 
 

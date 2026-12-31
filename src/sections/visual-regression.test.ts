@@ -28,18 +28,19 @@ describe("home visual regression contracts", () => {
     expect(css).toContain("max-height:282px;");
   });
 
-  it("stacks the Why Us cards and flips each a full vertical 360 on scroll", () => {
+  it("renders the Benefits block as clean WE-style two-column cards", () => {
     const why = source("src/sections/WhyDifferent/WhyDifferent.tsx");
-    expect(why).toContain('className="ee-bn-stack');
-    expect(why).toContain('className="ee-bn-flip"');
-    expect(why).toContain('className="ee-bn-heroline"');
-    expect(why).toContain("stack.classList.add(\"ee-bn-js\")");
-    expect(why).toContain("new IntersectionObserver");
+    expect(why).toContain('className="ee-bn-grid"');
+    expect(why).toContain('className="ee-bn-card"');
+    expect(why).toContain('className="ee-bn-ico"');
+    expect(why).toContain('className="ee-bn-ct"');
+    // the WE cards are static: no scroll flip, no sticky-stack, no hero backdrop
+    expect(why).not.toContain("ee-bn-flip");
+    expect(why).not.toContain("ee-bn-heroline");
     expect(why).not.toContain("ee-why-rotation");
-    expect(css).toContain(".ee-bn-card{--ac:#ED2024;position:sticky;");
-    expect(css).toContain("@keyframes ee-bn-flipup");
-    expect(css).toContain("transform:rotateX(0deg) translateY(0)");
-    expect(css).toContain(".ee-bn-heroline{position:sticky;");
-    expect(css).toContain("@media(prefers-reduced-motion:reduce)");
+    expect(why).not.toContain("IntersectionObserver");
+    expect(css).toContain(".ee-bn-grid{display:grid;");
+    expect(css).toContain(".ee-bn-ico{");
+    expect(css).not.toContain("@keyframes ee-bn-flipup");
   });
 });
