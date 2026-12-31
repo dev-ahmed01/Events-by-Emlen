@@ -19,6 +19,15 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
+      {
+        // HTML pages must revalidate so a new deploy is seen immediately
+        // (ETag → 304 when unchanged, 200 when changed). Hashed assets under
+        // /_next/static keep their long immutable cache; /images is untouched.
+        source: '/((?!_next/static|_next/image|images/).*)',
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache, must-revalidate' },
+        ],
+      },
     ];
   },
 };
