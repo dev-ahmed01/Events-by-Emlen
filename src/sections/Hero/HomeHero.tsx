@@ -6,7 +6,7 @@ export function HomeHero() {
  return <section className="ee-home-hero relative isolate overflow-hidden bg-ink text-white">
   <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover"
     style={{backgroundImage:"linear-gradient(180deg,rgba(14,13,13,.59) 0%,rgba(14,13,13,.48) 38%,rgba(14,13,13,.82) 100%),url('/images/hero.webp')",backgroundPosition:"center 45%"}}/>
-  <div className="container-emlen flex min-h-[780px] flex-col justify-between gap-8 pb-9 pt-[185px] text-center sm:min-h-[870px] sm:gap-10 sm:pb-12 lg:min-h-[min(100svh,980px)]">
+  <div className="container-emlen flex min-h-[780px] flex-col justify-between gap-8 pb-0 pt-[185px] text-center sm:min-h-[870px] sm:gap-10 sm:pb-0 lg:min-h-[min(100svh,980px)]">
    <div className="mx-auto flex max-w-[1090px] flex-1 flex-col items-center justify-center pb-4">
     <h1 className="hero-reveal mt-0 font-[family-name:var(--font-heading)] text-[clamp(2.7rem,6.35vw,5.8rem)] font-extrabold leading-[1.015] tracking-[-.055em] [text-wrap:balance]">
      <span className="block text-white">Your events team,</span>

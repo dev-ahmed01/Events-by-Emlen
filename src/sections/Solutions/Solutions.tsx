@@ -38,12 +38,12 @@ export function Solutions({eyebrow="Our Solutions"}:{eyebrow?:string}={}) {
           title={<>The right support for every stage of <span className="text-red">your event.</span></>}
           lead="From planning and promotion to delivery and engagement, we provide flexible event solutions for businesses."/>
       </div>
-      <div className="mt-9 grid grid-cols-1 gap-[18px] sm:grid-cols-2 xl:grid-cols-5">
+      <div className="ee-solutions-top-row mt-9 grid grid-cols-1 gap-[18px] sm:grid-cols-2 xl:grid-cols-5">
         {first.map((service,index)=><div key={service.slug} className={index===0?"min-w-0 sm:col-span-2 xl:col-span-2":"min-w-0"}>
           <ServiceTile service={service} featured={index===0}/>
         </div>)}
       </div>
-      <div className="mt-[18px] grid grid-cols-1 gap-[18px] sm:grid-cols-2">
+      <div className="ee-solutions-bottom-row mt-[18px] grid grid-cols-1 gap-[18px] sm:grid-cols-2">
         {second.map(service=><ServiceTile key={service.slug} service={service}/>)}
       </div>
     </div>

@@ -8,7 +8,7 @@ function LogoChip({ client }: { client: Client }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={client.name}
-      className="mx-4 flex h-[74px] min-w-[210px] items-center justify-center gap-3 rounded-2xl border border-line bg-white px-7 shadow-card transition-transform duration-300 hover:-translate-y-0.5"
+      className="ee-client-logo-link mx-4 flex h-[74px] min-w-[210px] items-center justify-center gap-3 px-7 transition-opacity duration-200 hover:opacity-75 focus-visible:opacity-75"
     >
       {!client.logoAsset ? (
         <span className="font-[family-name:var(--font-heading)] text-[16px] font-bold tracking-[-0.02em] text-ink">
