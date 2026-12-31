@@ -14,10 +14,12 @@ describe("Architectural illustrations for all Events services",()=>{
   expect(art).toContain('<ArchitecturalSetting slug={slug} side={side}/>');
   expect(art).toContain("boardroomMeeting()");
   expect(art).toContain("presentationStage()");
+  expect(art).not.toContain("M12 215V39H395V215");
+  expect(art).toContain('stroke: "#191919"');
   expect(css).toContain(".ee-service-art-right{right:-45px;transform:none;");
-  expect(css).toContain("height:auto;opacity:.29;");
-  expect(css).toContain("mask-image:linear-gradient(to right,#000 0%,#000 67%,transparent 100%)");
-  expect(css).toContain("mask-image:linear-gradient(to left,#000 0%,#000 67%,transparent 100%)");
+  expect(css).toContain("max-height:270px;opacity:.36;");
+  expect(css).toContain("mask-image:linear-gradient(to right,#000 0%,#000 64%,transparent 100%)");
+  expect(css).toContain("mask-image:linear-gradient(to left,#000 0%,#000 64%,transparent 100%)");
  });
  it("uses a plain eyebrow and drops the CXO description from the detail hero",()=>{
   expect(hero).toContain('<p className="ee-service-eyebrow">{service.name}</p>');
@@ -35,9 +37,9 @@ describe("Architectural illustrations for all Events services",()=>{
 
 describe("Understated WE-style service hero illustrations", () => {
  it("keeps outlines behind copy at every viewport width", () => {
-  expect(css).toContain("bottom:205px;width:clamp(355px,36vw,550px)");
-  expect(css).toContain("bottom:215px;opacity:.25;");
-  expect(css).toContain("bottom:165px;width:280px;opacity:.16;");
+  expect(css).toContain("bottom:208px;width:clamp(355px,37vw,550px)");
+  expect(css).toContain("bottom:210px;opacity:.28;");
+  expect(css).toContain("bottom:166px;width:280px;opacity:.16;");
   expect(hero).toContain('className="ee-home-hero ee-service-detail-hero');
   expect(hero).toContain('<ServiceIllustration slug={service.slug} side="left"/>');
   expect(hero).toContain('<ServiceIllustration slug={service.slug} side="right"/>');
