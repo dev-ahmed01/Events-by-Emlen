@@ -37,7 +37,14 @@ export function HeroHighlights({capabilities=HOME_HIGHLIGHTS}:{
       onPointerDown={moveFill}
       onMouseEnter={()=>setSelected(index)}
       onMouseLeave={()=>setSelected(current=>current===index?null:current)}
-      onFocus={()=>setSelected(index)}
+      onFocus={event=>{
+       setSelected(index);
+       // Tab may land on just the sliver of the next card in the mobile row.
+       const card=event.currentTarget;
+       if(card.matches(":focus-visible") && card.parentElement && card.parentElement.scrollWidth>card.parentElement.clientWidth){
+        card.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+       }
+      }}
       onBlur={()=>setSelected(current=>current===index?null:current)}
       onClick={()=>setSelected(current=>current===index?null:index)}
       aria-pressed={active}>
