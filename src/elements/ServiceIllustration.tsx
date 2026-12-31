@@ -7,82 +7,62 @@ import type { ReactNode } from "react";
  */
 const RED = "#ed2024";
 
-/** Delicate boardroom vignette, like the WE furnished office outline. */
+/** Compact, carefully furnished executive roundtable and guest seating. */
 function boardroomMeeting(): ReactNode {
  return <>
-  <path d="M185 34V74 M153 86Q153 75 185 75Q217 75 217 86Z"/>
-  <ellipse cx="185" cy="86" rx="31" ry="5" stroke={RED} opacity=".58"/>
-  <path d="M90 169Q184 150 287 169L303 189H73Z"/>
-  <path d="M88 184V218 M289 184V218 M102 218H280"/>
-  {[113,152,222,264].map(x=><g key={x}>
-    <path d={"M"+(x-17)+" 162v-23q0-10 17-10q17 0 17 10v23"}/>
-    <path d={"M"+(x-14)+" 161v13M"+(x+14)+" 161v13"}/>
+  <path d="M174 65V112 M149 121Q149 105 174 105Q199 105 199 121Z"/>
+  <path d="M155 126H193" stroke="#ffb900" strokeWidth="2.3"/>
+  <path d="M83 166Q170 136 278 166L296 182Q174 212 68 182Z"/>
+  <path d="M74 180L70 207M288 180L296 207 M95 209H273"/>
+  <path d="M106 191q0 16-13 18 M259 191q0 16 13 18"/>
+  {[102,155,225,276].map((x,i)=><g key={x}>
+    <path d={`M${x-19} ${i%2?140:155}q0-13 19-13q19 0 19 13v26`}/>
+    <path d={`M${x-18} ${i%2?156:171}h36M${x-14} ${i%2?158:172}v16M${x+14} ${i%2?158:172}v16`}/>
   </g>)}
-  <path d="M183 169L179 155H194L190 169 M186 155V142"/>
-  <path d="M186 147q-14-8-12-16M186 145q13-8 10-16" stroke={RED}/>
+  <path d="M170 164l-7-13h21l-7 13 M174 152v-18" stroke="#ed2024" opacity=".75"/>
+  <path d="M130 179l8-3 8 3 M202 179l8-3 8 3"/>
  </>;
 }
 
-/** CXO speaker room with a projection screen, lectern and neat audience rows. */
+/** The companion private presentation scene: screen, lectern and delegates. */
 function presentationStage(): ReactNode {
  return <>
-  <path d="M87 65H307V161H87Z M99 76H295V150H99Z" opacity=".65"/>
-  <path d="M150 139V119H165V139 M182 139V100H197V139 M214 139V88H229V139" stroke={RED} opacity=".7"/>
-  <path d="M140 139H239" opacity=".55"/>
-  <path d="M47 173H94M57 173L61 213H81L85 173"/>
-  <path d="M73 171v-19q0-10 8-10"/>
-  <circle cx="84" cy="142" r="2.5" stroke={RED}/>
-  {[136,175,214,253,292,331].map(x=><g key={x}>
-    <path d={"M"+(x-14)+" 208v-30q0-8 14-8q14 0 14 8v30"}/>
-    <path d={"M"+(x-17)+" 192h34 M"+(x-12)+" 208v12 M"+(x+12)+" 208v12"}/>
+  <path d="M99 62H314V157H99z M109 72H304V147H109z"/>
+  <path d="M148 134v-18h18v18M177 134V99h18v35 M206 134V87h18v47" stroke="#ed2024" opacity=".68"/>
+  <path d="M136 134h111 M207 157v14 M179 171h56"/>
+  <path d="M43 180h63m-56 0 8 35h40l8-35 M75 180v-29"/>
+  <path d="M75 151q0-10 9-10" stroke="#ed2024"/>
+  <path d="M45 216h69"/>
+  {[148,190,236,278,322].map((x,i)=><g key={x}>
+   <path d={`M${x-16} ${i%2?185:188}q0-12 16-12q16 0 16 12v23`}/>
+   <path d={`M${x-16} ${i%2?197:201}h32M${x-12} 210v11M${x+12} 210v11`}/>
   </g>)}
-  <path d="M26 221H373" opacity=".48"/>
  </>;
 }
 
-/** Draw the room itself, not merely an isolated event icon:
- * architectural window frames, panelled walls, lighting and furniture details.
- * The fine 1.85px WE-style outlines remain native vector paths at every size.
+/** Separate architectural vignettes, not a continuous room backdrop.
+ * WE uses discrete drawings left and right of the headline. These subtle
+ * finishing details keep the business-event artwork in the outer gutters.
  */
-function ArchitecturalSetting({slug,side}:{slug:string;side:"left"|"right"}):ReactNode {
- const left=side==="left";
- const isStage=slug==="award-shows"||slug==="business-launch";
- const isTravel=slug==="international-tours-delegations";
- return <g>
-  <g opacity=".52" strokeWidth="1.45">
-   {isStage?<>
-    <path d="M16 209V38H394V209 M40 38V209 M372 38V209 M40 62H372"/>
-    <path d="M52 79L73 126M350 79L330 126 M52 197L66 141M357 197L343 141" />
-    <path d="M43 215H378" />
-   </>:isTravel?<>
-    <path d="M8 211V37H397V211 M14 64H391M150 64V211 M269 64V211"/>
-    <path d="M17 208L122 70 M272 208L367 70" opacity=".6"/>
-    <path d="M8 221H397"/>
-   </>:<>
-    <path d="M12 215V39H395V215 M12 39H395 M37 39V214 M187 39V214 M215 39V214 M370 39V214"/>
-    <path d="M37 87H187 M215 87H370 M37 138H187 M215 138H370"/>
-    <path d="M8 215H401" />
-   </>}
+function ArchitecturalSetting({ slug, side }: { slug: string; side: "left" | "right" }): ReactNode {
+ const left = side === "left";
+ const ceremonial = slug === "award-shows" || slug === "business-launch";
+ return <>
+  <g opacity=".68">
+   <path d={left ? "M14 225H404" : "M5 225H398"} strokeWidth="1.5"/>
+   {left ? <>
+     <path d="M25 225h48l-5-15H30zM49 210v-75"/>
+     <path d="M49 193q-24-15-29-40 24 4 29 40 M49 183q24-16 29-40-27 5-29 40 M49 166q-15-16-12-36 17 11 12 36"/>
+     <path d="M49 155q16-15 12-35-16 12-12 35"/>
+    </>:<>
+     <path d="M349 225h46l-4-13h-38zM372 211v-77"/>
+     <path d="M372 196q-24-15-28-34 20 2 28 34 M372 185q24-16 26-37-25 6-26 37 M372 167q-13-15-9-36 14 12 9 36"/>
+    </>}
+   <path d={ceremonial ? (left ? "M90 76v41m-18 13q18-25 36 0" : "M295 65v47m-18 11q18-25 36 0") :
+    (left ? "M124 36v55 M102 105q22-25 44 0" : "M292 35v56 M270 105q22-25 44 0")}/>
   </g>
-  <g opacity=".75">
-   <path d="M352 213H388L383 229H357Z M370 212V139"/>
-   <path d="M370 201Q388 185 397 173Q380 170 370 201 M370 193Q351 181 343 166Q359 170 370 193 M370 179Q382 164 382 147Q367 153 370 179 M370 164Q358 145 361 132Q373 141 370 164"/>
-   <path d="M370 169L390 176 M370 192L351 172" opacity=".55"/>
-  </g>
-  {left?
-   <g opacity=".65">
-    <path d="M20 212H64V185Q62 174 53 174H33Q24 174 20 185Z M20 199H64 M26 212V222 M59 212V222"/>
-    <path d="M32 174V163M53 174V163 M24 164H63" />
-   </g>:
-   <g opacity=".66">
-    <path d="M49 213H94V193Q94 180 84 180H59Q49 180 49 193Z M49 203H94 M55 213V224M87 213V224"/>
-    <path d="M57 180V168M86 180V168 M51 168H95" />
-   </g>}
-  <path stroke="#ffb900" strokeWidth="2.2" d={left?"M114 39V88M103 91H125":"M284 39V80M273 83H295"}/>
-  <g opacity=".66">
-   <path d={left?"M114 39V79 M95 93Q95 81 114 81Q133 81 133 93Z":"M284 39V71 M265 84Q265 72 284 72Q303 72 303 84Z"}/>
-  </g>
- </g>;
+  <path d={left ? "M108 107h32" : "M276 107h32"} stroke="#ffb900" strokeWidth="2.2" opacity=".75"/>
+ </>;
 }
 
 function scene(slug: string, side: "left" | "right"): ReactNode {
@@ -186,7 +166,7 @@ function scene(slug: string, side: "left" | "right"): ReactNode {
 }
 
 export function ServiceIllustration({ slug, side }: { slug: string; side: "left" | "right" }) {
- const base = { fill: "none", stroke: "#65605d", strokeWidth: 1.85, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+ const base = { fill: "none", stroke: "#191919", strokeWidth: 1.85, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
  return (
   <svg className={side === "left" ? "ee-service-art ee-service-art-left" : "ee-service-art ee-service-art-right"}
    viewBox="0 0 410 240" preserveAspectRatio={side === "left" ? "xMinYMax meet" : "xMaxYMax meet"} aria-hidden="true" focusable="false">
