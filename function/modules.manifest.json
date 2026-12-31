@@ -1,0 +1,1113 @@
+{
+  "version": 1,
+  "source": "events/function",
+  "modules": [
+    {
+      "name": "about",
+      "label": "About",
+      "singleton": true,
+      "table": "about_pages",
+      "columns": [
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "stats",
+          "type": "json"
+        },
+        {
+          "name": "highlights",
+          "type": "json"
+        },
+        {
+          "name": "services_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "services",
+          "type": "json"
+        },
+        {
+          "name": "client_logos",
+          "type": "json"
+        },
+        {
+          "name": "founder_note",
+          "type": "text"
+        },
+        {
+          "name": "enquiry_heading",
+          "type": "varchar(300)"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero introduction",
+          "type": "textarea"
+        },
+        {
+          "name": "stats",
+          "label": "Stats",
+          "type": "repeater"
+        },
+        {
+          "name": "highlights",
+          "label": "Highlights",
+          "type": "repeater"
+        },
+        {
+          "name": "services_heading",
+          "label": "Services heading",
+          "type": "text"
+        },
+        {
+          "name": "services",
+          "label": "Services",
+          "type": "repeater"
+        },
+        {
+          "name": "client_logos",
+          "label": "Client logos",
+          "type": "repeater"
+        },
+        {
+          "name": "founder_note",
+          "label": "Founder note",
+          "type": "textarea"
+        },
+        {
+          "name": "enquiry_heading",
+          "label": "Enquiry heading",
+          "type": "text"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "NAVBAR"
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_intro"
+          ]
+        },
+        {
+          "section": "stats",
+          "content": [
+            "stats"
+          ]
+        },
+        {
+          "section": "highlights",
+          "content": [
+            "highlights"
+          ]
+        },
+        {
+          "section": "services",
+          "content": [
+            "services_heading",
+            "services"
+          ]
+        },
+        {
+          "section": "clients",
+          "content": [
+            "client_logos"
+          ]
+        },
+        {
+          "section": "founder",
+          "content": [
+            "founder_note"
+          ]
+        },
+        {
+          "section": "enquiry",
+          "content": [
+            "enquiry_heading"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ],
+      "public_template": "/about/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": ".about-hero h1"
+        },
+        "hero_intro": {
+          "selector": ".about-hero p.lede"
+        },
+        "stats": {
+          "selector": ".about-stat"
+        },
+        "highlights": {
+          "selector": ".about-highlight"
+        },
+        "services_heading": {
+          "selector": "#about-services h2"
+        },
+        "services": {
+          "selector": "#about-services .service-item"
+        },
+        "client_logos": {
+          "selector": ".about-clients .logo"
+        },
+        "founder_note": {
+          "selector": ".founder-note p"
+        },
+        "enquiry_heading": {
+          "selector": "#enquiry h2"
+        }
+      }
+    },
+    {
+      "name": "enquiry",
+      "label": "Enquiry",
+      "singleton": true,
+      "table": "enquiry_pages",
+      "columns": [
+        {
+          "name": "heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "intro",
+          "type": "text"
+        },
+        {
+          "name": "stats",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "name": "intro",
+          "label": "Introduction",
+          "type": "textarea"
+        },
+        {
+          "name": "stats",
+          "label": "Stats",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "NAVBAR"
+        },
+        {
+          "section": "enquiry",
+          "content": [
+            "heading",
+            "intro",
+            "stats"
+          ]
+        },
+        {
+          "section": "form",
+          "chrome": "ENQUIRY_FORM"
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ],
+      "public_template": "/contact/",
+      "public_bindings": {
+        "heading": {
+          "selector": ".enquiry-page h1"
+        },
+        "intro": {
+          "selector": ".enquiry-page p.lede"
+        },
+        "stats": {
+          "selector": ".enquiry-stat"
+        }
+      }
+    },
+    {
+      "name": "event",
+      "label": "Event",
+      "singleton": false,
+      "table": "upcoming_events",
+      "columns": [
+        {
+          "name": "slug",
+          "type": "varchar(200)"
+        },
+        {
+          "name": "name",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "summary",
+          "type": "text"
+        },
+        {
+          "name": "start_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "time_zone",
+          "type": "varchar(120)"
+        },
+        {
+          "name": "location",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "venue",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "format",
+          "type": "varchar(40)"
+        },
+        {
+          "name": "image",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "register_url",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "status",
+          "type": "varchar(40)"
+        },
+        {
+          "name": "published",
+          "type": "boolean"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "slug",
+          "label": "Slug",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "label": "Event name",
+          "type": "text"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "textarea"
+        },
+        {
+          "name": "start_at",
+          "label": "Start date/time",
+          "type": "datetime"
+        },
+        {
+          "name": "time_zone",
+          "label": "Time zone",
+          "type": "text"
+        },
+        {
+          "name": "location",
+          "label": "Location",
+          "type": "text"
+        },
+        {
+          "name": "venue",
+          "label": "Venue",
+          "type": "text"
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "options": [
+            "IN_PERSON",
+            "VIRTUAL",
+            "HYBRID"
+          ]
+        },
+        {
+          "name": "image",
+          "label": "Image",
+          "type": "image"
+        },
+        {
+          "name": "register_url",
+          "label": "Registration URL",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "CONFIRMED",
+            "CANCELLED",
+            "POSTPONED"
+          ]
+        },
+        {
+          "name": "published",
+          "label": "Published",
+          "type": "boolean"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "NAVBAR"
+        },
+        {
+          "section": "hero",
+          "content": [
+            "name",
+            "summary",
+            "image"
+          ]
+        },
+        {
+          "section": "details",
+          "content": [
+            "start_at",
+            "location",
+            "venue",
+            "format"
+          ]
+        },
+        {
+          "section": "register",
+          "content": [
+            "register_url"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ],
+      "public_template": "/upcoming-events/{slug}/",
+      "public_bindings": {
+        "name": {
+          "selector": ".event-hero h1"
+        },
+        "summary": {
+          "selector": ".event-hero p.lede"
+        },
+        "image": {
+          "selector": ".event-hero img",
+          "attr": "src"
+        },
+        "register_url": {
+          "selector": ".event-register a",
+          "attr": "href"
+        }
+      }
+    },
+    {
+      "name": "home",
+      "label": "Home",
+      "singleton": true,
+      "table": "home_pages",
+      "columns": [
+        {
+          "name": "hero_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "hero_intro",
+          "type": "text"
+        },
+        {
+          "name": "hero_pills",
+          "type": "json"
+        },
+        {
+          "name": "client_logos",
+          "type": "json"
+        },
+        {
+          "name": "solutions_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "solutions",
+          "type": "json"
+        },
+        {
+          "name": "presence_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "countries",
+          "type": "json"
+        },
+        {
+          "name": "approach_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "approach_steps",
+          "type": "json"
+        },
+        {
+          "name": "benefits_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "benefits",
+          "type": "json"
+        },
+        {
+          "name": "enquiry_heading",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "stats",
+          "type": "json"
+        },
+        {
+          "name": "faqs",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "hero_heading",
+          "label": "Hero heading",
+          "type": "text"
+        },
+        {
+          "name": "hero_intro",
+          "label": "Hero introduction",
+          "type": "textarea"
+        },
+        {
+          "name": "hero_pills",
+          "label": "Hero pills",
+          "type": "repeater"
+        },
+        {
+          "name": "client_logos",
+          "label": "Client logos",
+          "type": "repeater"
+        },
+        {
+          "name": "solutions_heading",
+          "label": "Solutions heading",
+          "type": "text"
+        },
+        {
+          "name": "solutions",
+          "label": "Solutions",
+          "type": "repeater"
+        },
+        {
+          "name": "presence_heading",
+          "label": "Our presence heading",
+          "type": "text"
+        },
+        {
+          "name": "countries",
+          "label": "Countries",
+          "type": "repeater"
+        },
+        {
+          "name": "approach_heading",
+          "label": "Approach heading",
+          "type": "text"
+        },
+        {
+          "name": "approach_steps",
+          "label": "Approach steps",
+          "type": "repeater"
+        },
+        {
+          "name": "benefits_heading",
+          "label": "Benefits heading",
+          "type": "text"
+        },
+        {
+          "name": "benefits",
+          "label": "Benefits",
+          "type": "repeater"
+        },
+        {
+          "name": "enquiry_heading",
+          "label": "Enquiry heading",
+          "type": "text"
+        },
+        {
+          "name": "stats",
+          "label": "Stats",
+          "type": "repeater"
+        },
+        {
+          "name": "faqs",
+          "label": "FAQs",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "NAVBAR"
+        },
+        {
+          "section": "hero",
+          "content": [
+            "hero_heading",
+            "hero_intro",
+            "hero_pills"
+          ]
+        },
+        {
+          "section": "clients",
+          "content": [
+            "client_logos"
+          ]
+        },
+        {
+          "section": "solutions",
+          "content": [
+            "solutions_heading",
+            "solutions"
+          ]
+        },
+        {
+          "section": "presence",
+          "content": [
+            "presence_heading",
+            "countries"
+          ]
+        },
+        {
+          "section": "approach",
+          "content": [
+            "approach_heading",
+            "approach_steps"
+          ]
+        },
+        {
+          "section": "benefits",
+          "content": [
+            "benefits_heading",
+            "benefits"
+          ]
+        },
+        {
+          "section": "enquiry",
+          "content": [
+            "enquiry_heading",
+            "stats"
+          ]
+        },
+        {
+          "section": "faq",
+          "content": [
+            "faqs"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ],
+      "public_template": "/",
+      "public_bindings": {
+        "hero_heading": {
+          "selector": ".hero h1"
+        },
+        "hero_intro": {
+          "selector": ".hero p.lede"
+        },
+        "hero_pills": {
+          "selector": ".hero .pill"
+        },
+        "client_logos": {
+          "selector": ".client-marquee .logo"
+        },
+        "solutions_heading": {
+          "selector": "#solutions h2"
+        },
+        "solutions": {
+          "selector": ".solution-card"
+        },
+        "presence_heading": {
+          "selector": "#presence h2"
+        },
+        "countries": {
+          "selector": ".presence-country"
+        },
+        "approach_heading": {
+          "selector": "#approach h2"
+        },
+        "approach_steps": {
+          "selector": ".approach-step"
+        },
+        "benefits_heading": {
+          "selector": "#benefits h2"
+        },
+        "benefits": {
+          "selector": ".benefit-card"
+        },
+        "enquiry_heading": {
+          "selector": "#enquiry h2"
+        },
+        "stats": {
+          "selector": ".enquiry-stat"
+        },
+        "faqs": {
+          "selector": ".faq-item"
+        }
+      }
+    },
+    {
+      "name": "legal",
+      "label": "Legal",
+      "singleton": false,
+      "table": "legal_pages",
+      "columns": [
+        {
+          "name": "slug",
+          "type": "varchar(200)"
+        },
+        {
+          "name": "title",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "body",
+          "type": "text"
+        },
+        {
+          "name": "noindex",
+          "type": "boolean"
+        },
+        {
+          "name": "seo_title",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "seo_desc",
+          "type": "text"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "slug",
+          "label": "Slug",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "label": "Body",
+          "type": "richtext"
+        },
+        {
+          "name": "noindex",
+          "label": "No-index",
+          "type": "boolean"
+        },
+        {
+          "name": "seo_title",
+          "label": "SEO title",
+          "type": "text"
+        },
+        {
+          "name": "seo_desc",
+          "label": "SEO description",
+          "type": "textarea"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "NAVBAR"
+        },
+        {
+          "section": "legal",
+          "content": [
+            "title",
+            "body"
+          ]
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ],
+      "public_template": "/legal/{slug}/",
+      "public_bindings": {
+        "title": {
+          "selector": ".legal h1"
+        },
+        "body": {
+          "selector": ".legal .legal-body"
+        }
+      }
+    },
+    {
+      "name": "service",
+      "label": "Service",
+      "singleton": false,
+      "table": "services",
+      "columns": [
+        {
+          "name": "slug",
+          "type": "varchar(200)"
+        },
+        {
+          "name": "name",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "menu_label",
+          "type": "varchar(200)"
+        },
+        {
+          "name": "short_desc",
+          "type": "text"
+        },
+        {
+          "name": "full_desc",
+          "type": "text"
+        },
+        {
+          "name": "featured_image",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "card_image",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "benefits",
+          "type": "json"
+        },
+        {
+          "name": "included",
+          "type": "json"
+        },
+        {
+          "name": "process",
+          "type": "json"
+        },
+        {
+          "name": "faqs",
+          "type": "json"
+        },
+        {
+          "name": "seo_title",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "seo_desc",
+          "type": "text"
+        },
+        {
+          "name": "order",
+          "type": "integer"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "slug",
+          "label": "Slug",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "label": "Service name",
+          "type": "text"
+        },
+        {
+          "name": "menu_label",
+          "label": "Menu label",
+          "type": "text"
+        },
+        {
+          "name": "short_desc",
+          "label": "Short description",
+          "type": "textarea"
+        },
+        {
+          "name": "full_desc",
+          "label": "Full description",
+          "type": "textarea"
+        },
+        {
+          "name": "featured_image",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "name": "card_image",
+          "label": "Card image",
+          "type": "image"
+        },
+        {
+          "name": "benefits",
+          "label": "Benefits",
+          "type": "repeater"
+        },
+        {
+          "name": "included",
+          "label": "What's included",
+          "type": "repeater"
+        },
+        {
+          "name": "process",
+          "label": "Process steps",
+          "type": "repeater"
+        },
+        {
+          "name": "faqs",
+          "label": "FAQs",
+          "type": "repeater"
+        },
+        {
+          "name": "seo_title",
+          "label": "SEO title",
+          "type": "text"
+        },
+        {
+          "name": "seo_desc",
+          "label": "SEO description",
+          "type": "textarea"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "number"
+        }
+      ],
+      "sections": [
+        {
+          "section": "header",
+          "chrome": "NAVBAR"
+        },
+        {
+          "section": "hero",
+          "content": [
+            "name",
+            "short_desc",
+            "featured_image"
+          ]
+        },
+        {
+          "section": "overview",
+          "content": [
+            "full_desc"
+          ]
+        },
+        {
+          "section": "highlights",
+          "content": [
+            "benefits"
+          ]
+        },
+        {
+          "section": "included",
+          "content": [
+            "included"
+          ]
+        },
+        {
+          "section": "process",
+          "content": [
+            "process"
+          ]
+        },
+        {
+          "section": "enquiry",
+          "chrome": "ENQUIRY_FORM"
+        },
+        {
+          "section": "footer",
+          "chrome": "FOOTER"
+        }
+      ],
+      "public_template": "/services/{slug}/",
+      "public_bindings": {
+        "name": {
+          "selector": ".service-hero h1"
+        },
+        "short_desc": {
+          "selector": ".service-hero p.lede"
+        },
+        "featured_image": {
+          "selector": ".service-hero img",
+          "attr": "src"
+        },
+        "full_desc": {
+          "selector": ".service-overview"
+        },
+        "benefits": {
+          "selector": ".service-highlight"
+        },
+        "included": {
+          "selector": ".service-included li"
+        },
+        "process": {
+          "selector": ".service-step"
+        }
+      }
+    },
+    {
+      "name": "site_settings",
+      "label": "Site Settings",
+      "singleton": true,
+      "table": "site_settings",
+      "columns": [
+        {
+          "name": "brand_name",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "contact_email",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "contact_phone",
+          "type": "varchar(120)"
+        },
+        {
+          "name": "address",
+          "type": "text"
+        },
+        {
+          "name": "footer_tagline",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "social_links",
+          "type": "json"
+        },
+        {
+          "name": "copyright_text",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "nav_settings",
+          "type": "json"
+        }
+      ],
+      "admin_form": [
+        {
+          "name": "brand_name",
+          "label": "Brand name",
+          "type": "text"
+        },
+        {
+          "name": "contact_email",
+          "label": "Contact email",
+          "type": "text"
+        },
+        {
+          "name": "contact_phone",
+          "label": "Contact phone",
+          "type": "text"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "textarea"
+        },
+        {
+          "name": "footer_tagline",
+          "label": "Footer tagline",
+          "type": "text"
+        },
+        {
+          "name": "social_links",
+          "label": "Social links",
+          "type": "repeater"
+        },
+        {
+          "name": "copyright_text",
+          "label": "Copyright text",
+          "type": "text"
+        },
+        {
+          "name": "nav_settings",
+          "label": "Navigation settings",
+          "type": "repeater"
+        }
+      ],
+      "sections": [
+        {
+          "section": "settings",
+          "content": [
+            "brand_name",
+            "contact_email",
+            "contact_phone",
+            "address",
+            "footer_tagline",
+            "social_links",
+            "copyright_text",
+            "nav_settings"
+          ]
+        }
+      ],
+      "public_template": null,
+      "public_bindings": {
+        "brand_name": {
+          "selector": ".nav-brand",
+          "shared": true
+        },
+        "footer_tagline": {
+          "selector": ".site-footer .tagline",
+          "shared": true
+        },
+        "contact_email": {
+          "selector": ".site-footer a.email",
+          "shared": true
+        },
+        "contact_phone": {
+          "selector": ".site-footer a.phone",
+          "shared": true
+        },
+        "address": {
+          "selector": ".site-footer .address",
+          "shared": true
+        },
+        "social_links": {
+          "selector": ".site-footer .social a",
+          "shared": true
+        },
+        "copyright_text": {
+          "selector": ".site-footer .copyright",
+          "shared": true
+        }
+      }
+    }
+  ]
+}

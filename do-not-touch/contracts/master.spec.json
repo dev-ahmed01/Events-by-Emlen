@@ -1,0 +1,22 @@
+{
+  "spec_version": 1,
+  "site": {
+    "brand": "Events by Emlen",
+    "domain": "eventsbyemlen.com",
+    "robots_policy": "noindex, nofollow",
+    "lead_endpoint": "/api/public/enquiries/"
+  },
+  "chrome": {
+    "NAVBAR": { "source": "static/navigation", "shared": true },
+    "FOOTER": { "source": "static/footer", "shared": true },
+    "ENQUIRY_FORM": { "source": "static/forms", "shared": true },
+    "MINIMAL_HEADER": { "source": "static/navigation", "variant": "minimal", "shared": true }
+  },
+  "field_types": [
+    "text", "textarea", "richtext", "number", "boolean",
+    "select", "image", "datetime", "repeater"
+  ],
+  "modules_manifest": "function/modules.manifest.json",
+  "approved_root": "public",
+  "build_entry": "tools/build.py"
+}

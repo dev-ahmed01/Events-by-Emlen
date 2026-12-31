@@ -1,0 +1,10 @@
+{
+  "pages": [
+    { "key": "home",    "module": "home",    "route": "/",                      "source": "pages/static/home" },
+    { "key": "about",   "module": "about",   "route": "/about/",                "source": "pages/static/about" },
+    { "key": "enquiry", "module": "enquiry", "route": "/contact/",              "source": "pages/static/enquiry" },
+    { "key": "service", "module": "service", "route": "/services/{slug}/",      "source": "pages/dynamic/service", "multiplies": true },
+    { "key": "legal",   "module": "legal",   "route": "/legal/{slug}/",         "source": "pages/static/legal",    "multiplies": true },
+    { "key": "event",   "module": "event",   "route": "/upcoming-events/{slug}/","source": "pages/dynamic/event",  "multiplies": true }
+  ]
+}

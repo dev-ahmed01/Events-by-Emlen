@@ -28,3 +28,7 @@ prisma/*.db
 
 # generated / runtime
 /public/uploads
+
+# Python
+__pycache__/
+*.pyc
