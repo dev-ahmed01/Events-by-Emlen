@@ -7,16 +7,18 @@ editable fields from the database, so the page keeps its design while its
 content comes from Postgres. Routes/slugs without a master (e.g. a brand-new
 row added in 1Panel) fall back to a minimal semantic render.
 """
+import json
 from html import escape
 from pathlib import Path
-
-from bs4 import BeautifulSoup
 
 from .config import BRAND, ROBOTS, SITE_URL
 from .manifest import get_module
 from . import content as content_read
 
 PAGES = Path(__file__).resolve().parents[3] / "do-not-touch" / "source" / "pages"
+
+# Columns that are never page content.
+_META_COLS = {"id", "singleton", "slug", "created_at", "updated_at"}
 
 # Where each module's master lives (singletons: fixed; multi: by slug).
 _SINGLETON_MASTER = {
@@ -44,23 +46,76 @@ def master_path(module: str, slug: str | None) -> Path | None:
     return p if (p and p.exists()) else None
 
 
-def _inject(html: str, module: str, row: dict) -> str:
-    """Layer the database content onto the approved master. Conservative: only
-    well-defined fields are injected so the design is never damaged."""
-    soup = BeautifulSoup(html, "lxml")
+# Client-side hook: applies DB content to [data-ebe] elements AFTER React
+# hydrates, so the design's interactions keep working and React does not fight
+# the override (static sections do not re-render once hydrated).
+_LIVE_JS = """
+(function(){
+  var C=window.__EBE__||{};
+  function one(el,v){
+    var attr=el.getAttribute('data-ebe-attr');
+    if(attr){el.setAttribute(attr,v);return;}
+    if(typeof v==='object'){return;}
+    if(el.hasAttribute('data-ebe-html')){ if(el.innerHTML!==String(v)) el.innerHTML=v; return; }
+    if(el.textContent!==String(v)) el.textContent=v;
+  }
+  function apply(){
+    document.querySelectorAll('[data-ebe]').forEach(function(el){
+      var k=el.getAttribute('data-ebe');
+      if(C[k]!=null) one(el,C[k]);
+    });
+  }
+  // Apply only AFTER React has hydrated, so the server HTML (design defaults)
+  // hydrates cleanly first and an override that differs from the master never
+  // races the hydration commit (which would throw React #418). We wait for the
+  // browser to go idle after load (requestIdleCallback lands past hydration),
+  // then re-apply a couple of times to catch any late re-render.
+  function go(){ apply(); setTimeout(apply,600); setTimeout(apply,1600); }
+  function run(){
+    if('requestIdleCallback' in window) requestIdleCallback(go,{timeout:1500});
+    else setTimeout(go,800);
+  }
+  if(document.readyState==='complete') run();
+  else window.addEventListener('load',run);
+})();
+"""
 
-    headline = _HEADLINE_FIELD.get(module)
-    if headline and row.get(headline):
-        h1 = soup.find("h1")
-        if h1:
-            h1.clear()
-            h1.append(str(row[headline]))
 
-    return str(soup)
+def static_master(name: str) -> Path | None:
+    """A listing/index master that is served as-is (no single DB row)."""
+    p = PAGES / "static" / name / "index.html"
+    return p if p.exists() else None
+
+
+def from_static(path: Path) -> str:
+    """Serve a master unchanged, with an empty live payload so [data-ebe] hooks
+    added later still bind. Keeps hydration clean."""
+    html = path.read_text(encoding="utf-8")
+    script = f'<script id="ebe-live">window.__EBE__={{}};{_LIVE_JS}</script>'
+    marker = "</body>"
+    if marker in html:
+        return html.replace(marker, script + marker, 1)
+    return html + script
+
+
+def _content_json(module: str, row: dict) -> str:
+    module_def = get_module(module)
+    cols = {c["name"] for c in module_def["columns"]} if module_def else set(row.keys())
+    data = {k: v for k, v in (row or {}).items()
+            if k in cols and k not in _META_COLS and v is not None}
+    return json.dumps(data, default=str)
 
 
 def from_master(path: Path, module: str, row: dict) -> str:
-    return _inject(path.read_text(encoding="utf-8"), module, row)
+    """Serve the approved master unchanged (so hydration matches) and append a
+    small script that layers the DB content on after hydration."""
+    html = path.read_text(encoding="utf-8")
+    payload = _content_json(module, row or {})
+    script = (f'<script id="ebe-live">window.__EBE__={payload};{_LIVE_JS}</script>')
+    marker = "</body>"
+    if marker in html:
+        return html.replace(marker, script + marker, 1)
+    return html + script
 
 
 # ------------------------------------------------------- minimal fallback render

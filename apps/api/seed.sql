@@ -7,11 +7,10 @@ VALUES ('Events by Emlen', 'hello@eventsbyemlen.com',
         'Copyright © 2026 Events by Emlen | Emlen Global Limited registered in England and Wales No. 17652903')
 ON CONFLICT (singleton) DO NOTHING;
 
-INSERT INTO home_pages (hero_heading, hero_intro, hero_pills, solutions_heading, presence_heading)
-VALUES ('Corporate events, fully managed — across 7 countries.',
-        'Your outsourced events partner: we plan, produce and run business events end to end.',
-        '["End-to-end delivery", "7+ countries", "10+ years"]'::jsonb,
-        'What we deliver', 'Our presence')
+-- Fields left NULL fall back to the approved design default; set a field to
+-- override it. hero_intro here demonstrates a live edit from the database.
+INSERT INTO home_pages (hero_intro)
+VALUES ('Edited from the database — your outsourced events partner across 7 countries, end to end.')
 ON CONFLICT (singleton) DO NOTHING;
 
 INSERT INTO about_pages (hero_heading, services_heading)

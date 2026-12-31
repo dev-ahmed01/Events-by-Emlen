@@ -18,7 +18,9 @@ from . import db, render
 from .config import BRAND
 from .manifest import manifest
 
-PUBLIC = Path(__file__).resolve().parents[3] / "public"
+REPO = Path(__file__).resolve().parents[3]
+PUBLIC = REPO / "public"
+WEBROOT = REPO / "apps" / "api" / "webroot"
 
 
 @asynccontextmanager
@@ -31,10 +33,21 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title=f"{BRAND} — thin server", lifespan=lifespan)
 
 
+@app.middleware("http")
+async def _rsc_prefetch(request: Request, call_next):
+    # Next's <Link> prefetches the React-Flight payload of each route
+    # (…?_rsc=…). The thin server has no RSC endpoint, so answer 204: Next then
+    # falls back to a normal full-page navigation, which we serve as a master.
+    if "_rsc" in request.query_params or request.headers.get("rsc") == "1":
+        return Response(status_code=204)
+    return await call_next(request)
+
+
 # --------------------------------------------------------------- static assets
-# Compiled CSS/JS/fonts captured from the approved build.
-if (PUBLIC / "_next" / "static").exists():
-    app.mount("/_next/static", StaticFiles(directory=PUBLIC / "_next" / "static"), name="next-static")
+# Compiled CSS/fonts/media captured from the approved build (served from the
+# webroot, since Next reserves /_next inside public/).
+if (WEBROOT / "_next" / "static").exists():
+    app.mount("/_next/static", StaticFiles(directory=WEBROOT / "_next" / "static"), name="next-static")
 if (PUBLIC / "images").exists():
     app.mount("/images", StaticFiles(directory=PUBLIC / "images"), name="images")
 
@@ -121,6 +134,22 @@ def about():
 @app.get("/contact/", response_class=HTMLResponse)
 def contact():
     return _singleton("enquiry")
+
+
+@app.get("/services/", response_class=HTMLResponse)
+def services_index():
+    path = render.static_master("services-index")
+    if path:
+        return HTMLResponse(render.from_static(path))
+    return HTMLResponse(render.not_found(), status_code=404)
+
+
+@app.get("/upcoming-events/", response_class=HTMLResponse)
+def upcoming_index():
+    path = render.static_master("upcoming")
+    if path:
+        return HTMLResponse(render.from_static(path))
+    return HTMLResponse(render.not_found(), status_code=404)
 
 
 @app.get("/services/{slug}/", response_class=HTMLResponse)

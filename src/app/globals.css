@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Do not scan generated/captured output for utility classes. The thin-server
+   design masters under do-not-touch/ and the compiled assets under
+   apps/api/webroot/ contain framework payloads that corrupt class detection. */
+@source not "../../do-not-touch/**/*";
+@source not "../../apps/api/webroot/**/*";
+
 /*
   EmlenEventsDesignSystem
   Tokens derived from inspecting workspacebyemlen.co.uk computed styles.

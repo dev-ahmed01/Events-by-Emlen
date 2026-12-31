@@ -46,17 +46,10 @@ def fetch(url: str) -> str:
 
 
 def to_master(html: str) -> str:
-    """Strip JS (hydration + flight payload), keep CSS, fonts and JSON-LD."""
-    soup = BeautifulSoup(html, "lxml")
-    for tag in soup.find_all("script"):
-        if tag.get("type") == "application/ld+json":
-            continue
-        tag.decompose()
-    # Preload hints for the stripped chunks are now dead weight.
-    for tag in soup.find_all("link", rel=lambda v: v and "preload" in v):
-        if (tag.get("as") == "script") or ("/chunks/" in (tag.get("href") or "")):
-            tag.decompose()
-    return str(soup)
+    """Keep the full approved page, React hydration included, so every
+    interaction (mega-menu, FAQ, benefit stack, animations) works. The thin
+    server layers live DB content on after hydration via data-ebe hooks."""
+    return html
 
 
 def main():
@@ -73,14 +66,15 @@ def main():
         built += 1
         print(f"  [master] {rel}")
 
-    # Self-contained assets for the thin server.
+    # Self-contained assets for the thin server. These live under the server
+    # webroot (NOT public/, which Next reserves /_next inside of).
     static_src = ROOT / ".next" / "static"
-    static_dst = PUBLIC / "_next" / "static"
+    static_dst = ROOT / "apps" / "api" / "webroot" / "_next" / "static"
     if static_src.exists():
         if static_dst.exists():
             shutil.rmtree(static_dst)
         shutil.copytree(static_src, static_dst)
-        print(f"  [assets] copied .next/static -> public/_next/static")
+        print(f"  [assets] copied .next/static -> apps/api/webroot/_next/static")
     else:
         print("  [warn] .next/static not found — run `npm run build` first")
 
