@@ -40,7 +40,7 @@ describe("home visual regression contracts", () => {
     expect(css).toContain(".ee-bn-track{position:relative;");
     expect(css).toContain(".ee-bn-pin{position:sticky;");
     expect(css).toContain(".ee-bn-stage{position:relative;");
-    expect(css).toContain("perspective:1800px");
+    expect(css).toContain(".ee-bn-stage{position:relative;height:min(60vh,452px);perspective:1250px;}");
     expect(css).toContain("@media(max-width:860px)");
   });
 });
