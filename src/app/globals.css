@@ -888,18 +888,17 @@
  * 2-col checklist and a photo) flips up and away to reveal the next beneath.
  * A scroll handler sets each card's rotateX. On small screens it degrades to a
  * plain stacked list. Used by Home, All Services and every service page. */
-/* Benefits: WE's compact overlapping card-stack, with a full 360-degree entrance
-   for each new card. The first header stays visible and later cards land 56px apart. */
+/* Benefits: one clean full-size card. Every new card spins once ABOVE
+   the previous surface, landing in exactly the same footprint. */
 .ee-bn-track{position:relative;height:calc(100vh * var(--n,4));}
 .ee-bn-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:84px 0 26px;overflow:hidden;}
 .ee-bn-pininner{width:100%;}
 .ee-bn-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:20px;}
 .ee-bn-kicker{margin:0 0 8px;color:#ed2024;}
 .ee-bn-h2{margin:0;max-width:23ch;font:700 clamp(27px,3vw,42px)/1.07 var(--font-heading);letter-spacing:-.04em;color:#161616;}
-.ee-bn-stage{position:relative;height:min(62vh,480px);perspective:2200px;transform-style:preserve-3d;}
-.ee-bn-card{position:absolute;top:0;left:0;right:0;height:var(--ee-bn-card-height,310px);
- border-radius:24px;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform;
- --ac:#ed2024;filter:drop-shadow(0 8px 15px rgba(70,38,22,.09));}
+.ee-bn-stage{position:relative;height:min(50vh,420px);perspective:2200px;transform-style:preserve-3d;isolation:isolate;}
+.ee-bn-card{position:absolute;inset:0;height:100%;border-radius:24px;
+ transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform;--ac:#ed2024;}
 .ee-bn-card.is-yellow{--ac:#ffb900;}
 .ee-bn-face{position:absolute;inset:0;overflow:hidden;border-radius:24px;
  -webkit-backface-visibility:hidden;backface-visibility:hidden;}
@@ -934,7 +933,7 @@
  .ee-bn-pin{position:static;height:auto;display:block;overflow:visible;padding:46px 0;}
  .ee-bn-stage{height:auto;perspective:none;display:flex;flex-direction:column;gap:16px;}
  .ee-bn-card{position:relative;inset:auto;visibility:visible!important;opacity:1!important;
-   transform:none!important;height:auto;filter:none;will-change:auto;}
+   transform:none!important;height:auto;will-change:auto;}
  .ee-bn-face{position:relative;inset:auto;}
  .ee-bn-front{height:auto;}
  .ee-bn-back{display:none;}
@@ -953,7 +952,7 @@
  .ee-bn-track{height:auto;}
  .ee-bn-pin{position:static;height:auto;display:block;overflow:visible;padding:46px 0;}
  .ee-bn-stage{height:auto;perspective:none;display:flex;flex-direction:column;gap:16px;}
- .ee-bn-card{position:relative;visibility:visible!important;opacity:1!important;transform:none!important;height:auto;filter:none;}
+ .ee-bn-card{position:relative;visibility:visible!important;opacity:1!important;transform:none!important;height:auto;}
  .ee-bn-face{position:relative;}
  .ee-bn-front{height:auto;}
  .ee-bn-back{display:none;}

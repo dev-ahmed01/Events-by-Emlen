@@ -3,15 +3,9 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { Button } from "@/elements/Button";
+import { benefitStackFrames } from "./stackMotion";
 
-/**
- * WE "Benefits" design. A pinned, scroll-driven 3D flip sequence that mirrors
- * Workspace by Emlen's own benefits section. The header pins while the cards
- * flip through on the X axis, one per scroll step: the top card flips up and
- * away to reveal the next card (already flat) beneath it. A scroll handler maps
- * scroll progress through the tall track to each card's rotateX. On small
- * screens the pin is dropped and the cards render as a plain stacked list.
- */
+/** WE-style benefits, shown as one full card at a time during a 360° overlay. */
 const BENEFITS = [
   {
     tone: "red",
@@ -49,118 +43,78 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
 
 
   useEffect(() => {
-    const track = trackRef.current;
-    const stage = stageRef.current;
-    if (!track || !stage) return;
-    const cards = Array.from(stage.querySelectorAll<HTMLElement>(".ee-bn-card"));
-    const n = cards.length;
-    const isCompact = window.matchMedia("(max-width: 900px), (max-height: 479px)");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-    const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
-    // Match Workspace by Emlen's full-circle incoming card flip, title-strip stack,
-    // stagger, dwell and deceleration, without adding GSAP to this React site.
-    const hold = 0.2;
-    const step = 0.55;
-    const span = step * (n - 1) / (step * (n - 1) + hold);
-    let stageHeight = 0;
-    let strip = 56;
-    let initialTop = 0;
-    let target = 0;
-    let current = 0;
-    let frame = 0;
-    let lastFrame = 0;
+    const track=trackRef.current,stage=stageRef.current;
+    if(!track||!stage)return;
+    const cards=Array.from(stage.querySelectorAll<HTMLElement>(".ee-bn-card"));
+    const n=cards.length;
+    if(!n)return;
+    const compact=window.matchMedia("(max-width: 900px), (max-height: 479px)");
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const clamp=(v:number,a:number,b:number)=>Math.min(b,Math.max(a,v));
+    const hold=.2,step=.55,span=step*(n-1)/(step*(n-1)+hold);
+    let target=0,current=0,frame=0,lastFrame=0;
 
-    const reset = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      stage.style.removeProperty("--ee-bn-card-height");
-      cards.forEach((card) => {
-        card.style.removeProperty("transform");
-        card.style.removeProperty("opacity");
-        card.style.removeProperty("visibility");
-        card.style.removeProperty("z-index");
-        card.style.removeProperty("pointer-events");
-        card.style.removeProperty("--ee-bn-bar");
+    const reset=()=>{
+      if(frame)cancelAnimationFrame(frame);
+      frame=0;
+      cards.forEach(card=>{
+        for(const property of ["transform","opacity","visibility","z-index","pointer-events"])
+          card.style.removeProperty(property);
       });
     };
 
-    const paint = (progress: number) => {
-      cards.forEach((card, i) => {
-        const part = i === 0 ? 1 : clamp(progress - (i - 1), 0, 1);
-        if (i > 0 && part <= 0.0005) {
-          card.style.visibility = "hidden";
-          card.style.opacity = "0";
-          card.style.pointerEvents = "none";
-          return;
-        }
-        const eased = ease(part);
-        const rest = initialTop + i * strip;
-        const travel = Math.max(110, stageHeight * 0.5 - rest);
-        const lift = Math.sin(Math.PI * eased);
-        const rotation = -360 * (1 - eased); // complete WE-style 360° X-axis spin
-        card.style.visibility = "visible";
-        card.style.zIndex = String(i + 1);
-        card.style.opacity = String(i === 0 ? 1 : clamp(part / 0.18, 0, 1));
-        card.style.transform = `translate3d(0,${rest + (1 - eased) * travel}px,0) rotateX(${rotation}deg) scale(${1 + lift * 0.035})`;
-        card.style.setProperty("--ee-bn-bar", String(i === 0 ? 1 : clamp((part - 0.35) / 0.4, 0, 1)));
-        card.style.pointerEvents = Math.round(progress) === i ? "auto" : "none";
+    const paint=(position:number)=>{
+      const poses=benefitStackFrames(position,n);
+      cards.forEach((card,i)=>{
+        const pose=poses[i];
+        card.style.visibility=pose.visible?"visible":"hidden";
+        card.style.pointerEvents=pose.interactive?"auto":"none";
+        card.style.opacity=String(pose.opacity);
+        card.style.zIndex=String(pose.layer);
+        // Both cards occupy the SAME footprint. The new card spins over the
+        // previous one with a positive Z lift, never into the previous text.
+        card.style.transform=`translate3d(0,${pose.y}px,${pose.z}px) rotateX(${pose.rotation}deg) scale(${pose.scale})`;
       });
     };
 
-    const measure = () => {
-      if (isCompact.matches || reduceMotion.matches) {
-        reset();
-        return;
-      }
-      strip = cards[0]?.querySelector(".ee-bn-strip")?.getBoundingClientRect().height || 56;
-      stageHeight = stage.clientHeight;
-      const height = Math.round(clamp(stageHeight - (n - 1) * strip, 250, 480));
-      stage.style.setProperty("--ee-bn-card-height", `${height}px`);
-      initialTop = Math.max(0, Math.round((stageHeight - (height + (n - 1) * strip)) * 0.35));
+    const tick=(time:number)=>{
+      frame=0;
+      const elapsed=lastFrame?Math.min(time-lastFrame,50):16;
+      lastFrame=time;
+      const distance=target-current;
+      current=Math.abs(distance)<.0004?target:current+distance*(1-Math.exp(-elapsed/1000*6));
+      paint(current);
+      if(Math.abs(target-current)>.0004)frame=requestAnimationFrame(tick);
+    };
+
+    const readScroll=()=>{
+      if(compact.matches||reduced.matches)return;
+      const range=track.offsetHeight-window.innerHeight;
+      const fraction=range>0?clamp(-track.getBoundingClientRect().top/range,0,1):0;
+      const q=clamp(fraction/span,0,1)*(n-1),k=Math.floor(q);
+      target=k>=n-1?n-1:k+clamp((q-k-.03)/.94,0,1);
+      if(!frame){lastFrame=0;frame=requestAnimationFrame(tick);}
+    };
+
+    const updateMode=()=>{
+      if(compact.matches||reduced.matches){reset();return;}
       readScroll();
-      current = target;
+      current=target;
       paint(current);
     };
-
-    const tick = (time: number) => {
-      frame = 0;
-      const elapsed = lastFrame ? Math.min(time - lastFrame, 50) : 16;
-      lastFrame = time;
-      const delta = target - current;
-      current = Math.abs(delta) < 0.0004 ? target : current + delta * (1 - Math.exp(-(elapsed / 1000) * 4.2));
-      paint(current);
-      if (Math.abs(target - current) > 0.0004) frame = requestAnimationFrame(tick);
-    };
-
-    function readScroll() {
-      if (isCompact.matches || reduceMotion.matches) return;
-      const available = track!.offsetHeight - window.innerHeight;
-      const fraction = available > 0 ? clamp(-track!.getBoundingClientRect().top / available, 0, 1) : 0;
-      const q = clamp(fraction / span, 0, 1) * (n - 1);
-      const k = Math.floor(q);
-      target = k >= n - 1 ? n - 1 : k + clamp((q - k - 0.03) / 0.94, 0, 1);
-      if (!frame) {
-        lastFrame = 0;
-        frame = requestAnimationFrame(tick);
-      }
-    }
-
-    const handleMode = () => measure();
-    measure();
-    window.addEventListener("scroll", readScroll, { passive: true });
-    window.addEventListener("resize", measure);
-    isCompact.addEventListener("change", handleMode);
-    reduceMotion.addEventListener("change", handleMode);
-    return () => {
-      window.removeEventListener("scroll", readScroll);
-      window.removeEventListener("resize", measure);
-      isCompact.removeEventListener("change", handleMode);
-      reduceMotion.removeEventListener("change", handleMode);
+    updateMode();
+    window.addEventListener("scroll",readScroll,{passive:true});
+    window.addEventListener("resize",updateMode);
+    compact.addEventListener("change",updateMode);
+    reduced.addEventListener("change",updateMode);
+    return ()=>{
+      window.removeEventListener("scroll",readScroll);
+      window.removeEventListener("resize",updateMode);
+      compact.removeEventListener("change",updateMode);
+      reduced.removeEventListener("change",updateMode);
       reset();
     };
   }, []);
-
 
   return (
     <section id="why-different" className="ee-bn-section bg-[#fffaf7]" style={{ "--n": BENEFITS.length } as CSSProperties}>
@@ -182,7 +136,7 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
                 <article
                   key={benefit.title}
                   className={"ee-bn-card " + (benefit.tone === "yellow" ? "is-yellow" : "is-red")}
-                  style={{ zIndex: i + 1, visibility: i === 0 ? "visible" : "hidden" }}
+                  style={{ zIndex: i === 0 ? 1 : 0, visibility: i === 0 ? "visible" : "hidden" }}
                 >
                   <div className="ee-bn-face ee-bn-front">
                     <span className="ee-bn-bar" aria-hidden="true" />
