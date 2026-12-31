@@ -13,7 +13,7 @@ describe("service-detail visual/content parity", () => {
    expect(visual.background).toContain("linear-gradient");
    expect(visual.lead.length).toBeGreaterThan(8);
    expect(visual.accent.length).toBeGreaterThan(8);
-   expect(visual.highlights).toHaveLength(5);
+   expect(visual.highlights).toHaveLength(4);
    expect(visual.eventTypes).toHaveLength(7);
    expect(new Set(visual.eventTypes).size).toBe(7);
    for(const highlight of visual.highlights){

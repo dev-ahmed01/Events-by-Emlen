@@ -75,13 +75,73 @@ function banquetTable(cx: number): ReactNode {
  );
 }
 
+
+/** Draw the room itself, not merely an isolated event icon:
+ * architectural window frames, panelled walls, lighting and furniture details.
+ * The fine 1.85px WE-style outlines remain native vector paths at every size.
+ */
+function ArchitecturalSetting({slug,side}:{slug:string;side:"left"|"right"}):ReactNode {
+ const left=side==="left";
+ const isStage=slug==="award-shows"||slug==="business-launch";
+ const isTravel=slug==="international-tours-delegations";
+ return <g>
+  <g opacity=".52" strokeWidth="1.45">
+   {isStage?<>
+    <path d="M16 209V38H394V209 M40 38V209 M372 38V209 M40 62H372"/>
+    <path d="M52 79L73 126M350 79L330 126 M52 197L66 141M357 197L343 141" />
+    <path d="M43 215H378" />
+   </>:isTravel?<>
+    <path d="M8 211V37H397V211 M14 64H391M150 64V211 M269 64V211"/>
+    <path d="M17 208L122 70 M272 208L367 70" opacity=".6"/>
+    <path d="M8 221H397"/>
+   </>:<>
+    <path d="M12 215V39H395V215 M12 39H395 M37 39V214 M187 39V214 M215 39V214 M370 39V214"/>
+    <path d="M37 87H187 M215 87H370 M37 138H187 M215 138H370"/>
+    <path d="M8 215H401" />
+   </>}
+  </g>
+  <g opacity=".75">
+   <path d="M352 213H388L383 229H357Z M370 212V139"/>
+   <path d="M370 201Q388 185 397 173Q380 170 370 201 M370 193Q351 181 343 166Q359 170 370 193 M370 179Q382 164 382 147Q367 153 370 179 M370 164Q358 145 361 132Q373 141 370 164"/>
+   <path d="M370 169L390 176 M370 192L351 172" opacity=".55"/>
+  </g>
+  {left?
+   <g opacity=".65">
+    <path d="M20 212H64V185Q62 174 53 174H33Q24 174 20 185Z M20 199H64 M26 212V222 M59 212V222"/>
+    <path d="M32 174V163M53 174V163 M24 164H63" />
+   </g>:
+   <g opacity=".66">
+    <path d="M49 213H94V193Q94 180 84 180H59Q49 180 49 193Z M49 203H94 M55 213V224M87 213V224"/>
+    <path d="M57 180V168M86 180V168 M51 168H95" />
+   </g>}
+  <path stroke="#ffb900" strokeWidth="2.2" d={left?"M114 39V88M103 91H125":"M284 39V80M273 83H295"}/>
+  <g opacity=".66">
+   <path d={left?"M114 39V79 M95 93Q95 81 114 81Q133 81 133 93Z":"M284 39V71 M265 84Q265 72 284 72Q303 72 303 84Z"}/>
+  </g>
+ </g>;
+}
+
+function executiveLounge():ReactNode {
+ return <>
+  <path d="M76 208V154Q76 136 95 136H270Q288 136 288 154V208 M76 164Q182 149 288 164"/>
+  <path d="M82 188H282V210H82Z M95 210V222 M273 210V222" />
+  <path d="M107 136V103H256V136 M112 111H252" opacity=".47"/>
+  <ellipse cx="315" cy="200" rx="43" ry="12"/><path d="M315 212V231 M286 231H344"/>
+  <path d="M303 195L308 174H321L327 195" stroke={RED}/>
+  <path d="M320 174V165 M300 181H330" />
+  <path d="M144 138V121 M133 121H155 M198 140V120 M184 120H210" opacity=".6"/>
+  <path d="M140 121Q140 111 149 111Q157 111 157 121M184 120Q184 110 195 110Q205 110 205 120" opacity=".6"/>
+ </>;
+}
+
+
 function scene(slug: string, side: "left" | "right"): ReactNode {
  const L = side === "left";
  switch (slug) {
   case "cxo-meetups":
    // A refined round banquet table — dressed with a cloth, place settings,
    // a floral centrepiece and seated guests — one setting on each side.
-   return banquetTable(L ? 158 : 252);
+   return L ? banquetTable(158) : executiveLounge();
   case "business-networking":
    return L ? (
     <>
@@ -177,12 +237,13 @@ function scene(slug: string, side: "left" | "right"): ReactNode {
 }
 
 export function ServiceIllustration({ slug, side }: { slug: string; side: "left" | "right" }) {
- const base = { fill: "none", stroke: "#a99e95", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+ const base = { fill: "none", stroke: "#65605d", strokeWidth: 1.85, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
  return (
   <svg className={side === "left" ? "ee-service-art ee-service-art-left" : "ee-service-art ee-service-art-right"}
-   viewBox="0 0 410 240" aria-hidden="true" focusable="false">
+   viewBox="0 0 410 240" preserveAspectRatio={side === "left" ? "xMinYMax meet" : "xMaxYMax meet"} aria-hidden="true" focusable="false">
    <g {...base}>
-    <path d="M5 217 H404" opacity=".5"/>
+    <ArchitecturalSetting slug={slug} side={side}/>
+    <path d="M5 217 H404" opacity=".35"/>
     {scene(slug, side)}
    </g>
   </svg>

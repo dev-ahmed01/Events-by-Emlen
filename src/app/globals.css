@@ -774,43 +774,54 @@
 }
 
 
-/* ── Shared service-detail template: derived from WE solution hero/cards ─── */
+/* Service-detail heroes: sharp, furnished, WE-inspired architectural line scenes.
+   The red service label is plain text, with no glass capsule or decorative dot. */
 .ee-service-detail-hero{min-height:0;color:#161616;}
-.ee-service-detail-hero::after{
- content:"";position:absolute;inset:auto -12% -35% -12%;height:470px;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse at center,rgba(255,255,255,.84),transparent 73%);
+.ee-service-detail-hero::before{
+ content:"";position:absolute;top:170px;left:-410px;width:620px;height:620px;
+ border:1px solid rgba(237,32,36,.075);border-radius:50%;pointer-events:none;
 }
-.ee-service-ambient{position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(60% 52% at 50% 44%,rgba(255,255,255,.72),transparent 70%),
-            radial-gradient(42% 38% at 50% 40%,rgba(237,32,36,.07),transparent 72%);}
-.ee-service-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 auto;
- padding:8px 17px;border:1px solid rgba(237,32,36,.22);border-radius:999px;
- background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
- font:700 12px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#ED2024;
- box-shadow:0 3px 12px rgba(237,32,36,.08);}
-.ee-service-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#ED2024;}
-.ee-service-detail-heading{font-size:clamp(39px,4.25vw,61px);max-width:1030px;text-wrap:balance;}
-.ee-service-art{position:absolute;z-index:-1;bottom:150px;width:clamp(290px,35vw,530px);height:auto;opacity:.52;pointer-events:none;}
-.ee-service-art-left{left:-40px;}
-.ee-service-art-right{right:-40px;transform:scaleX(-1);}
+.ee-service-detail-hero::after{
+ content:"";position:absolute;right:-240px;top:150px;width:440px;height:440px;
+ border:1px solid rgba(255,185,0,.23);border-radius:50%;pointer-events:none;
+}
+.ee-service-ambient{
+ position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse 42% 42% at 50% 40%,rgba(255,255,255,.70),transparent 74%);
+}
+.ee-service-eyebrow{
+ display:block;margin:0 auto;padding:0;background:none;border:0;border-radius:0;
+ box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ font:700 13px/1.4 var(--font-body);letter-spacing:.16em;
+ text-transform:uppercase;color:#ed2024;
+}
+.ee-service-eyebrow::before{display:none;content:none;}
+.ee-service-detail-heading{
+ font-size:clamp(40px,4.3vw,62px);max-width:1030px;text-wrap:balance;
+}
+.ee-service-art{
+ position:absolute;z-index:1;bottom:255px;width:clamp(355px,36vw,550px);
+ height:auto;opacity:.71;pointer-events:none;overflow:visible;
+}
+.ee-service-art-left{left:-45px;}
+.ee-service-art-right{right:-45px;transform:none;}
+.ee-service-detail-hero>.container-emlen{position:relative;z-index:3;}
 .ee-service-detail-hero .ee-highlight-card{position:relative;isolation:isolate;overflow:hidden;}
-.ee-service-detail-hero .ee-highlight-scroll-control:hover{background:#f7ece6;}
-/* Exact WE proportions are inherited: 40px card radius, 24px gap,
-   226px minimum height, 21px highlight title, quadrant red hover. */
 @media(min-width:1101px){.ee-service-detail-hero .ee-highlight-region{max-width:none;}}
-@media(max-width:900px){
- .ee-service-art{width:320px;opacity:.26;bottom:120px;}
- .ee-service-art-left{left:-150px;}
- .ee-service-art-right{right:-150px;}
+@media(max-width:1100px){
+ .ee-service-art{width:380px;bottom:252px;opacity:.52;}
+ .ee-service-art-left{left:-160px;}
+ .ee-service-art-right{right:-160px;}
 }
 @media(max-width:640px){
- .ee-service-detail-hero>.container-emlen{min-height:650px;padding-top:128px;padding-bottom:25px;}
+ .ee-service-detail-hero>.container-emlen{min-height:620px;padding-top:128px;padding-bottom:25px;}
  .ee-service-detail-heading{font-size:clamp(34px,9.4vw,46px);}
- .ee-service-art{bottom:150px;width:235px;opacity:.18;}
- .ee-service-art-left{left:-140px;}
- .ee-service-art-right{right:-140px;}
+ .ee-service-art{bottom:165px;width:280px;opacity:.23;}
+ .ee-service-art-left{left:-195px;}
+ .ee-service-art-right{right:-195px;}
 }
 
+/* Remaining page sections (highlights, steps and services) keep their markup. */
 /* Event-format photos follow WE's location/type mosaic. Every tile is the
    same size so every label pill shares one identical design. */
 .ee-event-format-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;}
