@@ -40,10 +40,12 @@ describe("home visual regression contracts", () => {
     expect(css).toContain(".ee-bn-track{position:relative;");
     expect(css).toContain(".ee-bn-pin{position:sticky;");
     expect(css).toContain(".ee-bn-stage{position:relative;");
-    expect(css).toContain(".ee-bn-stage{position:relative;height:min(62vh,480px);perspective:2200px;");
+    expect(css).toContain(".ee-bn-stage{position:relative;height:min(50vh,420px);perspective:2200px;");
     expect(css).toContain(".ee-bn-back{display:flex;");
-    expect(why).toContain("const rotation = -360 * (1 - eased)");
-    expect(why).toContain("Math.sin(Math.PI * eased)");
+    expect(why).toContain("benefitStackFrames(position,n)");
+    expect(why).toContain("pose.layer");
+    expect(why).toContain("pose.z");
+    expect(css).toContain(".ee-bn-card{position:absolute;inset:0;height:100%");
     expect(why).toContain('className="ee-bn-face ee-bn-front"');
     expect(why).toContain('className="ee-bn-face ee-bn-back"');
     expect(css).toContain("@media(max-width:900px), (max-height:479px)");
