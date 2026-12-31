@@ -1016,3 +1016,37 @@
   }
 }
 
+
+
+/* Approved CXO reference: two full architectural compositions in the outer
+   gutters. Preserve the hero typography, actions and WE highlight system.
+   Deliberately apply only to CXO; all other services retain their own art. */
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art{
+ width:clamp(440px,39vw,600px);
+ height:auto;
+ max-height:none;
+ bottom:260px;
+ opacity:.27;
+ -webkit-mask-image:none;
+ mask-image:none;
+}
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art-left{left:-20px;}
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art-right{right:-20px;}
+.ee-service-detail-hero[data-service="cxo-meetups"] a[href="#lead-magnet"]{
+ border-color:#59534f;
+ border-width:1px;
+}
+@media(max-width:1100px){
+ .ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art{
+  width:370px;bottom:210px;opacity:.2;
+ }
+ .ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art-left{left:-150px;}
+ .ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art-right{right:-150px;}
+}
+@media(max-width:640px){
+ .ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art{
+  width:280px;bottom:166px;opacity:.12;
+ }
+ .ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art-left{left:-195px;}
+ .ee-service-detail-hero[data-service="cxo-meetups"] .ee-service-art-right{right:-195px;}
+}
