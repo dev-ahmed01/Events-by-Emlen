@@ -1,13 +1,15 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { Button } from "@/elements/Button";
+import { ServiceIllustration } from "@/elements/ServiceIllustration";
 
 /**
- * WE-style benefits, shown as a stack of cards that pile one on top of another
- * as you scroll. Each card is position:sticky at a slightly lower offset than
- * the one before, so the previous card's title strip stays peeking above while
- * the newer card rests on top of it. Pure CSS — no scroll handler — so it is
- * server-rendered and degrades to a plain list on small screens.
+ * Preserve the WE-inspired pinned benefit stack. Only the inner surface rotates
+ * once when its card comes into view, leaving the sticky layout stationary.
+ * During the back-facing half of the full 360-degree flip, the corresponding
+ * service hero linework remains visible underneath the card.
  */
 const BENEFITS = [
   {
@@ -40,7 +42,27 @@ const BENEFITS = [
   },
 ] as const;
 
-export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}) {
+export function WhyDifferent({ eyebrow = "Benefits", serviceSlug = "cxo-meetups" }: { eyebrow?: string; serviceSlug?: string } = {}) {
+  const stackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const cards = Array.from(stackRef.current?.querySelectorAll<HTMLElement>(".ee-bn-card") ?? []);
+    if (!cards.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.48) continue;
+        const card = entry.target as HTMLElement;
+        card.classList.add("has-spun");
+        observer.unobserve(card); // Exactly one 360-degree flip per card, per page visit.
+      }
+    }, { threshold: [0, 0.48, 1], rootMargin: "0px 0px -10% 0px" });
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="why-different" className="ee-bn-section bg-[#fffaf7]" style={{ "--n": BENEFITS.length } as CSSProperties}>
       <div className="container-emlen">
@@ -54,26 +76,33 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
           <Button href="/contact/" withArrow className="rounded-full">Discuss Your Event</Button>
         </header>
 
-        <div className="ee-bn-stack">
+        <div ref={stackRef} className="ee-bn-stack">
           {BENEFITS.map((benefit, i) => (
             <article
               key={benefit.title}
               className={"ee-bn-card " + (benefit.tone === "yellow" ? "is-yellow" : "is-red")}
               style={{ "--i": i } as CSSProperties}
             >
-              <span className="ee-bn-bar" aria-hidden="true" />
-              <header className="ee-bn-strip">
-                <h3 className="ee-bn-title">{benefit.title}</h3>
-              </header>
-              <div className="ee-bn-body">
-                <div className="ee-bn-copy">
-                  <p className="ee-bn-text">{benefit.description}</p>
-                  <ul className="ee-bn-points">
-                    {benefit.points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
-                </div>
-                <div className="ee-bn-photo">
-                  <Image src={benefit.image} alt="" fill sizes="(max-width:900px) 100vw, 38vw" className="object-cover" />
+              {/* The illustration stays stationary while the face completes one flip. */}
+              <div className="ee-bn-underlay" aria-hidden="true">
+                <ServiceIllustration slug={serviceSlug} side="left" />
+                <ServiceIllustration slug={serviceSlug} side="right" />
+              </div>
+              <div className="ee-bn-surface">
+                <span className="ee-bn-bar" aria-hidden="true" />
+                <header className="ee-bn-strip">
+                  <h3 className="ee-bn-title">{benefit.title}</h3>
+                </header>
+                <div className="ee-bn-body">
+                  <div className="ee-bn-copy">
+                    <p className="ee-bn-text">{benefit.description}</p>
+                    <ul className="ee-bn-points">
+                      {benefit.points.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  </div>
+                  <div className="ee-bn-photo">
+                    <Image src={benefit.image} alt="" fill sizes="(max-width:900px) 100vw, 38vw" className="object-cover" />
+                  </div>
                 </div>
               </div>
             </article>

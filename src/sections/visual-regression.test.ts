@@ -33,16 +33,18 @@ describe("home visual regression contracts", () => {
     expect(why).toContain('className="ee-bn-stack"');
     expect(why).toContain("ee-bn-card");
     expect(why).toContain('style={{ "--i": i } as CSSProperties}');
-    // stacking is pure CSS sticky positioning; the flip is a scroll-driven
-    // progressive enhancement, so no scroll handler lives in the component
+    // Keep the sticky layout stable; spin only its inner face once using
+    // IntersectionObserver (no scroll handler and no 78-degree tilt).
     expect(why).not.toContain('addEventListener("scroll"');
     expect(why).not.toContain("ee-bn-pin");
     expect(css).toContain(".ee-bn-stack{display:flex;flex-direction:column;");
     expect(css).toContain(".ee-bn-card{position:sticky;top:calc(98px + var(--i,0)*58px)");
     expect(css).toContain(".ee-bn-card{position:static;height:auto;}");
-    // the flip-on-scroll enhancement
-    expect(css).toContain("@supports (animation-timeline: view())");
-    expect(css).toContain("@keyframes ee-bn-flip{from{transform:rotateX(78deg)");
-    expect(css).toContain("animation-timeline:view();");
+    expect(why).toContain("IntersectionObserver");
+    expect(why).toContain('card.classList.add("has-spun")');
+    expect(why).toContain("observer.unobserve(card)");
+    expect(css).toContain("@keyframes ee-bn-full-flip");
+    expect(css).toContain("transform:rotateX(360deg)");
+    expect(css).not.toContain("transform:rotateX(78deg)");
   });
 });

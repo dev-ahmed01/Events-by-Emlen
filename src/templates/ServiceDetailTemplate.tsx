@@ -32,8 +32,8 @@ export function ServiceDetailTemplate({service}:{service:ServiceContent}) {
   <OurPresence/>
   {/* 04: Same animated 3-step staircase, copy specific to this service. */}
   <Approach serviceDetail steps={service.process}/>
-  {/* 05: Existing WE pinned/flip benefits stack. */}
-  <WhyDifferent eyebrow="Why Choose Us"/>
+  {/* 05: WE-style pinned benefits with a single 360-degree flip over this service\'s hero linework. */}
+  <WhyDifferent eyebrow="Why Choose Us" serviceSlug={service.slug}/>
   {/* 06: Actual brief-builder interaction, not an empty CTA. */}
   <LeadMagnet/>
   {/* 07: Existing 50/50 founder + enquiry layout, with service attribution. */}
