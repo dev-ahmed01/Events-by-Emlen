@@ -32,14 +32,14 @@ function LogoChip({ client }: { client: Client }) {
 
 export function ClientMarquee() {
   return (
-    <section aria-labelledby="clients-heading" className="border-y border-line bg-paper py-14">
+    <section aria-labelledby="clients-heading" className="border-y border-line bg-white py-14">
       <div className="container-emlen">
         <p id="clients-heading" className="t-eyebrow mb-7 text-center">Our Clients</p>
       </div>
       <div className="relative overflow-hidden" aria-hidden={false}>
         {/* edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-paper to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-paper to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" />
         <div className="marquee-track" role="list" aria-label="Our clients">
           {CLIENTS.map((c) => (
             <div role="listitem" key={c.name}><LogoChip client={c} /></div>
