@@ -28,19 +28,19 @@ describe("home visual regression contracts", () => {
     expect(css).toContain("max-height:282px;");
   });
 
-  it("renders the Benefits block as clean WE-style two-column cards", () => {
+  it("renders Benefits as a pinned, scroll-driven 3D flip sequence (like WE)", () => {
     const why = source("src/sections/WhyDifferent/WhyDifferent.tsx");
-    expect(why).toContain('className="ee-bn-grid"');
-    expect(why).toContain('className="ee-bn-card"');
-    expect(why).toContain('className="ee-bn-ico"');
-    expect(why).toContain('className="ee-bn-ct"');
-    // the WE cards are static: no scroll flip, no sticky-stack, no hero backdrop
-    expect(why).not.toContain("ee-bn-flip");
-    expect(why).not.toContain("ee-bn-heroline");
+    expect(why).toContain('className="ee-bn-track"');
+    expect(why).toContain('className="ee-bn-pin"');
+    expect(why).toContain('className="ee-bn-stage"');
+    expect(why).toContain("ee-bn-card");
+    expect(why).toContain("rotateX(");
+    expect(why).toContain('addEventListener("scroll"');
     expect(why).not.toContain("ee-why-rotation");
-    expect(why).not.toContain("IntersectionObserver");
-    expect(css).toContain(".ee-bn-grid{display:grid;");
-    expect(css).toContain(".ee-bn-ico{");
-    expect(css).not.toContain("@keyframes ee-bn-flipup");
+    expect(css).toContain(".ee-bn-track{position:relative;");
+    expect(css).toContain(".ee-bn-pin{position:sticky;");
+    expect(css).toContain(".ee-bn-stage{position:relative;");
+    expect(css).toContain("perspective:1800px");
+    expect(css).toContain("@media(max-width:860px)");
   });
 });

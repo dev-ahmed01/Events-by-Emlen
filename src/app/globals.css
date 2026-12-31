@@ -883,29 +883,48 @@
 .ee-pillar-title{margin-top:12px;font:700 15px/1.3 var(--font-body);letter-spacing:.02em;color:#161616;}
 .ee-pillar-body{margin-top:12px;font:400 14.5px/1.72 var(--font-body);color:#4d4647;}
 
-/* WE "Benefits": a calm two-column section that mirrors Workspace by Emlen's
- * own "Why us" block — heading, intro and CTA on the left, a column of clean
- * cards on the right, each with a plus icon, a title and a one-line note.
- * Static (no flip/stack). Used by Home, All Services and every service page. */
-.ee-bn-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:start;}
-.ee-bn-copy{position:sticky;top:104px;}
-.ee-bn-kicker{margin:0;color:#ED2024;}
-.ee-bn-h2{margin:12px 0 16px;font:700 clamp(30px,3.4vw,44px)/1.07 var(--font-heading);letter-spacing:-.035em;color:#161616;}
-.ee-bn-intro{margin:0 0 24px;max-width:42ch;font:400 clamp(15px,1.1vw,16px)/1.62 var(--font-body);color:#5b5557;}
-.ee-bn-cards{display:flex;flex-direction:column;gap:16px;}
-.ee-bn-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;align-items:start;
- background:#fff;border:1px solid #ece7e3;border-radius:22px;box-shadow:0 3px 14px rgba(22,22,22,.045);
- padding:20px 22px;transition:box-shadow .25s ease,transform .25s ease;}
-.ee-bn-card:hover{box-shadow:0 12px 28px rgba(22,22,22,.09);transform:translateY(-2px);}
-.ee-bn-ico{grid-row:1 / 3;width:40px;height:40px;display:grid;place-items:center;
- background:#fff1f0;border-radius:12px;color:#ED2024;}
-.ee-bn-ico svg{width:20px;height:20px;}
-.ee-bn-ct{margin:2px 0 0;min-width:0;font:600 clamp(18px,1.5vw,21px)/1.25 var(--font-heading);letter-spacing:-.01em;color:#161616;}
-.ee-bn-cp{margin:0;min-width:0;font:400 14px/1.6 var(--font-body);color:#5b5557;}
+/* WE "Benefits": a pinned, scroll-driven 3D flip sequence, like Workspace by
+ * Emlen's own. The header pins while the benefit cards flip through on the X
+ * axis, one per scroll step: each card (accent bar, title, description, a
+ * 2-col checklist and a photo) flips up and away to reveal the next beneath.
+ * A scroll handler sets each card's rotateX. On small screens it degrades to a
+ * plain stacked list. Used by Home, All Services and every service page. */
+.ee-bn-track{position:relative;height:calc(100vh * var(--n,4));}
+.ee-bn-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:84px 0 32px;}
+.ee-bn-pininner{width:100%;}
+.ee-bn-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:24px;}
+.ee-bn-kicker{margin:0 0 8px;color:#ED2024;}
+.ee-bn-h2{margin:0;max-width:17ch;font:700 clamp(27px,3.2vw,46px)/1.05 var(--font-heading);letter-spacing:-.04em;color:#161616;}
+.ee-bn-stage{position:relative;height:min(60vh,452px);perspective:1250px;}
+.ee-bn-card{position:absolute;inset:0;border-radius:24px;overflow:hidden;
+ background:linear-gradient(145deg,#fff,#faf9f8);border:1px solid #efe7e2;
+ box-shadow:0 30px 60px rgba(70,38,22,.16),0 4px 12px rgba(70,38,22,.06);
+ transform-origin:50% 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;}
+.ee-bn-card.is-red{--ac:#ED2024;}
+.ee-bn-card.is-yellow{--ac:#ffb900;}
+.ee-bn-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac);z-index:2;}
+.ee-bn-strip{display:flex;align-items:center;min-height:56px;padding:14px 24px 8px 36px;}
+.ee-bn-title{margin:0;font:600 clamp(18px,1.7vw,24px)/1.2 var(--font-heading);letter-spacing:-.02em;color:#161616;}
+.ee-bn-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr);gap:26px;
+ padding:4px 26px 24px 36px;height:calc(100% - 56px);}
+.ee-bn-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;}
+.ee-bn-text{margin:0 0 16px;max-width:42em;font:400 clamp(14px,1.1vw,16px)/1.6 var(--font-body);color:#4d4647;}
+.ee-bn-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 24px;margin:0;padding:0;
+ list-style:none;font:600 14px/1.3 var(--font-body);color:#161616;}
+.ee-bn-points li{position:relative;padding-left:26px;}
+.ee-bn-points li::before{content:"";position:absolute;left:0;top:.05em;width:18px;height:18px;border-radius:50%;
+ background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat;}
+.ee-bn-photo{position:relative;border-radius:16px;overflow:hidden;background:#e8ded6;min-height:100%;}
+.ee-bn-photo img{object-fit:cover;}
 @media(max-width:860px){
- .ee-bn-grid{grid-template-columns:1fr;gap:28px;}
- .ee-bn-copy{position:static;}
- .ee-bn-h2{font-size:clamp(28px,8vw,36px);}
+ .ee-bn-track{height:auto;}
+ .ee-bn-pin{position:static;height:auto;display:block;padding:0;}
+ .ee-bn-stage{height:auto;perspective:none;display:flex;flex-direction:column;gap:16px;}
+ .ee-bn-card{position:relative;inset:auto;transform:none!important;box-shadow:0 10px 26px rgba(70,38,22,.1);}
+ .ee-bn-body{grid-template-columns:1fr;height:auto;padding:4px 20px 20px 30px;}
+ .ee-bn-photo{min-height:168px;order:-1;margin-bottom:4px;}
+ .ee-bn-points{grid-template-columns:1fr;}
+ .ee-bn-h2{font-size:clamp(26px,7vw,34px);}
 }
 
 
