@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type AnimationEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
+import Image from "next/image";
 import { Button } from "@/elements/Button";
 
-/** Shared by Home, All Services and every service route.
- * Each flip is one complete 360-degree turn, with the opposite face
- * settling outward. Hover returns it with another full 360 turn.
- * Tap and keyboard activation use the same interaction.
+/**
+ * WE "Benefits" design. The cards are stacked with CSS position:sticky: each
+ * title strip pins under the one before it, so the strips accumulate at the top
+ * as you scroll, while each card's body flips open on the way in and is then
+ * covered by the next card. No tap needed — it is driven entirely by scroll.
+ *
+ * The fold-open is driven by an IntersectionObserver (not the newer CSS
+ * scroll-timeline), so the animation plays reliably in every browser.
+ * One component, used on the home page and every service page.
  */
 const BENEFITS = [
   {
@@ -35,115 +41,36 @@ const BENEFITS = [
   },
 ] as const;
 
-type Benefit = typeof BENEFITS[number];
-
-
-type FlipFace = "front" | "back";
-type FlipStage = "rest" | "start" | "middle" | "finish";
-
-/** A genuine 360-degree rotation per flip. The opposite-facing content
- * is visible through the middle 180 degrees, then becomes the resting face.
- * Front and back are always readable at the end of the full revolution.
- */
-function CardFace({ benefit, index, face, stage }: { benefit: Benefit; index: number; face: FlipFace; stage: FlipStage }) {
-  const stageName = stage === "rest" ? "" : " ee-why-rotation-stage-" + stage;
-  if (face === "front") {
-    return (
-      <span className={"ee-why-rotation-face ee-why-rotation-front" + stageName} aria-hidden="true">
-        <span className="ee-why-rotation-photo" style={{ backgroundImage: "url('" + benefit.image + "')" }} />
-        <span className="ee-why-rotation-shade" />
-        <span className="ee-why-rotation-number">0{index + 1} / 04</span>
-        <span className="ee-why-rotation-glass">
-          <strong>{benefit.title}</strong>
-          <span>How we support your business <span aria-hidden="true">↗</span></span>
-        </span>
-      </span>
-    );
-  }
-  return (
-    <span className={"ee-why-rotation-face ee-why-rotation-back" + stageName} aria-hidden="true">
-      <span className="ee-why-rotation-number">0{index + 1} / 04</span>
-      <strong className="ee-why-rotation-back-heading">{benefit.title}</strong>
-      <span className="ee-why-rotation-description">{benefit.description}</span>
-      <span className="ee-why-rotation-points">
-        {benefit.points.map(point => (
-          <span key={point} className="ee-why-rotation-point">
-            <span className="ee-why-rotation-check" aria-hidden="true">✓</span>
-            {point}
-          </span>
-        ))}
-      </span>
-      <span className="ee-why-rotation-instruction">Turn back <span aria-hidden="true">↩</span></span>
-    </span>
-  );
-}
-
-function BenefitFlipCard({ benefit, index }: { benefit: Benefit; index: number }) {
-  const [showBack, setShowBack] = useState(false);
-  const [desiredBack, setDesiredBack] = useState(false);
-  const [spinning, setSpinning] = useState(false);
-  const [spinId, setSpinId] = useState(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const lastPointer = useRef<string | null>(null);
-
-  useEffect(() => { setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
-  useEffect(() => {
-    if (spinning || desiredBack === showBack) return;
-    if (reduceMotion) { setShowBack(desiredBack); return; }
-    setSpinId(value => value + 1);
-    setSpinning(true);
-  }, [showBack, desiredBack, spinning, reduceMotion]);
-
-  const onEnd = (event: AnimationEvent<HTMLSpanElement>) => {
-    if (event.target !== event.currentTarget || event.animationName !== "ee-why-full-spin") return;
-    setShowBack(value => !value);
-    setSpinning(false);
-  };
-  const onEnter = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === "mouse") setDesiredBack(true);
-  };
-  const onLeave = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === "mouse") setDesiredBack(false);
-  };
-  const onActivate = (event: MouseEvent<HTMLButtonElement>) => {
-    if (event.detail === 0 || lastPointer.current !== "mouse") {
-      setDesiredBack(value => !value);
-    }
-  };
-  const currentFace: FlipFace = showBack ? "back" : "front";
-  const nextFace: FlipFace = showBack ? "front" : "back";
-  return (
-    <article className="ee-why-rotation-card">
-      <button
-        type="button"
-        className="ee-why-rotation-button"
-        aria-label={benefit.title + ". " + (showBack ? "Show photo" : "Show details")}
-        aria-pressed={showBack}
-        aria-busy={spinning}
-        onPointerDown={event => { lastPointer.current = event.pointerType; }}
-        onPointerEnter={onEnter}
-        onPointerLeave={onLeave}
-        onClick={onActivate}
-      >
-        <span key={spinId} className={"ee-why-rotation-inner" + (spinning ? " is-spinning" : "")} onAnimationEnd={onEnd}>
-          {spinning ? (
-            <>
-              <CardFace benefit={benefit} index={index} face={currentFace} stage="start" />
-              <CardFace benefit={benefit} index={index} face={nextFace} stage="middle" />
-              <CardFace benefit={benefit} index={index} face={nextFace} stage="finish" />
-            </>
-          ) : (
-            <CardFace benefit={benefit} index={index} face={currentFace} stage="rest" />
-          )}
-        </span>
-      </button>
-    </article>
-  );
-}
-
 export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}) {
+  const stackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const stack = stackRef.current;
+    if (!stack) return;
+    stack.classList.add("ee-bn-js");
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>(".ee-bn-card"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      cards.forEach((c) => c.classList.add("is-open"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-open");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -42% 0px", threshold: 0.01 },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section id="why-different" className="ee-why-rotation-section bg-[#fffaf7] py-20 sm:py-24">
+    <section id="why-different" className="ee-bn-section bg-[#fffaf7] py-20 sm:py-24">
       <div className="container-emlen">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0 flex-1 basis-[560px]">
@@ -153,8 +80,32 @@ export function WhyDifferent({ eyebrow = "Benefits" }: { eyebrow?: string } = {}
           </div>
           <Button href="/contact/" withArrow className="rounded-full">Discuss Your Event</Button>
         </div>
-        <div className="ee-why-rotation-grid mt-10">
-          {BENEFITS.map((benefit, index) => <BenefitFlipCard key={benefit.title} benefit={benefit} index={index} />)}
+
+        <div ref={stackRef} className="ee-bn-stack mt-10">
+          {BENEFITS.map((benefit, i) => (
+            <article
+              key={benefit.title}
+              className={"ee-bn-card " + (i % 2 ? "is-yellow" : "is-red")}
+              style={{ "--i": i, zIndex: i + 1 } as CSSProperties}
+            >
+              <div className="ee-bn-strip">
+                <span className="ee-bn-bar" aria-hidden="true" />
+                <span className="ee-bn-num" aria-hidden="true">0{i + 1}</span>
+                <h3 className="ee-bn-title">{benefit.title}</h3>
+              </div>
+              <div className="ee-bn-body">
+                <div className="ee-bn-copy">
+                  <p className="ee-bn-text">{benefit.description}</p>
+                  <ul className="ee-bn-points">
+                    {benefit.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </div>
+                <div className="ee-bn-photo">
+                  <Image src={benefit.image} alt="" fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover" />
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

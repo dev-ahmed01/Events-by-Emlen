@@ -28,19 +28,15 @@ describe("home visual regression contracts", () => {
     expect(css).toContain("max-height:282px;");
   });
 
-  it("allows each Why Us card to complete a 360 degree flip", () => {
+  it("stacks the Why Us benefit cards and folds each open on scroll", () => {
     const why = source("src/sections/WhyDifferent/WhyDifferent.tsx");
-    expect(why).toContain('stage="start"');
-    expect(why).toContain('stage="middle"');
-    expect(why).toContain('stage="finish"');
-    expect(why).toContain("onPointerEnter={onEnter}");
-    expect(why).toContain("onPointerLeave={onLeave}");
-    expect(why).toContain("onClick={onActivate}");
-    expect(why).toContain("aria-pressed={showBack}");
-    expect(why).not.toContain("halfTurns * 180");
-    expect(css).toContain("@keyframes ee-why-full-spin");
-    expect(css).toContain("100%{transform:rotateY(360deg)}");
-    expect(css).toContain("-webkit-backface-visibility:hidden");
+    expect(why).toContain('className="ee-bn-stack');
+    expect(why).toContain("ee-bn-card");
+    expect(why).toContain("stack.classList.add(\"ee-bn-js\")");
+    expect(why).toContain("new IntersectionObserver");
+    expect(why).not.toContain("ee-why-rotation");
+    expect(css).toContain(".ee-bn-card{--ac:#ED2024;position:sticky;");
+    expect(css).toContain(".ee-bn-js .ee-bn-card.is-open .ee-bn-body{transform:none;opacity:1;}");
     expect(css).toContain("@media(prefers-reduced-motion:reduce)");
   });
 });

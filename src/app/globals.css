@@ -997,138 +997,46 @@
   }
 }
 
-/* Why Us: accessible two-faced cards. Enter/leave or two activations add two
-   180-degree turns in the same direction, completing a genuine 360-degree
-   rotation with the reverse-side copy fully readable between turns. */
-.ee-why-rotation-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;
-}
-.ee-why-rotation-card{
-  min-width:0;height:390px;perspective:1400px;
-}
-.ee-why-rotation-button{
-  appearance:none;display:block;width:100%;height:100%;padding:0;border:0;
-  background:transparent;cursor:pointer;text-align:left;border-radius:24px;
-}
-.ee-why-rotation-button:focus-visible{outline:3px solid #ed2024;outline-offset:4px;}
-.ee-why-rotation-inner{
-  position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
-  transform:rotateY(var(--ee-turn,0deg));
-  transition:transform .85s cubic-bezier(.22,.74,.19,1);
-}
-.ee-why-rotation-face{
-  position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;
-  border:1px solid #e9e3df;border-radius:24px;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  box-shadow:0 14px 33px rgba(38,28,23,.13);
-}
-.ee-why-rotation-front{
-  isolation:isolate;justify-content:space-between;background:#222;color:#fff;
-}
-.ee-why-rotation-photo{z-index:-2;}
-.ee-why-rotation-shade{
-  position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(12,10,10,.28),rgba(12,10,10,.07) 36%,rgba(12,10,10,.66));
-}
-.ee-why-rotation-number{
-  align-self:flex-start;margin:22px 24px 0;
-  font:700 12px/1.4 var(--font-body);letter-spacing:.14em;
-}
-.ee-why-rotation-glass{
-  display:flex;flex-direction:column;gap:10px;margin:0 16px 16px;padding:22px;
-  border:1px solid rgba(255,255,255,.85);border-radius:24px;
-  background:linear-gradient(120deg,rgba(255,251,247,.93),rgba(246,231,222,.86));
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);color:#161616;
-}
-.ee-why-rotation-glass strong{
-  font:750 clamp(23px,2.1vw,30px)/1.15 var(--font-heading);letter-spacing:-.035em;
-}
-.ee-why-rotation-glass>span{
-  font:600 13px/1.5 var(--font-body);color:#514e4c;
-}
-.ee-why-rotation-glass>span>span{font-size:19px;margin-left:6px;}
-.ee-why-rotation-back{
-  transform:rotateY(180deg);background:linear-gradient(140deg,#fff,#fff7f2);
-  color:#161616;padding:22px 27px 21px;border-top:5px solid #ed2024;
-}
-.ee-why-rotation-back .ee-why-rotation-number{margin:0 0 14px;color:#ed2024;}
-.ee-why-rotation-back-heading{
-  font:750 clamp(23px,2vw,29px)/1.16 var(--font-heading);letter-spacing:-.03em;
-}
-.ee-why-rotation-description{
-  margin-top:14px;font:400 14px/1.65 var(--font-body);color:#514e4c;
-}
-.ee-why-rotation-points{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 18px;margin-top:17px;
-}
-.ee-why-rotation-point{
-  display:flex;align-items:flex-start;gap:8px;
-  font:600 12.5px/1.45 var(--font-body);color:#262323;
-}
-.ee-why-rotation-check{
-  display:grid;place-items:center;flex:0 0 19px;height:19px;width:19px;
-  border-radius:50%;background:#ed2024;color:#fff;font-size:12px;font-weight:700;
-}
-.ee-why-rotation-instruction{
-  margin-top:auto;padding-top:12px;font:600 12px/1.35 var(--font-body);color:#c9161b;
-}
-.ee-why-rotation-instruction span{margin-left:4px;font-size:18px;}
-@media(max-width:800px){
-  .ee-why-rotation-grid{grid-template-columns:1fr;gap:18px;}
-  .ee-why-rotation-card{height:380px;}
-}
-@media(max-width:480px){
-  .ee-why-rotation-card{height:430px;}
-  .ee-why-rotation-back{padding:18px;}
-  .ee-why-rotation-points{gap:10px;}
-  .ee-why-rotation-point{font-size:11.5px;}
-  .ee-why-rotation-glass{margin:0 12px 12px;padding:18px;border-radius:20px;}
+/* WE "Benefits": the title strips stack at the top as you scroll (CSS
+ * position:sticky), each card's body flips open on the way in, then the next
+ * card rises over it — leaving the strip pinned in the growing stack. Driven
+ * entirely by scroll. Used by Home, All Services and each service-detail page. */
+.ee-bn-stack{--stick:96px;--strip:70px;position:relative;padding-bottom:6vh;}
+.ee-bn-card{--ac:#ED2024;position:sticky;top:calc(var(--stick) + var(--i) * var(--strip));
+ margin-bottom:16px;border-radius:22px;background:#fff;border:1px solid #f0e6e0;
+ box-shadow:0 18px 40px rgba(70,38,22,.12),0 2px 6px rgba(70,38,22,.05);overflow:hidden;}
+.ee-bn-card:last-child{margin-bottom:0;}
+.ee-bn-card.is-yellow{--ac:#ffb900;}
+.ee-bn-strip{position:relative;display:flex;align-items:center;gap:15px;min-height:var(--strip);
+ padding:0 28px 0 34px;border-bottom:1px solid rgba(22,22,22,.06);}
+.ee-bn-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac);}
+.ee-bn-num{flex:none;min-width:20px;font:700 13px/1 var(--font-body);letter-spacing:.07em;color:var(--ac);}
+.ee-bn-card.is-yellow .ee-bn-num{color:#c98f00;}
+.ee-bn-title{margin:0;min-width:0;font:600 clamp(19px,1.7vw,24px)/1.25 var(--font-heading);
+ letter-spacing:-.02em;color:#161616;}
+.ee-bn-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:28px;
+ padding:22px 24px 26px 34px;transform-origin:top center;backface-visibility:hidden;}
+.ee-bn-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;}
+.ee-bn-text{margin:0 0 16px;max-width:40em;font:400 clamp(15px,1.2vw,17px)/1.65 var(--font-body);color:#4d4647;}
+.ee-bn-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px;margin:0;padding:0;
+ list-style:none;font:600 clamp(14px,1.05vw,15px)/1.35 var(--font-body);color:#161616;}
+.ee-bn-points li{position:relative;padding-left:28px;}
+.ee-bn-points li::before{content:"";position:absolute;left:0;top:.1em;width:18px;height:18px;border-radius:50%;
+ background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;}
+.ee-bn-photo{position:relative;min-height:224px;border-radius:14px;overflow:hidden;background:#e8ded6;}
+/* JS-driven flip: once .ee-bn-js is set (hydration), each body starts folded
+   and unfolds when its card scrolls into view and gets .is-open. Without JS the
+   bodies render open, so the content is always visible. */
+.ee-bn-js .ee-bn-body{transform:perspective(1500px) rotateX(-70deg);opacity:.1;
+ will-change:transform,opacity;
+ transition:transform .74s cubic-bezier(.2,.9,.3,1),opacity .5s ease;}
+.ee-bn-js .ee-bn-card.is-open .ee-bn-body{transform:none;opacity:1;}
+@media(max-width:860px){
+ .ee-bn-stack{--strip:64px;}
+ .ee-bn-body{grid-template-columns:1fr;padding:18px 22px 22px 30px;}
+ .ee-bn-photo{min-height:180px;order:-1;margin-bottom:6px;}
+ .ee-bn-points{grid-template-columns:1fr;}
 }
 @media(prefers-reduced-motion:reduce){
-  .ee-why-rotation-inner{transition:none!important;}
-}
-
-
-/* Events by Emlen: physically accurate 360-degree rotation per interaction.
-   The first face shows at 0-90deg, the opposite face at 90-270deg,
-   and a forward-facing copy of the opposite face at 270-360deg.
-   This avoids a 180deg half-turn and leaves a readable details side. */
-.ee-why-rotation-inner{transform:none!important;transition:none!important;}
-.ee-why-rotation-inner.is-spinning{
-  animation:ee-why-full-spin 1.15s linear both;will-change:transform;
-}
-@keyframes ee-why-full-spin{
-  0%{transform:rotateY(0deg)}
-  25%{transform:rotateY(90deg)}
-  50%{transform:rotateY(180deg)}
-  75%{transform:rotateY(270deg)}
-  100%{transform:rotateY(360deg)}
-}
-.ee-why-rotation-stage-start{animation:ee-why-hide-start 1.15s step-end both;}
-.ee-why-rotation-stage-middle{transform:rotateY(180deg)!important;}
-.ee-why-rotation-stage-finish{animation:ee-why-show-finish 1.15s step-end both;}
-@keyframes ee-why-hide-start{
-  0%,24.999%{opacity:1;visibility:visible}
-  25%,100%{opacity:0;visibility:hidden}
-}
-@keyframes ee-why-show-finish{
-  0%,74.999%{opacity:0;visibility:hidden}
-  75%,100%{opacity:1;visibility:visible}
-}
-.ee-why-rotation-back{transform:none;}
-.ee-why-rotation-photo{
-  position:absolute;inset:0;z-index:-2;display:block;
-  background-color:#b6a79e;background-size:cover;background-position:center;
-  background-repeat:no-repeat;
-}
-.ee-why-rotation-front{background:#b6a79e;}
-.ee-why-rotation-glass{
-  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
-  border:1px solid rgba(255,255,255,.86);border-radius:20px;
-  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
-  box-shadow:0 8px 24px rgba(22,22,22,.14),inset 0 1px 0 rgba(255,255,255,.95);
-}
-.ee-why-rotation-face{border:1px solid #e9e7e5;box-shadow:0 10px 28px rgba(22,22,22,.08),0 2px 6px rgba(22,22,22,.025);}
-@media(prefers-reduced-motion:reduce){
-  .ee-why-rotation-inner.is-spinning{animation:none!important;}
+ .ee-bn-js .ee-bn-body{transform:none!important;opacity:1!important;transition:none!important;}
 }
