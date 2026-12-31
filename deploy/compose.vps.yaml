@@ -1,0 +1,70 @@
+# Events by Emlen — thin live server, VPS cutover stack.
+#
+# Runs the FastAPI thin server + its own Postgres, and attaches the app to the
+# host's EXISTING ingress network (we-hostinger_private) under the alias the
+# shared Caddy already routes eventsbyemlen.com to: events-app:3000. Cutover is
+# therefore just "stop the old app, bring this up" — WE's routes on the shared
+# Caddy are never touched.
+#
+# Run from this file's directory (deploy/) inside a checkout of the repo:
+#   DB_PASSWORD=... docker compose -f compose.vps.yaml up -d --build
+name: ebe-thin
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-ebe}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-ebe_content}
+    volumes:
+      - ebe_thin_db:/var/lib/postgresql/data
+      # Applied in order on first boot of an empty volume.
+      - ../apps/api/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../apps/api/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-ebe} -d ${DB_NAME:-ebe_content}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Exposed on host loopback so 1Panel / pgAdmin / psql on the box can edit rows.
+    ports:
+      - "127.0.0.1:5433:5432"
+    networks: [ebe_net]
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    image: ebe-thin-api:latest
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://${DB_USER:-ebe}:${DB_PASSWORD}@db:5432/${DB_NAME:-ebe_content}
+      EMLEN_ROBOTS: ${EMLEN_ROBOTS:-index, follow}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://eventsbyemlen.com}
+    # Listen on 3000 so the shared Caddy's existing events-app:3000 route hits us.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "3000"]
+    expose: ["3000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:3000/api/health',timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks:
+      ebe_net: {}
+      ingress:
+        aliases: [events-app]
+
+networks:
+  ebe_net:
+    name: ebe-thin_net
+  ingress:
+    name: ${INGRESS_NETWORK:-we-hostinger_private}
+    external: true
+
+volumes:
+  ebe_thin_db:
+    name: ebe-thin_db
