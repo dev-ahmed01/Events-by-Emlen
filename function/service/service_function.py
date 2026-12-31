@@ -20,7 +20,7 @@ ADMIN_FORM = [
     {"name": "faqs", "label": "FAQs", "type": "repeater"},
     {"name": "seo_title", "label": "SEO title", "type": "text"},
     {"name": "seo_desc", "label": "SEO description", "type": "textarea"},
-    {"name": "order", "label": "Order", "type": "number"},
+    {"name": "sort_order", "label": "Order", "type": "number"},
 ]
 
 DATABASE_TABLE = {"name": "services", "columns": [
@@ -37,7 +37,7 @@ DATABASE_TABLE = {"name": "services", "columns": [
     {"name": "faqs", "type": "json"},
     {"name": "seo_title", "type": "varchar(300)"},
     {"name": "seo_desc", "type": "text"},
-    {"name": "order", "type": "integer"},
+    {"name": "sort_order", "type": "integer"},
 ]}
 
 

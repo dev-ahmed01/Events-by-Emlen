@@ -32,3 +32,6 @@ prisma/*.db
 # Python
 __pycache__/
 *.pyc
+
+# local venv
+.venv/

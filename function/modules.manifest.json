@@ -833,7 +833,7 @@
           "type": "text"
         },
         {
-          "name": "order",
+          "name": "sort_order",
           "type": "integer"
         }
       ],
@@ -904,7 +904,7 @@
           "type": "textarea"
         },
         {
-          "name": "order",
+          "name": "sort_order",
           "label": "Order",
           "type": "number"
         }

@@ -1,0 +1,63 @@
+# Events by Emlen — Hostinger KVM deployment.
+#
+# The Postgres database is intended to be managed by 1Panel on the VPS so you
+# can edit content rows directly in 1Panel's database UI. Two ways to run it:
+#
+#   A) 1Panel-managed Postgres (recommended): create a PostgreSQL database in
+#      1Panel (Databases -> PostgreSQL), run apps/api/schema.sql in its console,
+#      and point the api service at it via DATABASE_URL in .env. Then you do NOT
+#      need the `db` service below — comment it out and set DATABASE_URL to the
+#      1Panel database (host.docker.internal or the 1Panel container network).
+#
+#   B) Self-contained: keep the `db` service here; 1Panel can still manage and
+#      browse this container's database from its Containers/Database views.
+name: events-by-emlen
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-events}
+      POSTGRES_USER: ${POSTGRES_USER:-events}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - ebe-db:/var/lib/postgresql/data
+      # Schema is applied once on first boot of an empty volume.
+      - ./apps/api/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U ${POSTGRES_USER:-events} -d ${POSTGRES_DB:-events}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      # Exposed on localhost so 1Panel (and psql) can connect and edit rows.
+      - "127.0.0.1:5432:5432"
+    networks: [private]
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: events-by-emlen-api:hostinger
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      APP_ENVIRONMENT: production
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL (the 1Panel-managed Postgres)}
+      EMLEN_SITE_URL: ${PUBLIC_SITE_URL:-https://eventsbyemlen.com}
+      EMLEN_ROBOTS: ${EMLEN_ROBOTS:-noindex, nofollow}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    ports:
+      - "127.0.0.1:8808:8000"
+    networks: [private]
+
+networks:
+  private:
+    driver: bridge
+volumes:
+  ebe-db:
