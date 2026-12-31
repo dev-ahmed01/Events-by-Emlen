@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, type AnimationEvent, type MouseEvent, type PointerEvent } from "react";
 import { Button } from "@/elements/Button";
 
 /** Shared by Home, All Services and every service route.
@@ -38,60 +37,104 @@ const BENEFITS = [
 
 type Benefit = typeof BENEFITS[number];
 
+
+type FlipFace = "front" | "back";
+type FlipStage = "rest" | "start" | "middle" | "finish";
+
+/** A genuine 360-degree rotation per flip. The opposite-facing content
+ * is visible through the middle 180 degrees, then becomes the resting face.
+ * Front and back are always readable at the end of the full revolution.
+ */
+function CardFace({ benefit, index, face, stage }: { benefit: Benefit; index: number; face: FlipFace; stage: FlipStage }) {
+  const stageName = stage === "rest" ? "" : " ee-why-rotation-stage-" + stage;
+  if (face === "front") {
+    return (
+      <span className={"ee-why-rotation-face ee-why-rotation-front" + stageName} aria-hidden="true">
+        <span className="ee-why-rotation-photo" style={{ backgroundImage: "url('" + benefit.image + "')" }} />
+        <span className="ee-why-rotation-shade" />
+        <span className="ee-why-rotation-number">0{index + 1} / 04</span>
+        <span className="ee-why-rotation-glass">
+          <strong>{benefit.title}</strong>
+          <span>How we support your business <span aria-hidden="true">↗</span></span>
+        </span>
+      </span>
+    );
+  }
+  return (
+    <span className={"ee-why-rotation-face ee-why-rotation-back" + stageName} aria-hidden="true">
+      <span className="ee-why-rotation-number">0{index + 1} / 04</span>
+      <strong className="ee-why-rotation-back-heading">{benefit.title}</strong>
+      <span className="ee-why-rotation-description">{benefit.description}</span>
+      <span className="ee-why-rotation-points">
+        {benefit.points.map(point => (
+          <span key={point} className="ee-why-rotation-point">
+            <span className="ee-why-rotation-check" aria-hidden="true">✓</span>
+            {point}
+          </span>
+        ))}
+      </span>
+      <span className="ee-why-rotation-instruction">Turn back <span aria-hidden="true">↩</span></span>
+    </span>
+  );
+}
+
 function BenefitFlipCard({ benefit, index }: { benefit: Benefit; index: number }) {
-  const [halfTurns, setHalfTurns] = useState(0);
+  const [showBack, setShowBack] = useState(false);
+  const [desiredBack, setDesiredBack] = useState(false);
+  const [spinning, setSpinning] = useState(false);
+  const [spinId, setSpinId] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const lastPointer = useRef<string | null>(null);
-  const isBack = halfTurns % 2 === 1;
-  const rotate = () => setHalfTurns(value => value + 1);
+
+  useEffect(() => { setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
+  useEffect(() => {
+    if (spinning || desiredBack === showBack) return;
+    if (reduceMotion) { setShowBack(desiredBack); return; }
+    setSpinId(value => value + 1);
+    setSpinning(true);
+  }, [showBack, desiredBack, spinning, reduceMotion]);
+
+  const onEnd = (event: AnimationEvent<HTMLSpanElement>) => {
+    if (event.target !== event.currentTarget || event.animationName !== "ee-why-full-spin") return;
+    setShowBack(value => !value);
+    setSpinning(false);
+  };
   const onEnter = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === "mouse") {
-      setHalfTurns(value => value % 2 === 0 ? value + 1 : value);
-    }
+    if (event.pointerType === "mouse") setDesiredBack(true);
   };
   const onLeave = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === "mouse") {
-      setHalfTurns(value => value % 2 === 1 ? value + 1 : value);
-    }
+    if (event.pointerType === "mouse") setDesiredBack(false);
   };
   const onActivate = (event: MouseEvent<HTMLButtonElement>) => {
-    // Mouse hovering already reveals the back; click is for touch and keyboard.
-    if (event.detail === 0 || lastPointer.current !== "mouse") rotate();
+    if (event.detail === 0 || lastPointer.current !== "mouse") {
+      setDesiredBack(value => !value);
+    }
   };
-
+  const currentFace: FlipFace = showBack ? "back" : "front";
+  const nextFace: FlipFace = showBack ? "front" : "back";
   return (
     <article className="ee-why-rotation-card">
       <button
         type="button"
         className="ee-why-rotation-button"
-        aria-label={`${benefit.title}. ${isBack ? "Show the front of the card" : "Show the benefits and details"}`}
-        aria-pressed={isBack}
-        style={{ "--ee-turn": `${halfTurns * 180}deg` } as CSSProperties}
+        aria-label={benefit.title + ". " + (showBack ? "Show photo" : "Show details")}
+        aria-pressed={showBack}
+        aria-busy={spinning}
         onPointerDown={event => { lastPointer.current = event.pointerType; }}
         onPointerEnter={onEnter}
         onPointerLeave={onLeave}
         onClick={onActivate}
       >
-        <span className="ee-why-rotation-inner">
-          <span className="ee-why-rotation-face ee-why-rotation-front" aria-hidden={isBack}>
-            <Image src={benefit.image} alt="" fill sizes="(max-width: 800px) 100vw, 50vw" className="ee-why-rotation-photo object-cover" />
-            <span className="ee-why-rotation-shade" />
-            <span className="ee-why-rotation-number">0{index + 1} / 04</span>
-            <span className="ee-why-rotation-glass">
-              <strong>{benefit.title}</strong>
-              <span>How we support your business <span aria-hidden="true">↗</span></span>
-            </span>
-          </span>
-          <span className="ee-why-rotation-face ee-why-rotation-back" aria-hidden={!isBack}>
-            <span className="ee-why-rotation-number">0{index + 1} / 04</span>
-            <strong className="ee-why-rotation-back-heading">{benefit.title}</strong>
-            <span className="ee-why-rotation-description">{benefit.description}</span>
-            <span className="ee-why-rotation-points">
-              {benefit.points.map(point => <span key={point} className="ee-why-rotation-point">
-                <span className="ee-why-rotation-check" aria-hidden="true">✓</span>{point}
-              </span>)}
-            </span>
-            <span className="ee-why-rotation-instruction">Turn back <span aria-hidden="true">↩</span></span>
-          </span>
+        <span key={spinId} className={"ee-why-rotation-inner" + (spinning ? " is-spinning" : "")} onAnimationEnd={onEnd}>
+          {spinning ? (
+            <>
+              <CardFace benefit={benefit} index={index} face={currentFace} stage="start" />
+              <CardFace benefit={benefit} index={index} face={nextFace} stage="middle" />
+              <CardFace benefit={benefit} index={index} face={nextFace} stage="finish" />
+            </>
+          ) : (
+            <CardFace benefit={benefit} index={index} face={currentFace} stage="rest" />
+          )}
         </span>
       </button>
     </article>

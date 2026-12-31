@@ -1087,3 +1087,48 @@
 @media(prefers-reduced-motion:reduce){
   .ee-why-rotation-inner{transition:none!important;}
 }
+
+
+/* Events by Emlen: physically accurate 360-degree rotation per interaction.
+   The first face shows at 0-90deg, the opposite face at 90-270deg,
+   and a forward-facing copy of the opposite face at 270-360deg.
+   This avoids a 180deg half-turn and leaves a readable details side. */
+.ee-why-rotation-inner{transform:none!important;transition:none!important;}
+.ee-why-rotation-inner.is-spinning{
+  animation:ee-why-full-spin 1.15s linear both;will-change:transform;
+}
+@keyframes ee-why-full-spin{
+  0%{transform:rotateY(0deg)}
+  25%{transform:rotateY(90deg)}
+  50%{transform:rotateY(180deg)}
+  75%{transform:rotateY(270deg)}
+  100%{transform:rotateY(360deg)}
+}
+.ee-why-rotation-stage-start{animation:ee-why-hide-start 1.15s step-end both;}
+.ee-why-rotation-stage-middle{transform:rotateY(180deg)!important;}
+.ee-why-rotation-stage-finish{animation:ee-why-show-finish 1.15s step-end both;}
+@keyframes ee-why-hide-start{
+  0%,24.999%{opacity:1;visibility:visible}
+  25%,100%{opacity:0;visibility:hidden}
+}
+@keyframes ee-why-show-finish{
+  0%,74.999%{opacity:0;visibility:hidden}
+  75%,100%{opacity:1;visibility:visible}
+}
+.ee-why-rotation-back{transform:none;}
+.ee-why-rotation-photo{
+  position:absolute;inset:0;z-index:-2;display:block;
+  background-color:#b6a79e;background-size:cover;background-position:center;
+  background-repeat:no-repeat;
+}
+.ee-why-rotation-front{background:#b6a79e;}
+.ee-why-rotation-glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
+  border:1px solid rgba(255,255,255,.86);border-radius:20px;
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:0 8px 24px rgba(22,22,22,.14),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.ee-why-rotation-face{border:1px solid #e9e7e5;box-shadow:0 10px 28px rgba(22,22,22,.08),0 2px 6px rgba(22,22,22,.025);}
+@media(prefers-reduced-motion:reduce){
+  .ee-why-rotation-inner.is-spinning{animation:none!important;}
+}
