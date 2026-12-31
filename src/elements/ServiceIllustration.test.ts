@@ -16,10 +16,13 @@ describe("Architectural illustrations for all Events services",()=>{
   expect(art).toContain("presentationStage()");
   expect(art).not.toContain("M12 215V39H395V215");
   expect(art).toContain('stroke: "#191919"');
-  expect(css).toContain(".ee-service-art-right{right:-24px;transform:none;");
-  expect(css).toContain("max-height:270px;opacity:.36;");
-  expect(css).toContain("mask-image:linear-gradient(to right,#000 0%,#000 64%,transparent 100%)");
-  expect(css).toContain("mask-image:linear-gradient(to left,#000 0%,#000 64%,transparent 100%)");
+  // Refined CXO scene: ring pendant + its own overhead light (no cone pendant for CXO).
+  expect(art).toContain('<ellipse cx="176" cy="60"');
+  expect(art).toContain('const cxo = slug === "cxo-meetups"');
+  expect(css).toContain(".ee-service-art-right{right:-20px;transform:none;");
+  expect(css).toContain("max-height:320px;opacity:.36;");
+  expect(css).toContain("mask-image:linear-gradient(to right,#000 0%,#000 70%,transparent 100%)");
+  expect(css).toContain("mask-image:linear-gradient(to left,#000 0%,#000 70%,transparent 100%)");
  });
  it("uses a plain eyebrow and drops the CXO description from the detail hero",()=>{
   expect(hero).toContain('<p className="ee-service-eyebrow">{service.name}</p>');
@@ -37,7 +40,7 @@ describe("Architectural illustrations for all Events services",()=>{
 
 describe("Understated WE-style service hero illustrations", () => {
  it("keeps outlines behind copy at every viewport width", () => {
-  expect(css).toContain("bottom:208px;width:clamp(355px,37vw,550px)");
+  expect(css).toContain("bottom:250px;width:clamp(385px,40vw,600px)");
   expect(css).toContain("bottom:210px;opacity:.28;");
   expect(css).toContain("bottom:166px;width:280px;opacity:.16;");
   expect(hero).toContain('className="ee-home-hero ee-service-detail-hero');

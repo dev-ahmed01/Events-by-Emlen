@@ -7,35 +7,53 @@ import type { ReactNode } from "react";
  */
 const RED = "#ed2024";
 
-/** Compact, carefully furnished executive roundtable and guest seating. */
+/** Refined executive boardroom: ring pendant, conference table, office chairs. */
 function boardroomMeeting(): ReactNode {
  return <>
-  <path d="M174 65V112 M149 121Q149 105 174 105Q199 105 199 121Z"/>
-  <path d="M155 126H193" stroke="#ffb900" strokeWidth="2.3"/>
-  <path d="M83 166Q170 136 278 166L296 182Q174 212 68 182Z"/>
-  <path d="M74 180L70 207M288 180L296 207 M95 209H273"/>
-  <path d="M106 191q0 16-13 18 M259 191q0 16 13 18"/>
-  {[102,155,225,276].map((x,i)=><g key={x}>
-    <path d={`M${x-19} ${i%2?140:155}q0-13 19-13q19 0 19 13v26`}/>
-    <path d={`M${x-18} ${i%2?156:171}h36M${x-14} ${i%2?158:172}v16M${x+14} ${i%2?158:172}v16`}/>
+  {/* ring pendant lamp centred over the table */}
+  <path d="M176 34v18"/>
+  <ellipse cx="176" cy="60" rx="47" ry="11"/>
+  <ellipse cx="176" cy="60" rx="33" ry="7"/>
+  {/* rectangular conference table in perspective */}
+  <path d="M102 128h148l26 44H76z"/>
+  <path d="M100 128v4M252 128v4 M78 172v12M274 172v12 M96 184h160"/>
+  {/* floral centrepiece on the table */}
+  <path d="M171 150h10l-2 11h-6z"/>
+  <path stroke="#ed2024" d="M176 150v-8 M172 148l-2-5 M180 148l2-5"/>
+  <ellipse cx="176" cy="139" rx="3" ry="3" stroke="#ed2024"/>
+  <ellipse cx="169" cy="142" rx="2.3" ry="2.3" stroke="#ed2024"/>
+  <ellipse cx="183" cy="142" rx="2.3" ry="2.3" stroke="#ed2024"/>
+  {/* two far chairs — padded backs rising above the table edge */}
+  <path d="M136 127v-15q0-11 13-11q13 0 13 11v15 M202 127v-15q0-11 13-11q13 0 13 11v15"/>
+  {/* two near office chairs — curved back, pedestal and castor base */}
+  {[120,232].map(x=><g key={x}>
+    <path d={`M${x-18} 197v-16q0-12 18-12q18 0 18 12v16z`}/>
+    <path d={`M${x} 197v14`}/>
+    <path d={`M${x-16} 211h32`}/>
+    <path d={`M${x-12} 216v-4M${x} 217v-5M${x+12} 216v-4`}/>
   </g>)}
-  <path d="M170 164l-7-13h21l-7 13 M174 152v-18" stroke="#ed2024" opacity=".75"/>
-  <path d="M130 179l8-3 8 3 M202 179l8-3 8 3"/>
  </>;
 }
 
-/** The companion private presentation scene: screen, lectern and delegates. */
+/** Companion presentation scene: framed bar-chart screen, lectern, guest chairs. */
 function presentationStage(): ReactNode {
  return <>
-  <path d="M99 62H314V157H99z M109 72H304V147H109z"/>
-  <path d="M148 134v-18h18v18M177 134V99h18v35 M206 134V87h18v47" stroke="#ed2024" opacity=".68"/>
-  <path d="M136 134h111 M207 157v14 M179 171h56"/>
-  <path d="M43 180h63m-56 0 8 35h40l8-35 M75 180v-29"/>
-  <path d="M75 151q0-10 9-10" stroke="#ed2024"/>
-  <path d="M45 216h69"/>
-  {[148,190,236,278,322].map((x,i)=><g key={x}>
-   <path d={`M${x-16} ${i%2?185:188}q0-12 16-12q16 0 16 12v23`}/>
-   <path d={`M${x-16} ${i%2?197:201}h32M${x-12} 210v11M${x+12} 210v11`}/>
+  {/* rectangular ceiling light fixture */}
+  <path d="M304 26v12M364 26v12"/>
+  <path d="M296 38h76v13h-76z"/>
+  {/* framed presentation screen */}
+  <path d="M92 58h224v102H92z M104 69h200v80H104z"/>
+  <path d="M116 149h176"/>
+  {/* bar chart */}
+  <path stroke="#ed2024" opacity=".72" d="M136 149v-30h20v30 M170 149v-48h20v48 M204 149v-62h20v62 M238 149v-40h20v40"/>
+  {/* lectern with microphone */}
+  <path d="M38 214l7-44h34l7 44z"/>
+  <path d="M44 174h42"/>
+  <path d="M63 170v-18"/>
+  <ellipse cx="63" cy="147" rx="5" ry="5" stroke="#ed2024"/>
+  {/* a tidy row of guest chairs */}
+  {[116,160,204,248,292].map(x=><g key={x}>
+   <path d={`M${x-13} 172v42 M${x-13} 194h24 M${x+11} 194v20`}/>
   </g>)}
  </>;
 }
@@ -47,6 +65,7 @@ function presentationStage(): ReactNode {
 function ArchitecturalSetting({ slug, side }: { slug: string; side: "left" | "right" }): ReactNode {
  const left = side === "left";
  const ceremonial = slug === "award-shows" || slug === "business-launch";
+ const cxo = slug === "cxo-meetups";
  return <>
   <g opacity=".68">
    <path d={left ? "M14 225H404" : "M5 225H398"} strokeWidth="1.5"/>
@@ -58,10 +77,10 @@ function ArchitecturalSetting({ slug, side }: { slug: string; side: "left" | "ri
      <path d="M349 225h46l-4-13h-38zM372 211v-77"/>
      <path d="M372 196q-24-15-28-34 20 2 28 34 M372 185q24-16 26-37-25 6-26 37 M372 167q-13-15-9-36 14 12 9 36"/>
     </>}
-   <path d={ceremonial ? (left ? "M90 76v41m-18 13q18-25 36 0" : "M295 65v47m-18 11q18-25 36 0") :
-    (left ? "M124 36v55 M102 105q22-25 44 0" : "M292 35v56 M270 105q22-25 44 0")}/>
+   {!cxo && <path d={ceremonial ? (left ? "M90 76v41m-18 13q18-25 36 0" : "M295 65v47m-18 11q18-25 36 0") :
+    (left ? "M124 36v55 M102 105q22-25 44 0" : "M292 35v56 M270 105q22-25 44 0")}/>}
   </g>
-  <path d={left ? "M108 107h32" : "M276 107h32"} stroke="#ffb900" strokeWidth="2.2" opacity=".75"/>
+  {!cxo && <path d={left ? "M108 107h32" : "M276 107h32"} stroke="#ffb900" strokeWidth="2.2" opacity=".75"/>}
  </>;
 }
 

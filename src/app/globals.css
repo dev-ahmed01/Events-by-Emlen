@@ -799,10 +799,10 @@
 /* Service detail: independent WE-style conference vignettes. Never draw a
    continuous wall/grid across the headline; keep the artwork peripheral. */
 .ee-service-detail-heading{font-size:clamp(40px,4.3vw,62px);max-width:1030px;text-wrap:balance;}
-.ee-service-art{position:absolute;z-index:1;bottom:208px;width:clamp(355px,37vw,550px);
- height:auto;max-height:270px;opacity:.36;pointer-events:none;overflow:visible;}
-.ee-service-art-left{left:-24px;-webkit-mask-image:linear-gradient(to right,#000 0%,#000 64%,transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 64%,transparent 100%);}
-.ee-service-art-right{right:-24px;transform:none;-webkit-mask-image:linear-gradient(to left,#000 0%,#000 64%,transparent 100%);mask-image:linear-gradient(to left,#000 0%,#000 64%,transparent 100%);}
+.ee-service-art{position:absolute;z-index:1;bottom:250px;width:clamp(385px,40vw,600px);
+ height:auto;max-height:320px;opacity:.36;pointer-events:none;overflow:visible;}
+.ee-service-art-left{left:-20px;-webkit-mask-image:linear-gradient(to right,#000 0%,#000 70%,transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 70%,transparent 100%);}
+.ee-service-art-right{right:-20px;transform:none;-webkit-mask-image:linear-gradient(to left,#000 0%,#000 70%,transparent 100%);mask-image:linear-gradient(to left,#000 0%,#000 70%,transparent 100%);}
 .ee-service-detail-hero>.container-emlen{position:relative;z-index:3;}
 .ee-service-detail-hero .ee-highlight-card{position:relative;isolation:isolate;overflow:hidden;}
 @media(min-width:1101px){.ee-service-detail-hero .ee-highlight-region{max-width:none;}}
