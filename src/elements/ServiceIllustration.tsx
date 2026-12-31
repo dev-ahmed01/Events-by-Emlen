@@ -18,11 +18,11 @@ function boardroomMeeting(): ReactNode {
    <path d="M117 131v105" opacity=".5"/>
   </g>
   {/* Circular ceiling pendant with a tiny, restrained red reflected line. */}
-  <path d="M253 64v59" strokeWidth="1.45"/>
-  <ellipse cx="253" cy="133" rx="65" ry="14"/>
-  <ellipse cx="253" cy="139" rx="65" ry="14"/>
-  <ellipse cx="253" cy="136" rx="43" ry="8"/>
-  <path d="M221 141h64" stroke={RED} strokeWidth="1.5" opacity=".55"/>
+  <path d="M253 36v59" strokeWidth="1.45"/>
+  <ellipse cx="253" cy="105" rx="65" ry="14"/>
+  <ellipse cx="253" cy="111" rx="65" ry="14"/>
+  <ellipse cx="253" cy="108" rx="43" ry="8"/>
+  <path d="M221 113h64" stroke={RED} strokeWidth="1.5" opacity=".55"/>
   {/* Architectural potted plant, intentionally outside the copy area. */}
   <path d="M30 282h58l-8-28H38zM59 254V159"/>
   <path d="M59 226q-28-24-27-48 27 8 27 48M59 213q32-25 29-51-30 9-29 51M59 200q-22-25-17-48 23 11 17 48M59 192q21-31 17-55-23 17-17 55M59 244q-37-18-38-45 33 7 38 45M59 240q35-21 39-46-35 9-39 46"/>
