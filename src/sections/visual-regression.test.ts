@@ -28,15 +28,18 @@ describe("home visual regression contracts", () => {
     expect(css).toContain("max-height:282px;");
   });
 
-  it("stacks the Why Us benefit cards and folds each open on scroll", () => {
+  it("stacks the Why Us cards and flips each a full vertical 360 on scroll", () => {
     const why = source("src/sections/WhyDifferent/WhyDifferent.tsx");
     expect(why).toContain('className="ee-bn-stack');
-    expect(why).toContain("ee-bn-card");
+    expect(why).toContain('className="ee-bn-flip"');
+    expect(why).toContain('className="ee-bn-heroline"');
     expect(why).toContain("stack.classList.add(\"ee-bn-js\")");
     expect(why).toContain("new IntersectionObserver");
     expect(why).not.toContain("ee-why-rotation");
     expect(css).toContain(".ee-bn-card{--ac:#ED2024;position:sticky;");
-    expect(css).toContain(".ee-bn-js .ee-bn-card.is-open .ee-bn-body{transform:none;opacity:1;}");
+    expect(css).toContain("@keyframes ee-bn-flipup");
+    expect(css).toContain("transform:rotateX(0deg) translateY(0)");
+    expect(css).toContain(".ee-bn-heroline{position:sticky;");
     expect(css).toContain("@media(prefers-reduced-motion:reduce)");
   });
 });

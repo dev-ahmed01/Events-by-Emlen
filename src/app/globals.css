@@ -883,25 +883,32 @@
 .ee-pillar-title{margin-top:12px;font:700 15px/1.3 var(--font-body);letter-spacing:.02em;color:#161616;}
 .ee-pillar-body{margin-top:12px;font:400 14.5px/1.72 var(--font-body);color:#4d4647;}
 
-/* WE "Benefits": the title strips stack at the top as you scroll (CSS
- * position:sticky), each card's body flips open on the way in, then the next
- * card rises over it — leaving the strip pinned in the growing stack. Driven
- * entirely by scroll. Used by Home, All Services and each service-detail page. */
-.ee-bn-stack{--stick:96px;--strip:70px;position:relative;padding-bottom:6vh;}
+/* WE "Benefits": a large hero line is pinned behind the stack while the cards
+ * stack (CSS position:sticky) and each flips a full vertical 360 (from the
+ * bottom) as it rises into view. Scroll-driven via an IntersectionObserver.
+ * Used by Home, All Services and each service-detail page. */
+.ee-bn-intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 28px;margin-bottom:30px;}
+.ee-bn-introlead{margin:0;max-width:720px;}
+.ee-bn-stage{position:relative;}
+.ee-bn-heroline{position:sticky;top:98px;z-index:0;margin:0 auto;max-width:980px;text-align:center;
+ font:800 clamp(34px,5.4vw,78px)/1.02 var(--font-heading);letter-spacing:-.05em;color:#1c1a19;pointer-events:none;}
+.ee-bn-stack{--stick:168px;--strip:70px;position:relative;z-index:1;margin-top:34px;padding-bottom:6vh;}
 .ee-bn-card{--ac:#ED2024;position:sticky;top:calc(var(--stick) + var(--i) * var(--strip));
- margin-bottom:16px;border-radius:22px;background:#fff;border:1px solid #f0e6e0;
- box-shadow:0 18px 40px rgba(70,38,22,.12),0 2px 6px rgba(70,38,22,.05);overflow:hidden;}
+ margin-bottom:16px;perspective:1900px;}
 .ee-bn-card:last-child{margin-bottom:0;}
 .ee-bn-card.is-yellow{--ac:#ffb900;}
+.ee-bn-flip{position:relative;display:block;border-radius:22px;background:#fff;border:1px solid #f0e6e0;
+ box-shadow:0 18px 40px rgba(70,38,22,.12),0 2px 6px rgba(70,38,22,.05);overflow:hidden;
+ transform-origin:bottom center;backface-visibility:visible;}
 .ee-bn-strip{position:relative;display:flex;align-items:center;gap:15px;min-height:var(--strip);
- padding:0 28px 0 34px;border-bottom:1px solid rgba(22,22,22,.06);}
+ padding:0 28px 0 34px;border-bottom:1px solid rgba(22,22,22,.06);background:#fff;}
 .ee-bn-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac);}
 .ee-bn-num{flex:none;min-width:20px;font:700 13px/1 var(--font-body);letter-spacing:.07em;color:var(--ac);}
 .ee-bn-card.is-yellow .ee-bn-num{color:#c98f00;}
 .ee-bn-title{margin:0;min-width:0;font:600 clamp(19px,1.7vw,24px)/1.25 var(--font-heading);
  letter-spacing:-.02em;color:#161616;}
 .ee-bn-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:28px;
- padding:22px 24px 26px 34px;transform-origin:top center;backface-visibility:hidden;}
+ padding:22px 24px 26px 34px;background:#fff;}
 .ee-bn-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;}
 .ee-bn-text{margin:0 0 16px;max-width:40em;font:400 clamp(15px,1.2vw,17px)/1.65 var(--font-body);color:#4d4647;}
 .ee-bn-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px;margin:0;padding:0;
@@ -910,29 +917,26 @@
 .ee-bn-points li::before{content:"";position:absolute;left:0;top:.1em;width:18px;height:18px;border-radius:50%;
  background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;}
 .ee-bn-photo{position:relative;min-height:224px;border-radius:14px;overflow:hidden;background:#e8ded6;}
-/* JS-driven flip: once .ee-bn-js is set (hydration), each body starts folded
-   and unfolds when its card scrolls into view and gets .is-open. Without JS the
-   bodies render open, so the content is always visible. */
-/* Full 360-degree spin: once .ee-bn-js is set each body is hidden, then on
-   .is-open (card scrolled into view) it rotates one complete turn on the Y
-   axis and settles facing forward — a single element, single keyframe, so it
-   is reliable in every browser. Without JS the bodies render open. */
-.ee-bn-js .ee-bn-body{opacity:0;transform:perspective(1700px) rotateY(-360deg) scale(.9);
- transform-origin:center;backface-visibility:visible;will-change:transform,opacity;}
-.ee-bn-js .ee-bn-card.is-open .ee-bn-body{animation:ee-bn-spin 1.05s cubic-bezier(.2,.8,.25,1) both;}
-@keyframes ee-bn-spin{
- 0%{opacity:0;transform:perspective(1700px) rotateY(-360deg) scale(.9);}
- 30%{opacity:1;}
- 100%{opacity:1;transform:perspective(1700px) rotateY(0deg) scale(1);}
+/* Whole-card vertical 360 flip from the bottom, on scroll-in: the flip wrapper
+   (strip + body) turns one full revolution on the X axis and rises into place,
+   while the outer sticky card keeps stacking. Single keyframe = reliable
+   everywhere. Without JS the cards render flat and open. */
+.ee-bn-js .ee-bn-flip{opacity:0;transform:rotateX(-360deg) translateY(48px);will-change:transform,opacity;}
+.ee-bn-js .ee-bn-card.is-open .ee-bn-flip{animation:ee-bn-flipup 1.2s cubic-bezier(.2,.8,.25,1) both;}
+@keyframes ee-bn-flipup{
+ 0%{opacity:0;transform:rotateX(-360deg) translateY(48px);}
+ 26%{opacity:1;}
+ 100%{opacity:1;transform:rotateX(0deg) translateY(0);}
 }
 @media(max-width:860px){
- .ee-bn-stack{--strip:64px;}
+ .ee-bn-stack{--strip:64px;--stick:140px;}
+ .ee-bn-heroline{top:74px;}
  .ee-bn-body{grid-template-columns:1fr;padding:18px 22px 22px 30px;}
  .ee-bn-photo{min-height:180px;order:-1;margin-bottom:6px;}
  .ee-bn-points{grid-template-columns:1fr;}
 }
 @media(prefers-reduced-motion:reduce){
- .ee-bn-js .ee-bn-body{transform:none!important;opacity:1!important;animation:none!important;transition:none!important;}
+ .ee-bn-js .ee-bn-flip{transform:none!important;opacity:1!important;animation:none!important;}
 }
 
 
