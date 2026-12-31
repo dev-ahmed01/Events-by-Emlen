@@ -7,8 +7,11 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 COPY apps/api/requirements.txt ./apps/api/requirements.txt
 RUN pip install -r apps/api/requirements.txt
 
-# The server reads the module contract at /app/function/modules.manifest.json.
+# The server reads the module contract (function/), the approved design masters
+# (do-not-touch/source/pages/) and serves static assets (public/).
 COPY function ./function
+COPY do-not-touch/source/pages ./do-not-touch/source/pages
+COPY public ./public
 COPY apps/api ./apps/api
 
 EXPOSE 8000
