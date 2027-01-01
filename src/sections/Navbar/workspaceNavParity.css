@@ -45,3 +45,11 @@
 @media(max-width:1023px){
  .ee-site-header .ee-mega-panel{display:none!important}
 }
+
+/* Increased breathing room between the logo and the navigation links. */
+@media(min-width:1024px){
+ .ee-site-header .ee-main-nav > ul{position:relative;left:clamp(18px,3.6vw,54px)}
+}
+@media(min-width:1024px) and (max-width:1190px){
+ .ee-site-header .ee-main-nav > ul{left:14px}
+}
