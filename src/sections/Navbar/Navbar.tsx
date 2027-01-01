@@ -7,6 +7,7 @@ import { Button } from "@/elements/Button";
 import { Chevron } from "@/elements/icons";
 import { SERVICES } from "@/content/services";
 import { cn } from "@/lib/utils";
+import "./workspaceNavParity.css";
 
 type ServiceGroup = "signature" | "global" | "support";
 const CATEGORIES = [
@@ -68,10 +69,10 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="ee-site-header fixed inset-x-0 top-0 z-50">
       <div className="mx-auto w-[calc(100%-24px)] max-w-[1480px] pt-3 sm:w-[calc(100%-36px)]">
         <nav aria-label="Primary"
-          className={cn("nav-glass relative flex min-h-[72px] items-center justify-between gap-3 rounded-full py-[9px] pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:pl-[25px] sm:pr-[13px]",scrolled?"nav-glass-solid shadow-float":"shadow-card")}>
+          className={cn("ee-main-nav nav-glass relative flex min-h-[72px] items-center justify-between gap-3 rounded-full py-[9px] pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-300 sm:pl-[25px] sm:pr-[13px]",scrolled?"nav-glass-solid shadow-float":"shadow-card")}>
           <Logo/>
           <ul className="hidden items-center gap-1 lg:flex">
             <li>
