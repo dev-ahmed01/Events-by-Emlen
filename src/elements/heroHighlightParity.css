@@ -1,6 +1,7 @@
 /* Shared Home / service-card sizing. Remove CXO-only 172px shrink.
    Four equal cards and exactly the same header, plus and fill system. */
-.ee-service-detail-hero .ee-highlight-region{width:100%;max-width:1376px;margin-inline:auto}
+.ee-service-detail-hero .ee-highlight-region,
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region{width:100%;max-width:1376px;margin-inline:auto}
 .ee-service-detail-hero .ee-hero-highlights{align-items:stretch;grid-auto-columns:calc((100% - 72px)/4);gap:24px}
 .ee-service-detail-hero .ee-highlight-card,
 .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-card{
