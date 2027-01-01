@@ -1,44 +1,32 @@
-/* Shared Home / service-card sizing. Remove CXO-only 172px shrink.
-   Four equal cards and exactly the same header, plus and fill system. */
-.ee-service-detail-hero .ee-highlight-region,
-.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region{width:100%;max-width:1376px;margin-inline:auto}
-.ee-service-detail-hero .ee-hero-highlights{align-items:stretch;grid-auto-columns:calc((100% - 72px)/4);gap:24px}
-.ee-service-detail-hero .ee-highlight-card,
-.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-card{
- min-height:226px;height:100%;padding:12px 12px 20px;
- border-radius:24px;display:flex;flex-direction:column;
-}
-.ee-service-detail-hero .ee-highlight-heading{min-height:62px}
-.ee-service-detail-hero .ee-highlight-description{
- margin:14px 12px 0;font-size:14px;line-height:1.65;max-width:34ch
-}
-.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-heading strong{
- font-weight:600
-}
-@media(max-width:1100px){
- .ee-service-detail-hero .ee-hero-highlights{grid-auto-columns:calc((100% - 18px)/2);gap:18px}
-}
-@media(max-width:640px){
- .ee-service-detail-hero .ee-hero-highlights{grid-auto-columns:calc(100% - 35px);gap:16px}
- .ee-service-detail-hero .ee-highlight-card,
- .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-card{min-height:210px;padding:10px 10px 18px;border-radius:22px}
- .ee-service-detail-hero .ee-highlight-description{margin:12px 10px 0}
-}
+/* Home is the single source of truth for highlight-card geometry.
+   Service pages use the same HeroHighlights component and its shared
+   rules in globals.css; do not shrink or resize them independently. */
 
-/* Service hero highlight gutters match the Home page's container side padding. */
-.ee-service-detail-hero .ee-highlight-region,
-.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region{
- box-sizing:border-box;width:calc(100% - 32px);max-width:1376px;margin-inline:auto;
+/* CXO's custom two-row illustrated hero makes the container display:contents.
+   Keep its cards in the second grid row, with the same desktop gutters and
+   dimensions as the Home highlights. */
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 2;
+  left: auto;
+  transform: none;
+  width: min(1376px, calc(100vw - 86px));
+  max-width: none;
+  margin-inline: auto;
 }
-@media(min-width:640px){
- .ee-service-detail-hero .ee-highlight-region,
- .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region{
-   width:calc(100% - 64px);
- }
+@media (min-width: 1101px) and (max-width: 1250px) {
+  .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region {
+    width: min(1200px, calc(100vw - 54px));
+  }
 }
-@media(max-width:639px){
- .ee-service-detail-hero .ee-highlight-region,
- .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region{
-   width:calc(100% - 32px);
- }
+@media (max-width: 1100px) {
+  .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region {
+    width: calc(100% - 64px);
+  }
+}
+@media (max-width: 639px) {
+  .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-region {
+    width: calc(100% - 32px);
+  }
 }
