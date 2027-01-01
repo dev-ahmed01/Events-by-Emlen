@@ -48,8 +48,15 @@
 
 /* Increased breathing room between the logo and the navigation links. */
 @media(min-width:1024px){
- .ee-site-header .ee-main-nav > ul{position:relative;left:clamp(18px,3.6vw,54px)}
+ .ee-site-header .ee-main-nav > ul{position:relative;left:clamp(30px,5.1vw,76px)}
 }
 @media(min-width:1024px) and (max-width:1190px){
- .ee-site-header .ee-main-nav > ul{left:14px}
+ .ee-site-header .ee-main-nav > ul{left:20px}
+}
+
+/* Service links respond with colour only, never an underline. */
+.ee-site-header .ee-mega-service-link,
+.ee-site-header .ee-mega-service-link:hover,
+.ee-site-header .ee-mega-service-link:focus-visible {
+  text-decoration: none;
 }
