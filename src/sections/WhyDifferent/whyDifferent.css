@@ -4,7 +4,7 @@
    Content/image source stays in the component and is unchanged. */
 .ee-we-benefits{position:relative;height:290vh;background:#fffaf7;isolation:isolate}
 .ee-we-pin{position:sticky;top:0;height:100vh;overflow:hidden}
-.ee-we-inner{height:100%;display:flex;flex-direction:column;padding-top:clamp(115px,14vh,155px);padding-bottom:clamp(15px,3vh,30px);gap:clamp(14px,2.2vh,24px)}
+.ee-we-inner{height:100%;display:flex;flex-direction:column;padding-top:clamp(93px,11.5vh,132px);padding-bottom:clamp(15px,3vh,30px);gap:clamp(14px,2.2vh,24px)}
 .ee-we-head{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-shrink:0}
 .ee-we-head>div{min-width:0}
 .ee-we-kicker{margin:0 0 8px;color:#ed2024}
@@ -20,7 +20,7 @@
 .ee-we-strip{display:flex;align-items:center;flex:none;height:56px;padding:0 30px 0 35px}
 .ee-we-title{margin:0;font:650 clamp(19px,1.8vw,25px)/1.2 var(--font-heading);letter-spacing:-.025em;color:#161616}
 .ee-we-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:26px;flex:1;min-height:0;padding:0 22px 12px 35px}
-.ee-we-copy{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding-top:18px}
+.ee-we-copy{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding-top:0}
 .ee-we-text{margin:0 0 13px;max-width:43em;font:400 clamp(14px,1.15vw,16px)/1.56 var(--font-body);color:#4d4647}
 .ee-we-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:0;padding:0;list-style:none;font:600 13.5px/1.32 var(--font-body);color:#161616}
 .ee-we-points li{position:relative;padding-left:24px}
