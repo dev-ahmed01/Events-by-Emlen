@@ -25,9 +25,9 @@ export function Footer() {
         <p className="mt-4 max-w-[215px] text-[13.5px] leading-[1.8] text-mute">{SITE.footerTagline}</p>
         <Button href="/contact/" withArrow className="mt-5 min-h-11 rounded-[13px] px-5">Discuss Your Event</Button>
       </div>
-      <nav aria-label="Our services" className="min-w-0">
+      <nav aria-label="Our services" className="min-w-0 lg:pl-8">
         <h2 className="ee-footer-heading">Our Services</h2>
-        <div className="grid grid-cols-2 gap-5 sm:gap-7">
+        <div className="grid grid-cols-2 gap-5 lg:max-w-[480px] lg:gap-4">
           {SERVICE_GROUPS.map(group=><div key={group.title} className="min-w-0">
             <h3 className="ee-footer-group-heading">{group.title}</h3>
             <ul className="grid gap-2.5">
@@ -43,7 +43,10 @@ export function Footer() {
         <ul className="grid gap-2.5">
           {NAV.map(link=><li key={link.href}><Link href={link.href} className="ee-footer-link">{link.label}</Link></li>)}
         </ul>
-        <Link href="/contact/" className="ee-footer-link mt-7 inline-block text-red">Send an enquiry</Link>
+        <div className="mt-7">
+          <h2 className="ee-footer-heading">Contact</h2>
+          <Link href="/contact/" className="ee-footer-link">Send an enquiry</Link>
+        </div>
       </nav>
       <div className="min-w-0">
         <nav aria-label="Legal policies">
