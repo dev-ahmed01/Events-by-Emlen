@@ -1,0 +1,25 @@
+/* Shared Home / service-card sizing. Remove CXO-only 172px shrink.
+   Four equal cards and exactly the same header, plus and fill system. */
+.ee-service-detail-hero .ee-highlight-region{width:100%;max-width:1376px;margin-inline:auto}
+.ee-service-detail-hero .ee-hero-highlights{align-items:stretch;grid-auto-columns:calc((100% - 72px)/4);gap:24px}
+.ee-service-detail-hero .ee-highlight-card,
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-card{
+ min-height:226px;height:100%;padding:12px 12px 20px;
+ border-radius:24px;display:flex;flex-direction:column;
+}
+.ee-service-detail-hero .ee-highlight-heading{min-height:62px}
+.ee-service-detail-hero .ee-highlight-description{
+ margin:14px 12px 0;font-size:14px;line-height:1.65;max-width:34ch
+}
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-heading strong{
+ font-weight:600
+}
+@media(max-width:1100px){
+ .ee-service-detail-hero .ee-hero-highlights{grid-auto-columns:calc((100% - 18px)/2);gap:18px}
+}
+@media(max-width:640px){
+ .ee-service-detail-hero .ee-hero-highlights{grid-auto-columns:calc(100% - 35px);gap:16px}
+ .ee-service-detail-hero .ee-highlight-card,
+ .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-card{min-height:210px;padding:10px 10px 18px;border-radius:22px}
+ .ee-service-detail-hero .ee-highlight-description{margin:12px 10px 0}
+}
