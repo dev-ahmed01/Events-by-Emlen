@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   description:
     "Events by Emlen helps UK businesses plan, promote and deliver professional events — from conferences and workshops to speaker-led sessions and networking.",
   applicationName: SITE.brandName,
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], shortcut: "/icon.svg" },
   robots: { index: true, follow: true },
 };
 
