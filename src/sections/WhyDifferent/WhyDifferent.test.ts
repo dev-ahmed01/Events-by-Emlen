@@ -2,47 +2,43 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
+const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 const component = read("src/sections/WhyDifferent/WhyDifferent.tsx");
-const styles = read("src/app/globals.css");
+const styles = read("src/sections/WhyDifferent/whyDifferent.css");
 const serviceTemplate = read("src/templates/ServiceDetailTemplate.tsx");
 
-describe("Why Choose Us: one 360-degree hero-line flip", () => {
-  it("retains the existing WE-style sticky stack structure and its content", () => {
-    expect(component).toContain('className="ee-bn-stack"');
-    expect(component).toContain('className="ee-bn-strip"');
-    expect(component).toContain('className="ee-bn-body"');
-    expect(component).toContain('className="ee-bn-points"');
-    expect(component).toContain('className="ee-bn-photo"');
-    expect(component).toContain("BENEFITS.map((benefit, i)");
-    expect(styles).toContain("position:sticky;top:calc(98px + var(--i,0)*58px)");
+describe("Why Choose Us: WE managed-office pinned 360-degree cards", () => {
+  it("preserves all existing content and photography", () => {
+    expect(component).toContain("Events built around your goals");
+    expect(component).toContain("One team, from idea to delivery");
+    expect(component).toContain("Flexible support, at every stage");
+    expect(component).toContain("Clarity from the first conversation");
+    expect(component).toContain("/images/services/cxo-meetups.jpg");
+    expect(component).toContain("/images/services/award-shows.jpg");
+    expect(component).toContain("/images/services/business-networking.jpg");
+    expect(component).toContain("/images/services/venue-hotel-booking.jpg");
+    expect(component).toContain("benefit.points.map");
+    expect(serviceTemplate).toContain("WhyDifferent");
   });
-
-  it("spins the inner surface exactly once without rotating the sticky wrapper", () => {
-    expect(component).toContain('"use client"');
-    expect(component).toContain("IntersectionObserver");
-    expect(component).toContain('card.classList.add("has-spun")');
-    expect(component).toContain("observer.unobserve(card)");
-    expect(component).toContain("observer.disconnect()");
-    expect(styles).toContain(".ee-bn-card.has-spun .ee-bn-surface");
-    expect(styles).toContain("@keyframes ee-bn-full-flip");
+  it("uses WE's pinned scroll stack and smooth 360 rotation rather than entrance observers", () => {
+    expect(component).toContain("sectionRef");
+    expect(component).toContain("requestAnimationFrame");
+    expect(component).toContain("smootherstep");
+    expect(component).toContain("-360 * (1 - eased)");
+    expect(component).toContain("stageH * 0.5 - rest");
+    expect(styles).toContain("position:sticky;top:0;height:100vh");
+    expect(styles).toContain("transform-style:preserve-3d");
+    expect(component).not.toContain("IntersectionObserver");
+  });
+  it("shows the current benefit title on the real dark reverse face", () => {
+    expect(component).toContain("ee-we-back");
+    expect(component).toContain("{benefit.title}</span>");
     expect(styles).toContain("transform:rotateX(180deg)");
-    expect(styles).toContain("transform:rotateX(360deg)");
-    expect(styles).not.toContain("transform:rotateX(78deg)");
     expect(styles).toContain("backface-visibility:hidden");
   });
-
-  it("reveals the same service hero illustrations behind the rotating face", () => {
-    expect(component).toContain('className="ee-bn-underlay"');
-    expect(component).toContain('<ServiceIllustration slug={serviceSlug} side="left" />');
-    expect(component).toContain('<ServiceIllustration slug={serviceSlug} side="right" />');
-    expect(serviceTemplate).toContain('<WhyDifferent eyebrow="Why Choose Us" serviceSlug={service.slug}/>');
-    expect(styles).toContain(".ee-bn-underlay .ee-service-art");
-    expect(styles).toContain("background:transparent;");
-  });
-
-  it("keeps reduced-motion users on the static accessible card layout", () => {
-    expect(component).toContain('prefers-reduced-motion: reduce');
-    expect(styles).toContain(".ee-bn-surface,.ee-bn-card.has-spun .ee-bn-surface {animation:none;transform:none;}");
+  it("has a static readable fallback for mobile and reduced motion", () => {
+    expect(styles).toContain("prefers-reduced-motion:reduce");
+    expect(styles).toContain(".ee-we-back{display:none}");
+    expect(component).toContain("prefers-reduced-motion: no-preference");
   });
 });
