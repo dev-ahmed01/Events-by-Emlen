@@ -10,7 +10,6 @@ const NAV=[
   {label:"About Us",href:"/about/"},
   {label:"Our Services",href:"/services/"},
   {label:"Upcoming Events",href:"/upcoming-events/"},
-  {label:"Contact",href:"/contact/"},
 ] as const;
 const SERVICE_GROUPS=[
   {title:"Signature events",services:SERVICES.filter(s=>s.menuGroup==="signature")},
@@ -44,6 +43,7 @@ export function Footer() {
         <ul className="grid gap-2.5">
           {NAV.map(link=><li key={link.href}><Link href={link.href} className="ee-footer-link">{link.label}</Link></li>)}
         </ul>
+        <Link href="/contact/" className="ee-footer-link mt-7 inline-block text-red">Send an enquiry</Link>
       </nav>
       <div className="min-w-0">
         <nav aria-label="Legal policies">
@@ -53,15 +53,7 @@ export function Footer() {
             {LEGAL_DOCUMENTS.map(doc=><li key={doc.slug}><Link href={`/legal/${doc.slug}/`} className="ee-footer-link">{doc.title}</Link></li>)}
           </ul>
         </nav>
-        <div className="mt-7">
-          <h2 className="ee-footer-heading mb-3">Contact</h2>
-          {SITE.contactEmail?<a href={`mailto:${SITE.contactEmail}`} className="ee-footer-link break-all">{SITE.contactEmail}</a>:
-             <Link href="/contact/" className="ee-footer-link text-red">Send an enquiry</Link>}
-          {SITE.contactPhone&&<a href={`tel:${SITE.contactPhone}`} className="ee-footer-link mt-2 block">{SITE.contactPhone}</a>}
-          {SITE.socialLinks.length>0&&<ul className="mt-3 flex flex-wrap gap-3">
-            {SITE.socialLinks.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="ee-footer-link">{s.label}</a></li>)}
-          </ul>}
-        </div>
+
       </div>
     </div>
     <div className="mt-11 flex flex-wrap items-center justify-between gap-4 border-t border-[#ede8e4] pt-5">
