@@ -30,3 +30,22 @@
     width: calc(100% - 32px);
   }
 }
+
+/* Override legacy CXO-only card shrink and typographic differences. */
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-card {
+  min-height: 226px;
+}
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-description {
+  margin-inline: 12px;
+}
+.ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-heading strong {
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-card {
+    min-height: 210px;
+  }
+  .ee-service-detail-hero[data-service="cxo-meetups"] .ee-highlight-description {
+    margin-inline: 10px;
+  }
+}
